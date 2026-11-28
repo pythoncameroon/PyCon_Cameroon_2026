@@ -245,11 +245,6 @@ export default function SpeakerWall() {
         ref={dialogRef}
       >
         <section className="sp-sheet__person" aria-label={`About ${speaker.name}`}>
-          <svg className="sp-sheet__threads" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-            <path d="M-80 250C90 120 210 140 300 250s160 130 290 30 160-140 230-80" />
-            <path d="M-90 470c140 130 255 136 365 12s185-126 290-20 180 124 285 8" />
-            <path d="M-80 690c130-136 255-150 375-28s184 146 296 30 182-134 276-30" />
-          </svg>
 
           <div className="sp-sheet__topline">
             <p className="sp-sheet__tag">PyCon Cameroon <span>·</span> 2026</p>
