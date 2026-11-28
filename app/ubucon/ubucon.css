@@ -633,7 +633,7 @@
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ub-hero {
   background:
     radial-gradient(ellipse at 71% 50%, rgb(58 93 133 / 0.34), transparent 35%),
-    linear-gradient(118deg, #080e20 0%, #10182f 54%, #19264c 100%);
+    linear-gradient(118deg, #08101a 0%, #111a26 54%, #1d293a 100%);
 }
 
 :where([data-page~='ubucon']) .ubu-hero {
@@ -1117,17 +1117,17 @@
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-world.f-night {
   background:
     radial-gradient(ellipse at 85% 46%, rgb(58 93 133 / 0.34), transparent 42%),
-    #080e20;
+    #08101a;
 }
 
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-hero.f-river {
   background:
     radial-gradient(ellipse at 88% 80%, rgb(243 200 87 / 0.12), transparent 28%),
-    linear-gradient(126deg, #14233f 0%, #1b3556 60%, #152744 100%);
+    linear-gradient(126deg, #0e253b 0%, #1a3652 60%, #112940 100%);
 }
 
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-join.f-river {
-  background: linear-gradient(118deg, #14233f, #1b3556 62%, #172742);
+  background: linear-gradient(118deg, #0e253b, #1a3652 62%, #13293f);
 }
 
 :where([data-page~='ubucon']) .ubu-world__inner {
@@ -1583,7 +1583,7 @@
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-about,
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-topics,
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-schedule {
-  background: #10182f;
+  background: #111a26;
   color: var(--brand-cream);
 }
 
@@ -1615,7 +1615,7 @@
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-day-banner,
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session {
   border-color: rgb(244 237 218 / 0.12);
-  background: #1b2949;
+  background: #202b3a;
 }
 
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-topic {
@@ -1646,7 +1646,7 @@
 }
 
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session__type {
-  background: #294565;
+  background: #2a4661;
   color: #d7e9f4;
 }
 
@@ -2295,7 +2295,7 @@
 }
 
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ub-hero {
-  background: #294565;
+  background: #2a4661;
 }
 
 @media (min-width: 960px) {
@@ -2676,7 +2676,7 @@
 }
 
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-about__photo {
-  background: #19264c;
+  background: #1d293a;
 }
 
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-glance {
@@ -2698,7 +2698,7 @@
 }
 
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-world {
-  background: #080e20;
+  background: #08101a;
 }
 
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-world__word {
@@ -2706,7 +2706,7 @@
 }
 
 :root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-join {
-  background: #294565;
+  background: #2a4661;
 }
 
 @media (max-width: 900px) {

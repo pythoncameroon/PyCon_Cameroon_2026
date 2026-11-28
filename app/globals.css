@@ -54,9 +54,9 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0d142b;
-  --bg-2: #151f3d;
-  --surface: #1b2949;
+  --bg: #0d1622;
+  --bg-2: #172230;
+  --surface: #202b3a;
   --ink: var(--brand-cream);
   --ink-2: #c4cbd1;
   --ink-3: #9ba9bb;
@@ -64,8 +64,8 @@
   --rule-strong: rgb(244 237 218 / 0.26);
   --river: #8bb4d8;
   --river-hover: #b6d4ed;
-  --deep: #080e20;
-  --deep-2: #111b35;
+  --deep: #08101a;
+  --deep-2: #131d2a;
   --on-deep: var(--brand-cream);
   --on-deep-2: #aab6c8;
   --river-on-deep: var(--brand-sun);
@@ -78,6 +78,11 @@
   --sticker: #f4efe6;
   --mark-globe: var(--brand-sun);
   --shadow: 0 1px 0 rgb(255 255 255 / 0.04), 0 24px 48px -28px rgb(0 0 0 / 0.8);
+  /* sun fields after dark: warm charcoal lit by a low sun, instead of a muddy yellow-brown */
+  --sun-night: #1f1b15;
+  --sun-glow:
+    radial-gradient(ellipse 70% 80% at 8% 0%, rgb(243 200 87 / 0.1), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 100% 100%, rgb(243 200 87 / 0.05), transparent 70%);
 }
 
 *,
@@ -387,11 +392,12 @@ button {
 }
 
 :root[data-theme='dark'] .btn--blue {
-  background: #2f7db0;
+  background: #9dc6eb;
+  color: var(--brand-night);
 }
 
 :root[data-theme='dark'] .btn--blue:hover {
-  background: #3a8fc6;
+  background: #b7d9f7;
 }
 
 :root[data-theme='dark'] body {
@@ -824,42 +830,11 @@ html.lenis body {
   }
 }
 
-/* ——— EN | FR switch ——— */
+/* EN | FR and the theme switch live in components/header.css (the preferences capsule). */
 
-.lang {
-  display: inline-flex;
-  height: 48px;
-  padding: 4px;
-  gap: 2px;
-  border: 1.5px solid var(--rule);
-  border-radius: var(--radius);
-}
-
-.lang__btn {
-  min-width: 40px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  color: var(--ink-2);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-
-.lang__btn:hover {
-  color: var(--river);
-}
-
-.lang__btn[aria-pressed='true'] {
-  background: var(--river);
-  color: #fff;
-}
-
-:root[data-theme='dark'] .lang__btn[aria-pressed='true'] {
-  background: #2c709a;
+/* switching theme crossfades the page instead of snapping (Header: ThemeToggle) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }

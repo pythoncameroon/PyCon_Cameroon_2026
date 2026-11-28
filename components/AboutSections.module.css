@@ -1241,18 +1241,18 @@
 
 :global(:root[data-theme='dark']) .community,
 :global(:root[data-theme='dark']) .values {
-  background: #10182f;
+  background: #111a26;
   color: #f4edda;
 }
 
 :global(:root[data-theme='dark']) .partners {
-  background: #17233e;
+  background: #1b2532;
   color: #f4edda;
 }
 
 :global(:root[data-theme='dark']) .team,
 :global(:root[data-theme='dark']) .conduct {
-  background: #1b3556;
+  background: #1a3652;
 }
 
 :global(:root[data-theme='dark']) .community .textLink,

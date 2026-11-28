@@ -468,7 +468,7 @@
 }
 
 :root[data-theme='dark'] :where([data-page~='home']) .kp__frame {
-  border-color: #1a2630;
+  border-color: #1e252e;
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 36px 70px -40px rgb(0 0 0 / 0.9);
 }
 

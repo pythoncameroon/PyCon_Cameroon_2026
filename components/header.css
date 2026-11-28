@@ -194,13 +194,6 @@
   font-weight: 600;
 }
 
-.bar .lang__btn {
-  font-family: var(--font-inter);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.theme,
 .menu-btn {
   display: grid;
   place-items: center;
@@ -217,18 +210,9 @@
     background 0.2s;
 }
 
-.theme:hover,
 .menu-btn:hover {
   border-color: var(--river);
   color: var(--river);
-}
-
-.theme svg {
-  transition: transform 0.6s var(--ease);
-}
-
-.theme:hover svg {
-  transform: rotate(40deg);
 }
 
 .menu-btn {
@@ -374,16 +358,14 @@
 }
 
 .menu__prefs {
-  display: flex;
-  gap: 10px;
+  align-self: flex-start;
   margin-top: 8px;
 }
 
 /* phones: just the logo and the menu; language and theme live inside the menu */
 @media (max-width: 520px) {
   .bar .bar__cta,
-  .bar .bar__lang,
-  .bar .bar__theme {
+  .bar .bar__prefs {
     display: none;
   }
   .bar__in,
@@ -405,12 +387,197 @@
     margin-top: 4px;
     font-size: 9.5px;
   }
-  .theme,
   .menu-btn {
     width: 44px;
     height: 44px;
   }
   .menu-btn__lines {
     top: 20px;
+  }
+}
+
+/* ——— preferences capsule: EN | FR on a sliding thumb, then day / night ——— */
+
+.prefs {
+  --prefs-in: 40px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+  padding: 4px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink) 4%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 11%, transparent);
+}
+
+.lang {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-auto-columns: var(--prefs-in);
+  grid-auto-flow: column;
+  height: 100%;
+}
+
+.lang::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: var(--prefs-in);
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow:
+    0 1px 1px rgb(10 20 40 / 0.14),
+    0 6px 14px -6px rgb(10 20 40 / 0.5);
+  transition: transform 380ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.lang[data-active='fr']::before {
+  transform: translateX(var(--prefs-in));
+}
+
+.lang__btn {
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-3);
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 240ms var(--ease);
+}
+
+.lang__btn[aria-pressed='true'] {
+  color: var(--bg);
+}
+
+.prefs__rule {
+  width: 1px;
+  height: 20px;
+  margin-inline: 2px;
+  background: color-mix(in oklab, var(--ink) 16%, transparent);
+}
+
+.theme {
+  display: grid;
+  place-items: center;
+  width: var(--prefs-in);
+  height: var(--prefs-in);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease),
+    transform 140ms ease-out;
+}
+
+.lang__btn:focus-visible,
+.theme:focus-visible {
+  outline: 2px solid var(--river);
+  outline-offset: 2px;
+}
+
+.theme:active {
+  transform: scale(0.92);
+}
+
+.theme__icon {
+  overflow: visible;
+}
+
+/* day: the sun stands over the water; night: it has set and the moon and a star are up */
+.theme__sun,
+.theme__moon,
+.theme__star {
+  transition:
+    transform 480ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 320ms ease;
+}
+
+.theme__rays {
+  transform-origin: 12px 12px;
+  transition:
+    transform 480ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 260ms ease;
+}
+
+.theme__sun {
+  transition-delay: 120ms;
+}
+
+.theme__moon {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.theme__star {
+  opacity: 0;
+  transform: translateY(4px) scale(0.4);
+  transform-origin: 18.6px 4.5px;
+}
+
+.theme__water {
+  opacity: 0.5;
+}
+
+:root[data-theme='dark'] .theme__sun {
+  transform: translateY(9px);
+  transition-delay: 0ms;
+}
+
+:root[data-theme='dark'] .theme__rays {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+:root[data-theme='dark'] .theme__moon {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+:root[data-theme='dark'] .theme__star {
+  opacity: 1;
+  transform: none;
+  transition-delay: 240ms;
+}
+
+:root[data-theme='dark'] .lang::before {
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.3),
+    0 6px 16px -6px rgb(0 0 0 / 0.7);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang__btn:not([aria-pressed='true']):hover {
+    color: var(--ink);
+  }
+
+  .theme:hover {
+    background: color-mix(in oklab, var(--ink) 8%, transparent);
+  }
+
+  .theme:hover .theme__rays {
+    transform: rotate(22deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang::before,
+  .theme__sun,
+  .theme__moon,
+  .theme__star,
+  .theme__rays {
+    transition-duration: 0ms;
+    transition-delay: 0ms;
   }
 }

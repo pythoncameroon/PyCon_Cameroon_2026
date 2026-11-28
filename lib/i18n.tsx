@@ -93,7 +93,7 @@ export const useLang = () => useContext(LangContext);
 export function LangSwitch({ className = '' }: { className?: string }) {
   const { lang, setLang, t } = useLang();
   return (
-    <div className={`lang ${className}`} role="group" aria-label={t.language}>
+    <div className={`lang ${className}`} role="group" aria-label={t.language} data-active={lang}>
       {(['en', 'fr'] as const).map((l) => (
         <button
           key={l}

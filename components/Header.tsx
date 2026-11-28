@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { LangSwitch, useLang } from '../lib/i18n';
 import { LINKS, NAV, SITE, SOCIAL } from '../lib/site';
 import Image from 'next/image';
@@ -102,8 +102,7 @@ export default function Header() {
           </nav>
 
           <div className="bar__end">
-            <LangSwitch className="bar__lang" />
-            <ThemeToggle className="bar__theme" />
+            <Prefs className="bar__prefs" />
             <Link className="btn btn--blue bar__cta" href="/#updates">
               {t.getUpdates} <Arrow dir="out" />
             </Link>
@@ -147,10 +146,7 @@ export default function Header() {
               <Link className="btn btn--blue" href="/#updates">
                 {t.getUpdates} <Arrow dir="out" />
               </Link>
-              <div className="menu__prefs">
-                <LangSwitch />
-                <ThemeToggle />
-              </div>
+              <Prefs className="menu__prefs" />
               <p className="eyebrow">{t.pastEdition}</p>
               <a className="link" href={LINKS.past2026} target="_blank" rel="noreferrer">
                 PyCon Cameroon 2026 · Yaoundé
@@ -175,9 +171,21 @@ export default function Header() {
   );
 }
 
+/** Language and theme share one capsule: a sliding EN/FR thumb, then the day/night switch. */
+function Prefs({ className = '' }: { className?: string }) {
+  return (
+    <div className={`prefs ${className}`}>
+      <LangSwitch />
+      <span className="prefs__rule" aria-hidden="true" />
+      <ThemeToggle />
+    </div>
+  );
+}
+
 function ThemeToggle({ className = '' }: { className?: string }) {
   const { t } = useLang();
   const [theme, setTheme] = useState<'light' | 'dark' | null>(null);
+  const sky = `sky-${useId().replace(/:/g, '')}`;
 
   // The bar and the phone menu each render a toggle: both follow <html data-theme>, whichever was pressed.
   useEffect(() => {
@@ -190,15 +198,23 @@ function ThemeToggle({ className = '' }: { className?: string }) {
   }, []);
 
   const toggle = () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('pycon:theme', next);
-    } catch {
-      // storage blocked: the switch still works for this visit
-    }
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const apply = () => {
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('pycon:theme', next);
+      } catch {
+        // storage blocked: the switch still works for this visit
+      }
+    };
+    // The page crossfades between themes where the browser can; otherwise it switches at once.
+    const doc = document as Document & { startViewTransition?: (update: () => void) => unknown };
+    if (doc.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) doc.startViewTransition(apply);
+    else apply();
   };
 
+  // The icon is the Wouri at day or night: the sun sets below the waterline and the moon rises. CSS keys off <html data-theme>.
   return (
     <button
       type="button"
@@ -207,16 +223,23 @@ function ThemeToggle({ className = '' }: { className?: string }) {
       aria-label={theme === 'dark' ? t.themeLight : t.themeDark}
       title={theme === 'dark' ? t.themeLight : t.themeDark}
     >
-      {theme === 'dark' ? (
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-          <circle cx="10" cy="10" r="3.6" />
-          <path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" />
-        </svg>
-      ) : (
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-          <path d="M16.6 12.4A7 7 0 0 1 7.6 3.4a7 7 0 1 0 9 9Z" />
-        </svg>
-      )}
+      <svg className="theme__icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <defs>
+          <clipPath id={sky}>
+            <rect x="0" y="0" width="24" height="16.2" />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${sky})`}>
+          <g className="theme__sun">
+            <circle cx="12" cy="12" r="3.9" />
+            <path className="theme__rays" d="M12 4.6V3M6.75 6.75 5.6 5.6M17.25 6.75 18.4 5.6M4.6 12H3M21 12h-1.6" />
+          </g>
+          <path className="theme__moon" d="M14.6 6.2a5 5 0 1 0 2.9 7.1 4.1 4.1 0 0 1-2.9-7.1Z" />
+          <path className="theme__star" d="M18.6 3.4v2.2M17.5 4.5h2.2" />
+        </g>
+        <path d="M3 16.5h18" />
+        <path className="theme__water" d="M7 20h10" />
+      </svg>
     </button>
   );
 }

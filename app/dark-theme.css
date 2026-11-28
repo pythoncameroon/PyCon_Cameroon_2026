@@ -7,8 +7,8 @@
   --field-accent: #a9c8e1;
   --field-highlight: #f3c857;
   --field-tone: #a9c8e1;
-  --field-paper: #1b2949;
-  background: #10182f;
+  --field-paper: #202b3a;
+  background: #111a26;
   color: #f4edda;
 }
 
@@ -20,8 +20,8 @@
   --field-accent: #f3c857;
   --field-highlight: #f3c857;
   --field-tone: #f3c857;
-  --field-paper: #1b2949;
-  background: linear-gradient(145deg, #1b3556, #172742 70%, #13223d);
+  --field-paper: #202b3a;
+  background: linear-gradient(145deg, #1a3652, #13293f 70%, #0e243a);
   color: #f4edda;
 }
 
@@ -33,8 +33,8 @@
   --field-accent: #f3c857;
   --field-highlight: #f3c857;
   --field-tone: #f3c857;
-  --field-paper: #1b2949;
-  background: #080e20;
+  --field-paper: #202b3a;
+  background: #08101a;
   color: #f4edda;
 }
 
@@ -46,8 +46,8 @@
   --field-accent: #a9c8e1;
   --field-highlight: #f3c857;
   --field-tone: #f3c857;
-  --field-paper: #1b2949;
-  background: #30291b;
+  --field-paper: #202b3a;
+  background: var(--sun-glow), var(--sun-night);
   color: #f4edda;
 }
 
@@ -58,12 +58,12 @@
 }
 
 :root[data-theme='dark'] .hx {
-  --hx-ground: #294565;
+  --hx-ground: #2a4661;
   --hx-cream: #f4edda;
   --hx-paper: #f4edda;
   --hx-sun: #f3c857;
   --hx-ink: #122e39;
-  --hx-navy: #19264c;
+  --hx-navy: #1d293a;
   --hx-mist: #d0d9e2;
   --hx-line: #9ab1c4;
 }
@@ -75,28 +75,28 @@
 
 /* Inner-page openings use the same palette as the home page fields. */
 :root[data-theme='dark'] .intro--paper {
-  --intro-ground: #10182f;
+  --intro-ground: #111a26;
   --intro-ink: #f4edda;
   --intro-highlight: #a9c8e1;
   --intro-copy: #c2ccd9;
 }
 
 :root[data-theme='dark'] .intro--river {
-  --intro-ground: #1b3556;
+  --intro-ground: #1a3652;
   --intro-ink: #f4edda;
   --intro-highlight: #f3c857;
   --intro-copy: #c7d3df;
 }
 
 :root[data-theme='dark'] .intro--night {
-  --intro-ground: #080e20;
+  --intro-ground: #08101a;
   --intro-ink: #f4edda;
   --intro-highlight: #f3c857;
   --intro-copy: #bac6d6;
 }
 
 :root[data-theme='dark'] .intro--sun {
-  --intro-ground: #30291b;
+  --intro-ground: var(--sun-night);
   --intro-ink: #f4edda;
   --intro-highlight: #f3c857;
   --intro-copy: #d2c8aa;
@@ -104,7 +104,7 @@
 
 /* Homepage uses a dedicated sponsor paper token outside the field utilities. */
 :root[data-theme='dark'] .sponsors {
-  --sponsors-paper: #10182f;
+  --sponsors-paper: #111a26;
 }
 
 :root[data-theme='dark'] .sponsors__tier {
@@ -129,7 +129,7 @@
 }
 
 :root[data-theme='dark'] main#main .finale.f-sun {
-  background: #30291b;
+  background: var(--sun-glow), var(--sun-night);
   color: #f4edda;
 }
 
@@ -155,7 +155,7 @@
 :root[data-theme='dark'] .principles-sec,
 :root[data-theme='dark'] .there,
 :root[data-theme='dark'] .stay {
-  background: #10182f;
+  background: #111a26;
   color: #f4edda;
   --ink: #f4edda;
   --ink-2: #c2ccd9;
@@ -166,16 +166,16 @@
 }
 
 :root[data-theme='dark'] .principles li {
-  background: #17233e;
+  background: #1b2532;
   color: #f4edda;
 }
 
 :root[data-theme='dark'] .principles li:nth-child(3n + 2) {
-  background: #1b2949;
+  background: #202b3a;
 }
 
 :root[data-theme='dark'] .guide__index {
-  background: #1b2949;
+  background: #202b3a;
   color: #f4edda;
   box-shadow: 0 18px 34px -28px rgb(0 0 0 / 0.8);
 }
@@ -186,7 +186,7 @@
 
 :root[data-theme='dark'] .sponsor-cover,
 :root[data-theme='dark'] .sp-cfp-cta {
-  background: #30291b;
+  background: var(--sun-glow), var(--sun-night);
   color: #f4edda;
 }
 
@@ -217,17 +217,17 @@
 
 :root[data-theme='dark'] .sponsor-directory__logo {
   border-color: rgb(244 237 218 / 0.14);
-  background: #17233e;
+  background: #1b2532;
 }
 
 :root[data-theme='dark'] .sponsor-directory__logo:hover {
   border-color: rgb(243 200 87 / 0.45);
-  background: #1b2949;
+  background: #202b3a;
 }
 
 :root[data-theme='dark'] .wall-card__print--0,
 :root[data-theme='dark'] .wall-card__print--2 {
-  --print-bg: #1b2949;
+  --print-bg: #202b3a;
 }
 
 :root[data-theme='dark'] .wall-card__print--1 {
@@ -246,7 +246,7 @@
 /* Venue guide cards keep their layout while changing to layered navy surfaces. */
 :root[data-theme='dark'] .v-address {
   border-color: rgb(244 237 218 / 0.15);
-  background: #1b2949;
+  background: #202b3a;
   box-shadow: 8px 8px 0 rgb(0 0 0 / 0.22);
 }
 
@@ -260,13 +260,13 @@
 :root[data-theme='dark'] .v-trip-card,
 :root[data-theme='dark'] .v-sight-card {
   border-color: rgb(244 237 218 / 0.15);
-  background: #17233e;
+  background: #1b2532;
   box-shadow: 8px 8px 0 rgb(0 0 0 / 0.22);
   color: #f4edda;
 }
 
 :root[data-theme='dark'] .v-trip-card--arrival {
-  background: #1b2949;
+  background: #202b3a;
 }
 
 :root[data-theme='dark'] .v-trip-card > p,
@@ -297,7 +297,7 @@
 
 /* Agenda's full-screen detail sheet has a paper-colored reading pane in light mode. */
 :root[data-theme='dark'] .program-detail {
-  --brand-paper: #10182f;
+  --brand-paper: #111a26;
   --brand-night: #f4edda;
   --brand-river: #a9c8e1;
 }
