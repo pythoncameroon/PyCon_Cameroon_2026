@@ -129,5 +129,3 @@ Image credits for partner logos are listed in [`public/partners/SOURCES.md`](pub
 ## Community
 
 [WhatsApp](https://chat.whatsapp.com/Ckc80ophGEH0NJFmZAzDMr) · [Discord](https://discord.gg/mC5zzqGmQ5) · [LinkedIn](https://linkedin.com/company/PythonCameroon) · [YouTube](https://www.youtube.com/@PythonCameroon) · [X](https://x.com/PythonCameroon) · [GitHub](https://github.com/PythonCameroon)
-
-Organised by volunteers from the Python Cameroon community.
