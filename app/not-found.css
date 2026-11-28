@@ -203,93 +203,145 @@
   background: var(--taxi);
 }
 
-@media (max-width: 900px) {
+/* Compact, single-column destination card is the default on phones. */
+.not-found {
+  min-height: 0;
+  padding-block: 50px 44px;
+}
+
+.not-found__in {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.not-found__copy {
+  grid-row: 1;
+  padding-block: 0;
+}
+
+.not-found__title {
+  max-width: 11ch;
+  font-size: clamp(52px, 13vw, 76px);
+}
+
+.not-found__lede {
+  max-width: 32ch;
+  margin-top: 18px;
+  font-size: 19px;
+}
+
+.not-found__home {
+  margin-top: 19px;
+}
+
+.not-found__aside {
+  margin-top: 18px;
+  font-size: clamp(19px, 5vw, 21px);
+}
+
+.not-found__map {
+  grid-row: 2;
+  min-height: clamp(238px, 75vw, 360px);
+  margin-inline: -6px;
+}
+
+.not-found__weave {
+  top: 1%;
+  width: 128px;
+}
+
+.not-found__mark {
+  top: 14%;
+  right: 3%;
+  height: 86px;
+}
+
+.not-found__map-label--start {
+  bottom: 4%;
+}
+
+.not-found__stamp {
+  right: 6%;
+  bottom: 2%;
+}
+
+@media (min-width: 681px) {
+  .not-found {
+    min-height: min(780px, 100svh);
+    padding-block: clamp(44px, 7vh, 88px);
+  }
+
   .not-found__in {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
     gap: 24px;
   }
 
-  .not-found__map {
-    min-height: 390px;
-  }
-
-  .not-found__title {
-    font-size: clamp(54px, 7vw, 72px);
-  }
-}
-
-@media (max-width: 680px) {
-  .not-found {
-    min-height: 0;
-    padding-block: 50px 44px;
-  }
-
-  .not-found__in {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-
   .not-found__copy {
-    grid-row: 1;
-    padding-block: 0;
+    grid-row: auto;
+    padding-block: 28px;
   }
 
   .not-found__title {
-    max-width: 11ch;
-    font-size: clamp(54px, 13vw, 76px);
+    max-width: 10ch;
+    font-size: clamp(54px, 7vw, 72px);
   }
 
   .not-found__lede {
-    max-width: 32ch;
-    margin-top: 18px;
-    font-size: 19px;
+    max-width: 34ch;
+    margin-top: 25px;
+    font-size: clamp(19px, 1.8vw, 23px);
   }
 
   .not-found__home {
-    margin-top: 19px;
+    margin-top: 24px;
   }
 
   .not-found__aside {
-    margin-top: 18px;
+    margin-top: 29px;
+    font-size: 21px;
   }
 
   .not-found__map {
-    grid-row: 2;
-    min-height: clamp(260px, 75vw, 360px);
-    margin-inline: -6px;
+    grid-row: auto;
+    min-height: 390px;
+    margin-inline: 0;
   }
 
   .not-found__weave {
-    top: 1%;
-    width: 128px;
+    top: 2%;
+    width: clamp(120px, 16vw, 206px);
   }
 
   .not-found__mark {
-    top: 14%;
-    right: 3%;
-    height: 86px;
+    top: 16%;
+    height: auto;
   }
 
   .not-found__map-label--start {
-    bottom: 4%;
+    bottom: 8%;
   }
 
   .not-found__stamp {
-    right: 6%;
-    bottom: 2%;
+    right: 7%;
+    bottom: 6%;
   }
 }
 
-@media (max-width: 390px) {
+@media (min-width: 901px) {
+  .not-found {
+    min-height: min(780px, 100svh);
+  }
+
+  .not-found__in {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(24px, 4.5vw, 68px);
+  }
+
   .not-found__map {
-    min-height: 238px;
+    min-height: clamp(370px, 42vw, 540px);
   }
 
   .not-found__title {
-    font-size: 52px;
-  }
-
-  .not-found__aside {
-    font-size: 19px;
+    font-size: clamp(58px, 6.2vw, 88px);
   }
 }

@@ -202,16 +202,80 @@
   color: rgb(18 46 57 / 0.72);
 }
 
-@media (max-width: 960px) {
-  .inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 34px;
-    min-height: 0;
-    padding-block: 48px 56px;
-  }
+/* Start with the stacked phone composition; wider screens progressively open it up. */
+.inner {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  min-height: 0;
+  padding-block: 34px 42px;
+}
 
-  .copy {
-    max-width: 700px;
+.copy {
+  max-width: 700px;
+}
+
+.title {
+  font-size: clamp(58px, 14.5vw, 78px);
+}
+
+.lede {
+  margin-top: 23px;
+  font-size: 16px;
+}
+
+.actions {
+  gap: 10px 18px;
+  margin-top: 24px;
+}
+
+.primary {
+  min-height: 48px;
+  padding-inline: 17px;
+  font-size: 13px;
+}
+
+.secondary {
+  min-height: 40px;
+  font-size: 11px;
+}
+
+.mosaic {
+  justify-self: start;
+  width: min(100%, 700px);
+  height: clamp(340px, 104vw, 440px);
+}
+
+.frame {
+  border-width: 4px;
+}
+
+.frameMain {
+  right: 1%;
+  width: 85%;
+  height: 59%;
+}
+
+.frameNotes {
+  bottom: 15%;
+  width: 49%;
+  height: 33%;
+}
+
+.frameLunch {
+  bottom: 13%;
+  width: 46%;
+  height: 32%;
+}
+
+.caption {
+  gap: 10px;
+  font-size: 9px;
+}
+
+@media (min-width: 601px) {
+  .inner {
+    gap: 34px;
+    padding-block: 48px 56px;
   }
 
   .title {
@@ -219,72 +283,54 @@
   }
 
   .mosaic {
-    justify-self: start;
-    width: min(100%, 700px);
     height: clamp(420px, 66vw, 540px);
-  }
-}
-
-@media (max-width: 600px) {
-  .inner {
-    gap: 26px;
-    padding-block: 34px 42px;
-  }
-
-  .title {
-    font-size: clamp(58px, 14.5vw, 78px);
-  }
-
-  .lede {
-    margin-top: 23px;
-    font-size: 16px;
-  }
-
-  .actions {
-    gap: 10px 18px;
-    margin-top: 24px;
-  }
-
-  .primary {
-    min-height: 48px;
-    padding-inline: 17px;
-    font-size: 13px;
-  }
-
-  .secondary {
-    min-height: 40px;
-    font-size: 11px;
-  }
-
-  .mosaic {
-    height: clamp(340px, 104vw, 440px);
   }
 
   .frame {
-    border-width: 4px;
+    border-width: 6px;
   }
 
   .frameMain {
-    right: 1%;
-    width: 85%;
-    height: 59%;
+    right: 2%;
+    width: 81%;
+    height: 61%;
   }
 
   .frameNotes {
-    bottom: 15%;
-    width: 49%;
-    height: 33%;
+    width: 48%;
+    height: 34%;
   }
 
   .frameLunch {
-    bottom: 13%;
-    width: 46%;
-    height: 32%;
+    width: 45%;
+    height: 33%;
   }
 
   .caption {
-    gap: 10px;
-    font-size: 9px;
+    gap: 16px;
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 961px) {
+  .inner {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: clamp(42px, 6.4vw, 92px);
+    min-height: min(760px, max(560px, calc(100svh - 104px)));
+    padding-block: clamp(44px, 5.7vw, 76px);
+  }
+
+  .copy {
+    max-width: 620px;
+  }
+
+  .title {
+    font-size: clamp(64px, 7.2vw, 100px);
+  }
+
+  .mosaic {
+    justify-self: end;
+    height: clamp(420px, 44vw, 580px);
   }
 }
 

@@ -58,6 +58,10 @@
   text-transform: uppercase;
 }
 
+.attend-cover__action {
+  margin-top: 20px;
+}
+
 .attend-cover__photo {
   min-width: 0;
 }
