@@ -400,114 +400,6 @@
   line-height: 1.3;
 }
 
-:where([data-page~='inner']) .wall__status {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  color: var(--ink-3);
-  font-size: 13px;
-}
-
-:where([data-page~='inner']) .wall__status-count {
-  color: var(--river);
-  font-family: var(--font-inter);
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-:where([data-page~='inner']) .wall__topic-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 8px;
-}
-
-:where([data-page~='inner']) .wall__topic-head-copy {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-}
-
-:where([data-page~='inner']) .wall__topic-label {
-  color: var(--ink-3);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-}
-
-:where([data-page~='inner']) .wall__reset,
-:where([data-page~='inner']) .wall__empty button {
-  min-height: 44px;
-  padding: 0 4px;
-  border: 0;
-  background: none;
-  color: var(--river);
-  font-size: 13px;
-  font-weight: 650;
-  text-decoration: underline;
-  text-decoration-color: var(--rule-strong);
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-
-:where([data-page~='inner']) .wall__filters {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 8px;
-  margin: 0 calc(-1 * var(--gutter)) 24px;
-  padding: 2px var(--gutter) 12px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-color: var(--rule-strong) transparent;
-  scrollbar-width: thin;
-  scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch;
-}
-
-:where([data-page~='inner']) .wall__filters button {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  scroll-snap-align: start;
-  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease);
-}
-
-:where([data-page~='inner']) .wall__filters button:hover {
-  border-color: var(--rule-strong);
-}
-
-:where([data-page~='inner']) .wall__filters button .mono {
-  color: var(--ink-3);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-:where([data-page~='inner']) .wall__filters button[aria-pressed='true'] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--bg);
-}
-
-:where([data-page~='inner']) .wall__filters button[aria-pressed='true'] .mono {
-  color: inherit;
-  opacity: 0.75;
-}
-
 :where([data-page~='inner']) .wall__list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -621,12 +513,6 @@
   margin-top: 18px;
 }
 
-:where([data-page~='inner']) .wall-card__meta {
-  color: var(--ink-3);
-  font-size: 12px;
-  line-height: 1.4;
-}
-
 :where([data-page~='inner']) .wall-card__name {
   position: relative;
   z-index: 0;
@@ -728,23 +614,6 @@
   --river: var(--brand-river);
 }
 
-:where([data-page~='inner']) .wall__empty {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  padding: 34px 20px;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  background: var(--surface);
-  text-align: center;
-}
-
-:where([data-page~='inner']) .wall__empty > p {
-  font-family: var(--font-inter);
-  font-size: 18px;
-  font-weight: 650;
-}
-
 @media (hover: hover) {
   :where([data-page~='inner']) .wall-card:hover .wall-card__print {
     transform: rotate(0deg) translateY(-5px);
@@ -762,16 +631,6 @@
   }
 }
 
-@media (min-width: 760px) {
-  :where([data-page~='inner']) .wall__filters {
-    flex-wrap: wrap;
-    margin: 0 0 30px;
-    padding: 2px 0;
-    overflow: visible;
-    scroll-snap-type: none;
-  }
-}
-
 @media (min-width: 1060px) {
   :where([data-page~='inner']) .wall__list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -784,7 +643,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where([data-page~='inner']) .wall__filters button,
   :where([data-page~='inner']) .wall-card__print,
   :where([data-page~='inner']) .wall-card__photo {
     transition: none;
