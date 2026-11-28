@@ -5,6 +5,7 @@ import { EDITION_2026, FORMATS_2026, KEYNOTES_2026, LANGUAGES_2026, PHOTOS, SPON
 import { LINKS } from '../../../lib/site';
 import { pageMetadata } from '../../../lib/seo';
 import '../../pages.css';
+import { T, type L } from '../../../components/T';
 
 export const metadata = pageMetadata({
   title: 'PyCon Cameroon 2026 Report | Yaoundé',
@@ -32,7 +33,7 @@ export default function Report2026Page() {
       >
         <dl className="facts report-intro__facts">
           <div><dt>Edition</dt><dd>{EDITION_2026.name}</dd></div>
-          <div><dt>Dates</dt><dd>{EDITION_2026.dates}</dd></div>
+          <div><dt>Dates</dt><dd><T v={EDITION_2026.dates} /></dd></div>
           <div><dt>Venue</dt><dd>{EDITION_2026.venue}</dd></div>
           <div><dt>Languages</dt><dd>English · French · bilingual</dd></div>
         </dl>
@@ -47,9 +48,9 @@ export default function Report2026Page() {
           <Head label="The edition, at a glance" id="report-stats-title" title="A room full of Python people" />
           <dl className="report-stats__grid">
             {STATS_2026.map((stat, index) => (
-              <div className={index === 0 ? 'report-stat report-stat--accent' : 'report-stat'} key={stat.label}>
+              <div className={index === 0 ? 'report-stat report-stat--accent' : 'report-stat'} key={stat.label.en}>
                 <dt>{stat.value}</dt>
-                <dd>{stat.label}</dd>
+                <dd><T v={stat.label} /></dd>
               </div>
             ))}
           </dl>
@@ -76,7 +77,7 @@ export default function Report2026Page() {
             {KEYNOTES_2026.map((keynote) => (
               <li key={keynote.name}>
                 <Figure photo={keynote.photo} ratio="4 / 5" sizes="(min-width: 900px) 30vw, 90vw" top />
-                <p className="eyebrow report-keynotes__day">{keynote.day.replace(' · ', ' / ')} · {keynote.lang}</p>
+                <p className="eyebrow report-keynotes__day"><T en={keynote.day.en.replace(' · ', ' / ')} fr={keynote.day.fr.replace(' · ', ' / ')} /> · {keynote.lang}</p>
                 <h3 className="h3">{keynote.name}</h3>
                 <p className="muted">{keynote.role}</p>
                 <p className="report-keynotes__talk">“{keynote.talk}”</p>
@@ -135,14 +136,14 @@ export default function Report2026Page() {
   );
 }
 
-function ReportBars({ title, items, max }: { title: string; items: readonly { label: string; value: number }[]; max: number }) {
+function ReportBars({ title, items, max }: { title: string; items: readonly { label: L; value: number }[]; max: number }) {
   return (
     <div className="report-bars">
       <h3 className="h3">{title}</h3>
       <ul>
         {items.map((item) => (
-          <li key={item.label}>
-            <div className="report-bars__meta"><span>{item.label}</span><span className="mono">{item.value}</span></div>
+          <li key={item.label.en}>
+            <div className="report-bars__meta"><span><T v={item.label} /></span><span className="mono">{item.value}</span></div>
             <span className="report-bars__track" aria-hidden="true">
               <span style={{ width: `${(item.value / max) * 100}%` }} />
             </span>

@@ -6,6 +6,7 @@ import { KEYNOTES_2026 } from '../../content/edition2026';
 import { LINKS, STATUS } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
 import '../pages.css';
+import { T } from '../../components/T';
 
 export const metadata = pageMetadata({
   title: 'Speakers & Call for Proposals',
@@ -77,7 +78,7 @@ export default function SpeakersPage() {
                 <Figure photo={k.photo} ratio="4 / 5" caption={false} top parallax sizes="(min-width: 900px) 30vw, 100vw" />
                 <div className="sp-kn__text">
                   <p className="mono sp-kn__meta">
-                    0{i + 1} · {k.day} · {k.lang === 'FR' ? 'In French' : 'In English'}
+                    0{i + 1} · <T v={k.day} /> · {k.lang === 'FR' ? <T en="In French" fr="En français" /> : <T en="In English" fr="En anglais" />}
                   </p>
                   <h3 className="h3">{k.name}</h3>
                   <p className="muted">{k.role}</p>

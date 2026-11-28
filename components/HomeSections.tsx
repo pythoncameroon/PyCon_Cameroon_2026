@@ -61,7 +61,7 @@ function Drift({ items, dir, className = '' }: { items: readonly string[]; dir: 
 }
 
 function SponsorTier({ tierIndex, tier }: { tierIndex: number; tier: (typeof SPONSORS_2026)[number] }) {
-  const tierSlug = tier.tier.toLowerCase().replaceAll(' ', '-');
+  const tierSlug = tier.tier.en.toLowerCase().replaceAll(' ', '-');
   const featured = tierIndex < 2;
 
   return (
@@ -71,7 +71,7 @@ function SponsorTier({ tierIndex, tier }: { tierIndex: number; tier: (typeof SPO
       aria-labelledby={`sponsor-tier-${tierSlug}`}
     >
       <header className="sponsors__tier-meta">
-        <h3 className="sponsors__tier-name" id={`sponsor-tier-${tierSlug}`}>{tier.tier}</h3>
+        <h3 className="sponsors__tier-name" id={`sponsor-tier-${tierSlug}`}><T v={tier.tier} /></h3>
       </header>
       <ul className="sponsors__logos">
         {tier.sponsors.map((sponsor) => {
@@ -220,7 +220,7 @@ export default function HomeSections() {
                   <div className="kp__frame">
                     <Image className="kp__photo" src={k.photo.src} alt={k.photo.alt} fill sizes="(min-width: 960px) 28vw, 78vw" style={{ objectPosition: 'center 20%' }} />
                   </div>
-                  <span className="wv-stk wv-stk--sun kp__day">{k.day.replace(' · ', ', ')}</span>
+                  <span className="wv-stk wv-stk--sun kp__day"><T en={k.day.en.replace(' · ', ', ')} fr={k.day.fr.replace(' · ', ', ')} /></span>
                 </div>
                 <h3 className="kp__name">{k.name}</h3>
                 <p className="kp__role">{k.role}</p>
@@ -250,9 +250,9 @@ export default function HomeSections() {
         </div>
         <div className="wrap sponsors__wall" role="group" aria-label="2026 sponsors by tier">
           <div className="sponsors__featured-pair">
-            {SPONSORS_2026.slice(0, 2).map((tier, i) => <SponsorTier key={tier.tier} tierIndex={i} tier={tier} />)}
+            {SPONSORS_2026.slice(0, 2).map((tier, i) => <SponsorTier key={tier.tier.en} tierIndex={i} tier={tier} />)}
           </div>
-          {SPONSORS_2026.slice(2).map((tier, i) => <SponsorTier key={tier.tier} tierIndex={i + 2} tier={tier} />)}
+          {SPONSORS_2026.slice(2).map((tier, i) => <SponsorTier key={tier.tier.en} tierIndex={i + 2} tier={tier} />)}
         </div>
         <div className="wrap sponsors__endmark">
           <Weave accent />

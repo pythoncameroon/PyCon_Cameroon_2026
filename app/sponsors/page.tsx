@@ -6,6 +6,7 @@ import { PHOTOS, SPONSORS_2026, STATS_2026 } from '../../content/edition2026';
 import { LINKS, SITE } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
 import '../pages.css';
+import { T } from '../../components/T';
 
 export const metadata = pageMetadata({
   title: 'Sponsorship',
@@ -56,9 +57,9 @@ export default function SponsorsPage() {
           <div>
             <dl className="sp-stats" data-stagger>
               {STATS_2026.map((s) => (
-                <div key={s.label}>
+                <div key={s.label.en}>
                   <dt className="number">{s.value}</dt>
-                  <dd>{s.label} in 2026</dd>
+                  <dd><T en={`${s.label.en} in 2026`} fr={`${s.label.fr} en 2026`} /></dd>
                 </div>
               ))}
             </dl>
@@ -84,10 +85,10 @@ export default function SponsorsPage() {
           />
           <div className="sponsor-directory" role="group" aria-label="2026 sponsors by tier">
             {SPONSORS_2026.map((tier, tierIndex) => (
-              <section className={`sponsor-directory__tier${tierIndex < 2 ? ' sponsor-directory__tier--featured' : ''}`} key={tier.tier} aria-labelledby={`sponsor-tier-${tierIndex}`}>
+              <section className={`sponsor-directory__tier${tierIndex < 2 ? ' sponsor-directory__tier--featured' : ''}`} key={tier.tier.en} aria-labelledby={`sponsor-tier-${tierIndex}`}>
                 <div className="sponsor-directory__meta">
                   <p className="eyebrow">2026 supporters</p>
-                  <h3 className="h3" id={`sponsor-tier-${tierIndex}`}>{tier.tier}</h3>
+                  <h3 className="h3" id={`sponsor-tier-${tierIndex}`}><T v={tier.tier} /></h3>
                 </div>
                 <ul className="sponsor-directory__logos" data-stagger>
                   {tier.sponsors.map((sponsor) => {

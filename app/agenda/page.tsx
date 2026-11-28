@@ -3,10 +3,11 @@ import { EDITION_2026 } from '../../content/edition2026';
 import { pageMetadata } from '../../lib/seo';
 import { PageScope } from '../../components/ui';
 import './agenda.css';
+import { T } from '../../components/T';
 
 export const metadata = pageMetadata({
   title: `PyCon Cameroon 2026 Programme | ${EDITION_2026.city}`,
-  description: `Review the PyCon Cameroon 2026 programme in ${EDITION_2026.city}, including Python talks, workshops and community sessions from ${EDITION_2026.dates}.`,
+  description: `Review the PyCon Cameroon 2026 programme in ${EDITION_2026.city}, including Python talks, workshops and community sessions from ${EDITION_2026.dates.en}.`,
   path: '/agenda',
   absoluteTitle: true,
 });
@@ -29,7 +30,7 @@ export default function ProgrammePage() {
               Conference <span className="program-hero__title-accent">Agenda</span>
             </h1>
             <p className="program-hero__when">
-              {EDITION_2026.dates} <span aria-hidden="true">·</span> {EDITION_2026.city}
+              <T v={EDITION_2026.dates} /> <span aria-hidden="true">·</span> {EDITION_2026.city}
             </p>
           </div>
         </div>

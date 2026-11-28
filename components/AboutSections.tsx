@@ -109,9 +109,9 @@ export default function AboutSections() {
             <p className={styles.factsTitle}>One recent gathering, many ways to take part.</p>
             <dl aria-label="PyCon Cameroon 2026 at a glance">
               {COMMUNITY_FACTS.map((fact) => (
-                <div className={styles.fact} key={fact.label}>
+                <div className={styles.fact} key={typeof fact.label === 'string' ? fact.label : fact.label.en}>
                   <dt>{fact.value}</dt>
-                  <dd>{fact.label}</dd>
+                  <dd><T v={fact.label} /></dd>
                 </div>
               ))}
             </dl>
@@ -154,7 +154,7 @@ export default function AboutSections() {
               and ideas.
             </p>
             <ul className={styles.formatList} aria-label="Ways to take part at PyCon Cameroon">
-              {TOP_FORMATS.map((format) => <li key={format.label}>{format.label}</li>)}
+              {TOP_FORMATS.map((format) => <li key={format.label.en}><T v={format.label} /></li>)}
             </ul>
           </div>
         </div>
@@ -213,7 +213,7 @@ export default function AboutSections() {
                   </figcaption>
                 </figure>
                 <h3>{person.name}</h3>
-                <p>{person.role}</p>
+                <p><T v={person.role} /></p>
                 <a href={person.linkedin} target="_blank" rel="noreferrer" aria-label={`${person.name} on LinkedIn`}>
                   LinkedIn <Out />
                 </a>
