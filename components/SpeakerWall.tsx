@@ -81,6 +81,8 @@ function Avatar({ name }: { name: string }) {
 export default function SpeakerWall() {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const mainRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
@@ -88,6 +90,7 @@ export default function SpeakerWall() {
 
   const speaker: Speaker = SORTED[index];
   const sessions = SESSIONS.get(speaker.name) ?? [];
+  const shown = sessions.length > 1 ? [sessions[Math.min(active, sessions.length - 1)]] : sessions;
   const photo = SPEAKER_PHOTOS_2026[speaker.name];
   const prev = SORTED[(index - 1 + SORTED.length) % SORTED.length];
   const next = SORTED[(index + 1) % SORTED.length];
@@ -129,6 +132,9 @@ export default function SpeakerWall() {
     };
   }, [open]);
 
+  // Each speaker opens on their first session.
+  useEffect(() => setActive(0), [index]);
+
   // Keep the address in step with the sheet, and start each speaker at the top.
   useEffect(() => {
     if (!open) return;
@@ -144,6 +150,21 @@ export default function SpeakerWall() {
     }
     openerRef.current?.focus({ preventScroll: true });
     openerRef.current = null;
+  }
+
+  // Arrow keys inside the session tabs move between sessions, not speakers.
+  function handleTabKey(event: ReactKeyboardEvent<HTMLDivElement>) {
+    const last = sessions.length - 1;
+    let next = active;
+    if (event.key === 'ArrowRight') next = active === last ? 0 : active + 1;
+    else if (event.key === 'ArrowLeft') next = active === 0 ? last : active - 1;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = last;
+    else return;
+    event.preventDefault();
+    event.stopPropagation();
+    setActive(next);
+    tabRefs.current[next]?.focus();
   }
 
   function handleKey(event: ReactKeyboardEvent<HTMLDialogElement>) {
@@ -276,7 +297,29 @@ export default function SpeakerWall() {
             </div>
           </div>
 
-          <div className={`sp-sheet__content${sessions.length > 1 ? ' sp-sheet__content--many' : ''}`} key={speaker.name}>
+          <div className="sp-sheet__content" key={speaker.name}>
+            {sessions.length > 1 && (
+              <div aria-label={`Sessions by ${speaker.name}`} className="sp-sheet__switch" onKeyDown={handleTabKey} role="tablist">
+                {sessions.map((session, sessionIndex) => (
+                  <button
+                    aria-controls="sp-session-panel"
+                    aria-selected={sessionIndex === active}
+                    className="sp-sheet__switch-tab"
+                    id={`sp-session-tab-${sessionIndex}`}
+                    key={session.key}
+                    onClick={() => setActive(sessionIndex)}
+                    ref={(element) => { tabRefs.current[sessionIndex] = element; }}
+                    role="tab"
+                    tabIndex={sessionIndex === active ? 0 : -1}
+                    type="button"
+                  >
+                    <span className="sp-sheet__switch-kind">{session.kind}</span>
+                    <span className="sp-sheet__switch-when">{session.day}{session.start ? ` · ${session.start}` : ''}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
             {sessions.length === 0 && complete(speaker.talk) && (
               <article className="sp-session">
                 <h3 className="sp-session__title">{speaker.talk}</h3>
@@ -284,8 +327,14 @@ export default function SpeakerWall() {
               </article>
             )}
 
-            {sessions.map((session) => (
-              <article className="sp-session" key={session.key}>
+            {shown.map((session) => (
+              <article
+                aria-labelledby={sessions.length > 1 ? `sp-session-tab-${active}` : undefined}
+                className="sp-session"
+                id={sessions.length > 1 ? 'sp-session-panel' : undefined}
+                key={session.key}
+                role={sessions.length > 1 ? 'tabpanel' : undefined}
+              >
                 <p className="sp-sheet__tag sp-session__date">
                   PyCon Cameroon <span>·</span> {session.date} <span>·</span> {session.day}
                 </p>

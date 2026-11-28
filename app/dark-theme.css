@@ -322,3 +322,84 @@
 :root[data-theme='dark'] textarea {
   color-scheme: dark;
 }
+
+/* ——— Visibility after dark ———————————————————————————————————————————————
+ * Logo walls: sponsor marks are drawn for light paper (AWS, Valkey, Django, JetBrains and DEFNA
+ * are near-black). After dark every mark reads as one cream monochrome logo, the same weight
+ * for every sponsor. CHAOSS ships on an opaque white box: inverted and screened, the box drops out. */
+:root[data-theme='dark'] .sponsor-logo__mark,
+:root[data-theme='dark'] .sponsor-directory__logo img {
+  filter: brightness(0) invert(0.93) sepia(0.16);
+}
+
+:root[data-theme='dark'] .sponsor-logo--chaoss .sponsor-logo__mark,
+:root[data-theme='dark'] .sponsor-directory__logo img[src*='chaoss'] {
+  filter: grayscale(1) invert(1) sepia(0.16) brightness(0.93);
+  mix-blend-mode: screen;
+}
+
+/* SupraPay's mark is shaded greens with black detail: inverted greys keep the symbol readable */
+:root[data-theme='dark'] .sponsor-logo__mark[src*='suprapay'],
+:root[data-theme='dark'] .sponsor-directory__logo img[src*='suprapay'] {
+  filter: grayscale(1) invert(1) sepia(0.16) brightness(0.93);
+}
+
+:root[data-theme='dark'] .sponsor-logo,
+:root[data-theme='dark'] .sponsor-logo__wordmark,
+:root[data-theme='dark'] .sponsor-logo--black-python-devs .sponsor-logo__wordmark {
+  color: #f4edda;
+}
+
+/* Sponsorship cover: its sentence and button were night navy on the night field */
+:root[data-theme='dark'] .sponsor-cover .lede {
+  color: #d2c8aa;
+}
+
+:root[data-theme='dark'] .sponsor-cover__foot {
+  border-color: rgb(244 237 218 / 0.2);
+}
+
+:root[data-theme='dark'] .sponsor-cover__btn {
+  background: var(--taxi);
+  color: var(--on-taxi);
+  box-shadow: 0 7px 0 rgb(0 0 0 / 0.35);
+}
+
+:root[data-theme='dark'] .sponsor-cover__btn:hover {
+  background: var(--taxi-hover);
+}
+
+/* 2026 report: the keynote section kept its paper ground while its text turned cream */
+:root[data-theme='dark'] .report-keynotes {
+  background: var(--bg-2);
+}
+
+/* Home pillars and the drifting themes row: the river blue goes light, as every other river text does */
+:root[data-theme='dark'] .pillar:not(.pillar--sun) .pillar__word {
+  color: #8bb4d8;
+}
+
+:root[data-theme='dark'] .wv-drift__row--tone {
+  color: #8bb4d8;
+  -webkit-text-stroke-color: #8bb4d8;
+}
+
+/* Agenda: the selected day's date on its sun tab */
+:root[data-theme='dark'] .program__day-tab[aria-selected='true'] .program__tab-date {
+  color: var(--brand-ink);
+}
+
+/* Agenda break icons: registration, meals and community were drawn in paper-mode navy, river and amber */
+:root[data-theme='dark'] .program__activity-icon {
+  border-color: rgb(244 237 218 / 0.24);
+  color: #f4edda;
+}
+
+:root[data-theme='dark'] .program__activity-icon--coffee,
+:root[data-theme='dark'] .program__activity-icon--meal {
+  color: #8bb4d8;
+}
+
+:root[data-theme='dark'] .program__activity-icon--community {
+  color: #f3c857;
+}

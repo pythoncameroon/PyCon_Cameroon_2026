@@ -962,6 +962,85 @@
   animation: sp-rise 520ms var(--sheet-ease) 120ms both;
 }
 
+:where([data-page~='inner']) .sp-sheet__switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: clamp(32px, 5vh, 52px);
+}
+
+:where([data-page~='inner']) .sp-sheet__switch-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease),
+    border-color 200ms var(--ease),
+    color 200ms var(--ease),
+    transform 140ms ease-out;
+}
+
+:where([data-page~='inner']) .sp-sheet__switch-tab:active {
+  transform: scale(0.97);
+}
+
+:where([data-page~='inner']) .sp-sheet__switch-kind {
+  align-self: center;
+  font-family: var(--font-tag);
+  font-size: 11px;
+  font-stretch: 82%;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+:where([data-page~='inner']) .sp-sheet__switch-when {
+  align-self: center;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  transition: color 200ms var(--ease);
+}
+
+:where([data-page~='inner']) .sp-sheet__switch-tab[aria-selected='true'] {
+  border-color: var(--brand-sun);
+  background: var(--brand-sun);
+  color: var(--brand-ink);
+}
+
+:where([data-page~='inner']) .sp-sheet__switch-tab[aria-selected='true'] .sp-sheet__switch-when {
+  color: rgb(18 46 57 / 0.78);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where([data-page~='inner']) .sp-sheet__switch-tab:not([aria-selected='true']):hover {
+    border-color: var(--ink);
+  }
+}
+
+/* switching session: the new one settles in quickly */
+:where([data-page~='inner']) .sp-session[role='tabpanel'] {
+  animation: sp-swap 280ms var(--sheet-ease) both;
+}
+
+@keyframes sp-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 :where([data-page~='inner']) .sp-session + .sp-session {
   margin-top: clamp(56px, 8vh, 88px);
   padding-top: clamp(48px, 7vh, 72px);
@@ -1337,7 +1416,8 @@
   :where([data-page~='inner']) .sp-sheet[open] .sp-sheet__person,
   :where([data-page~='inner']) .sp-sheet__print,
   :where([data-page~='inner']) .sp-sheet__who,
-  :where([data-page~='inner']) .sp-sheet__content {
+  :where([data-page~='inner']) .sp-sheet__content,
+  :where([data-page~='inner']) .sp-session[role='tabpanel'] {
     animation: none;
   }
 
