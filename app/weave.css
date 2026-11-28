@@ -892,15 +892,6 @@
   transform: rotate(-2.5deg);
 }
 
-:where([data-page~='inner']) .reveal__report {
-  color: var(--ink);
-  border-color: var(--rule-strong);
-}
-
-:where([data-page~='inner']) .reveal__report:hover {
-  background: var(--bg-2);
-}
-
 /* Keynotes: three individually tilted prints, with editorial copy below. */
 :where([data-page~='inner']) .sec {
   padding-block: clamp(88px, 10vw, 148px);
@@ -1903,13 +1894,6 @@
     align-items: flex-end;
     gap: 12px;
     flex-wrap: wrap;
-  }
-
-  :where([data-page~='inner']) .reveal__report {
-    flex: 0 0 auto;
-    min-height: 38px;
-    padding: 8px 10px;
-    font-size: 11px;
   }
 
   :where([data-page~='inner']) .sec {

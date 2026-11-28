@@ -198,9 +198,6 @@ export default function HomeSections() {
           <span className="wv-stk wv-stk--paper" data-slap>
             {PHOTOS.closing.caption}
           </span>
-          <Link className="wv-btn wv-btn--line reveal__report" href="/report/2026" data-rise>
-            Read the 2026 edition report <Out />
-          </Link>
         </div>
       </div>
 
