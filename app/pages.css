@@ -2725,7 +2725,17 @@
   background: rgb(255 249 233 / 0.78);
 }
 
+:where([data-page~='inner']) .sponsor-directory__logos > li {
+  min-width: 0;
+}
+
+/* a sponsor alone in its tier gets a double tile, so a long name sits beside its mark inside the card */
+:where([data-page~='inner']) .sponsor-directory__tier:not(.sponsor-directory__tier--featured) .sponsor-directory__logos > li:only-child {
+  grid-column: span 2;
+}
+
 :where([data-page~='inner']) .sponsor-directory__logo img {
+  flex: none;
   width: 58px;
   max-height: 58px;
   object-fit: contain;
@@ -2737,6 +2747,7 @@
 }
 
 :where([data-page~='inner']) .sponsor-directory__logo > span {
+  min-width: 0;
   font-family: var(--font-inter);
   font-size: clamp(15px, 1.8vw, 21px);
   font-weight: 800;

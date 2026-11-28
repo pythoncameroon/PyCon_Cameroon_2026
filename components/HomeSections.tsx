@@ -301,8 +301,6 @@ export default function HomeSections() {
 
       {/* ——— closing call to action: the sun sticker, full size ——— */}
       <section id="updates" className="finale f-sun" aria-labelledby="fn-title">
-        <Weave className="wv-corner wv-corner--tl" />
-        <Weave className="wv-corner wv-corner--br" />
         <div className="wrap finale__in">
           <Title id="fn-title" lead="Thank you for" main="an amazing 2026!" />
           <div className="finale__side">
