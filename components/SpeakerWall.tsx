@@ -85,7 +85,7 @@ export default function SpeakerWall() {
                   </div>
                 </div>
                 <div className="wall-card__text">
-                  <p className="wall-card__meta mono">{speaker.topics.join(' · ')}</p>
+                  {speaker.topics.length > 0 && <p className="wall-card__meta mono">{speaker.topics.join(' · ')}</p>}
                   <h3 className="wall-card__name h3">{speaker.name}</h3>
                   {complete(speaker.role) && <p className="wall-card__role muted">{speaker.role}</p>}
                   {complete(speaker.talk) && <p className="wall-card__talk serif">“{speaker.talk}”</p>}

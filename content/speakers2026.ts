@@ -10,7 +10,6 @@ export const TOPICS = [
   'Web development',
   'DevOps & infrastructure',
   'Open source',
-  'Community',
   'Python core',
   'IoT & hardware',
   'Social impact',
@@ -118,7 +117,7 @@ export const SPEAKERS: Speaker[] = [
     name: 'Daniele Procida',
     role: 'Director of Engineering @ Canonical',
     talk: 'Career Success & The Next 10 Years',
-    topics: ['Community'],
+    topics: [],
   },
   {
     name: 'Emambou Ulrich',
@@ -166,7 +165,7 @@ export const SPEAKERS: Speaker[] = [
     name: 'Linuce Demanou',
     role: 'Camertronix, ML Engineer',
     talk: 'From Belief to Impact: Why Skills Alone Are Not Enough',
-    topics: ['Community'],
+    topics: [],
   },
   {
     name: 'Lobga Julius',
@@ -184,7 +183,7 @@ export const SPEAKERS: Speaker[] = [
     name: 'Marc Daha',
     role: 'Digital Project Manager & CEO | Hinkaku Ltd',
     talk: 'Emploi Tech & IA : Survivre à l’automatisation, exceller…', // truncated in the mockup, confirm
-    topics: ['Community'],
+    topics: [],
   },
   {
     name: 'Marielle Daha',
@@ -226,7 +225,7 @@ export const SPEAKERS: Speaker[] = [
     name: 'Patrick Nounga',
     role: 'Law & HR professional, Head of board of Directors, Huma…', // truncated in the mockup, confirm
     talk: 'Patrick’s Tips to Get a Job/Internship as a Developer',
-    topics: ['Community'],
+    topics: [],
   },
   {
     name: 'Samuel Tiokeng',
