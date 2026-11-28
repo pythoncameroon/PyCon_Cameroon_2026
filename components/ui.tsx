@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import type { Photo } from '../content/edition2026';
 import { SITE } from '../lib/site';
+import { T, type L } from './T';
 import { Weave } from './Weave';
 
 /** A 2026 photo with its caption and credit. `ratio` crops it; `top` keeps the top of the frame. */
@@ -38,8 +39,12 @@ export function Figure({
       </div>
       {caption && photo.caption && (
         <figcaption>
-          <span className="serif">{photo.caption}</span>
-          <span>Photo: PyCon Cameroon 2026</span>
+          <span className="serif">
+            <T v={photo.caption} />
+          </span>
+          <span>
+            <T en="Photo: PyCon Cameroon 2026" fr="Photo : PyCon Cameroon 2026" />
+          </span>
         </figcaption>
       )}
     </figure>
@@ -47,7 +52,7 @@ export function Figure({
 }
 
 /** Section heading: a mono label on a rule, then a big left-aligned title, with an optional aside. */
-export function Head({ label, title, aside, id }: { label: string; title: ReactNode; aside?: ReactNode; id?: string }) {
+export function Head({ label, title, aside, id }: { label: ReactNode; title: ReactNode; aside?: ReactNode; id?: string }) {
   return (
     <div className="head" data-reveal>
       <div className="head__eyebrow">
@@ -64,6 +69,20 @@ export function Head({ label, title, aside, id }: { label: string; title: ReactN
   );
 }
 
+function IntroLines({ text }: { text: string }) {
+  return (
+    <>
+      {text.split('\n').map((line, i) => (
+        <span className="line-mask" key={`${i}-${line}`}>
+          <span className={`intro__line intro__line--${i + 1}`} data-hero-line>
+            {line}
+          </span>
+        </span>
+      ))}
+    </>
+  );
+}
+
 /** The opening of an inner page. Each page passes its own visual in `children`. */
 export function PageIntro({
   label,
@@ -72,8 +91,9 @@ export function PageIntro({
   children,
   variant = 'river',
 }: {
-  label: string;
-  title: string;
+  label: ReactNode;
+  /** Lines split on '\n'; pass an `L` for both languages. */
+  title: string | L;
   lede: ReactNode;
   children?: ReactNode;
   variant?: 'river' | 'paper' | 'night' | 'sun';
@@ -87,13 +107,18 @@ export function PageIntro({
             {label}
           </p>
           <h1 className="h1 intro__title" id="page-title">
-            {title.split('\n').map((line, i) => (
-              <span className="line-mask" key={`${i}-${line}`}>
-                <span className={`intro__line intro__line--${i + 1}`} data-hero-line>
-                  {line}
+            {typeof title === 'string' ? (
+              <IntroLines text={title} />
+            ) : (
+              <>
+                <span data-l="en" lang="en">
+                  <IntroLines text={title.en} />
                 </span>
-              </span>
-            ))}
+                <span data-l="fr" lang="fr">
+                  <IntroLines text={title.fr} />
+                </span>
+              </>
+            )}
           </h1>
           <div className="lede" data-hero>
             {lede}

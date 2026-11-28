@@ -1,3 +1,4 @@
+import type { L } from '../components/T';
 /** The 2026 edition in Yaoundé: the recap shown across the 2027 site. Source: the 2026 report. */
 
 export const EDITION_2026 = {
@@ -27,9 +28,9 @@ export const LANGUAGES_2026 = [
   { label: 'French', value: 9 },
 ];
 
-export type Photo = { src: string; alt: string; caption?: string };
+export type Photo = { src: string; alt: string; caption?: string | L };
 
-const p = (file: string, alt: string, caption?: string): Photo => ({ src: `/2026/${file}.webp`, alt, caption });
+const p = (file: string, alt: string, caption?: string | L): Photo => ({ src: `/2026/${file}.webp`, alt, caption });
 
 export const PHOTOS = {
   closing: p('day3-01', 'Hundreds of attendees cheering at the front of the hall at the end of PyCon Cameroon 2026', 'Closing session, day 3, Yaoundé'),

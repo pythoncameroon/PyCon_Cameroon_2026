@@ -9,6 +9,7 @@ import { useRef } from 'react';
 import { KEYNOTES_2026, PHOTOS, SPONSORS_2026 } from '../content/edition2026';
 import { LINKS, SITE, SOCIAL, STATUS } from '../lib/site';
 import { Out, Title, Weave } from './Weave';
+import { T } from './T';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -196,7 +197,7 @@ export default function HomeSections() {
         </figure>
         <div className="wrap reveal__cap">
           <span className="wv-stk wv-stk--paper" data-slap>
-            {PHOTOS.closing.caption}
+            <T v={PHOTOS.closing.caption} />
           </span>
         </div>
       </div>

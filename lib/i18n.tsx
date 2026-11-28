@@ -59,6 +59,7 @@ const LangContext = createContext<Ctx>({ lang: 'en', setLang: () => {}, t: DICT.
 
 export function LangProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>('en');
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let saved: string | null = null;
@@ -69,11 +70,13 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     }
     const initial: Lang = saved === 'fr' || saved === 'en' ? saved : navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en';
     setLangState(initial);
+    setReady(true);
   }, []);
 
+  // The boot script already set <html lang> before paint; only write it once the saved choice is known.
   useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
+    if (ready) document.documentElement.lang = lang;
+  }, [lang, ready]);
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
@@ -88,6 +91,12 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
 }
 
 export const useLang = () => useContext(LangContext);
+
+/** For attributes in client components (alt, aria-label, title): `tr('Close', 'Fermer')`. */
+export function useTr() {
+  const { lang } = useLang();
+  return (en: string, fr: string) => (lang === 'fr' ? fr : en);
+}
 
 /** EN | FR segmented switch. */
 export function LangSwitch({ className = '' }: { className?: string }) {

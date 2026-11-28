@@ -51,7 +51,7 @@ export const viewport: Viewport = {
 };
 
 // before the first paint: the saved theme (or the device's), and a flag that JS is running
-const BOOT = `try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('pycon:theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t}catch(e){}`;
+const BOOT = `try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('pycon:theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;var l=localStorage.getItem('pycon:lang');if(l!=='fr'&&l!=='en')l=(navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en';d.lang=l}catch(e){}`;
 
 const SITE_LD = {
   '@context': 'https://schema.org',

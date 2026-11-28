@@ -99,6 +99,12 @@ html {
   text-size-adjust: 100%;
 }
 
+/* both languages are in the page (components/T.tsx); <html lang> decides which one shows */
+html[lang='fr'] [data-l='en'],
+html:not([lang='fr']) [data-l='fr'] {
+  display: none !important;
+}
+
 /* a page's style scope (components/ui.tsx PageScope): matched by selectors, invisible to layout */
 [data-page] {
   display: contents;

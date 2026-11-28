@@ -3,6 +3,7 @@ import { FORMATS_2026, PARTNERS_2026, PHOTOS, STATS_2026, TEAM } from '../conten
 import { LINKS, SITE, SOCIAL } from '../lib/site';
 import { Out } from './Weave';
 import styles from './AboutSections.module.css';
+import { T } from './T';
 
 const WHATSAPP = SOCIAL.find((item) => item.short === 'WhatsApp')?.href ?? '#';
 const DISCORD = SOCIAL.find((item) => item.short === 'Discord')?.href ?? '#';
@@ -70,7 +71,7 @@ export default function AboutSections() {
                 />
               </div>
               <figcaption>
-                <span>{PHOTOS.attendees.caption}</span>
+                <span><T v={PHOTOS.attendees.caption} /></span>
                 <span>01 / together</span>
               </figcaption>
             </figure>
