@@ -3,7 +3,21 @@ import { EDITION_2026 } from '../../content/edition2026';
 import { pageMetadata } from '../../lib/seo';
 import { PageScope } from '../../components/ui';
 import './agenda.css';
+import type { ReactNode } from 'react';
 import { T } from '../../components/T';
+
+/**
+ * Like T, but the language wrappers are <bdi>, not <span>: `.program-hero__when span` styles the
+ * separator dot, so a span wrapper would pick up its accent colour and padding.
+ */
+function Tb({ en, fr }: { en: ReactNode; fr: ReactNode }) {
+  return (
+    <>
+      <bdi data-l="en" lang="en">{en}</bdi>
+      <bdi data-l="fr" lang="fr">{fr}</bdi>
+    </>
+  );
+}
 
 export const metadata = pageMetadata({
   title: `PyCon Cameroon 2026 Programme | ${EDITION_2026.city}`,
@@ -27,10 +41,13 @@ export default function ProgrammePage() {
         <div className="wrap program-hero__in">
           <div className="program-hero__copy">
             <h1 className="program-hero__title" id="programme-title">
-              Conference <span className="program-hero__title-accent">Agenda</span>
+              <T
+                en={<>Conference <span className="program-hero__title-accent">Agenda</span></>}
+                fr={<><span className="program-hero__title-accent">Programme</span> de la conférence</>}
+              />
             </h1>
             <p className="program-hero__when">
-              <T v={EDITION_2026.dates} /> <span aria-hidden="true">·</span> {EDITION_2026.city}
+              <Tb en={EDITION_2026.dates.en} fr={EDITION_2026.dates.fr} /> <span aria-hidden="true">·</span> {EDITION_2026.city}
             </p>
           </div>
         </div>

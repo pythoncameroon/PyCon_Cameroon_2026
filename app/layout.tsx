@@ -7,6 +7,7 @@ import Header from '../components/Header';
 import MotionProvider from '../components/MotionProvider';
 import { LangProvider } from '../lib/i18n';
 import { SITE, SOCIAL } from '../lib/site';
+import { T } from '../components/T';
 
 const sans = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--f-sans', display: 'swap' });
 const display = Bangers({ subsets: ['latin'], weight: '400', variable: '--f-display', display: 'swap' });
@@ -106,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a className="skip" href="#main">
-          Skip to content
+          <T en="Skip to content" fr="Aller au contenu" />
         </a>
         <LangProvider>
           <MotionProvider />

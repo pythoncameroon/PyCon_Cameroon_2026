@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Arrow } from '../../components/Mark';
 import { PageIntro, PageScope } from '../../components/ui';
+import { T } from '../../components/T';
 import './akana.css';
 
 const PROFILE_URL = 'https://cm.pycon.org/akana';
@@ -48,9 +49,16 @@ export default function AkanaPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PROFILE_LD) }} />
       <PageIntro
         variant="river"
-        label="Almight · pseudonym & personal brand"
+        label={<T en="Almight · pseudonym & personal brand" fr="Almight · pseudonyme et marque personnelle" />}
         title={'Akana Signing\nJosias Aaron'}
-        lede={<p>{DESCRIPTION}</p>}
+        lede={
+          <p>
+            <T
+              en={DESCRIPTION}
+              fr="Akana Signing Josias Aaron, connu sous le pseudonyme et la marque personnelle Almight, a réalisé le site web de PyCon Cameroon 2027."
+            />
+          </p>
+        }
       >
         <div className="akana-profile">
           <Image

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { PHOTOS } from '../content/edition2026';
 import { Out } from './Weave';
 import styles from './AboutHero.module.css';
+import { T } from './T';
 
 export default function AboutHero() {
   return (
@@ -10,22 +11,24 @@ export default function AboutHero() {
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.copy}>
           <h1 className={styles.title} id="about-hero-title">
-            <span className={styles.titleLead}>The people</span>
-            <span className={styles.titleScript}>who grow Python</span>
-            <span className={styles.titleClose}>in Cameroon.</span>
+            <span className={styles.titleLead}><T en="The people" fr="Les gens" /></span>
+            <span className={styles.titleScript}><T en="who grow Python" fr="qui font grandir Python" /></span>
+            <span className={styles.titleClose}><T en="in Cameroon." fr="au Cameroun." /></span>
           </h1>
 
           <p className={styles.lede}>
-            PyCon Cameroon is the volunteer-run community that grows Python across the country — and the annual conference
-            that brings everyone together.
+            <T
+              en="PyCon Cameroon is the volunteer-run community that grows Python across the country — and the annual conference that brings everyone together."
+              fr="PyCon Cameroon est la communauté de bénévoles qui fait grandir Python dans tout le pays — et la conférence annuelle qui rassemble tout le monde."
+            />
           </p>
 
           <div className={styles.actions}>
             <Link className={`wv-btn wv-btn--sun ${styles.primary}`} href="#team">
-              Meet the team <Out />
+              <T en="Meet the team" fr="Rencontre l’équipe" /> <Out />
             </Link>
             <Link className={styles.secondary} href="#mission">
-              How we work <Out />
+              <T en="How we work" fr="Notre façon de faire" /> <Out />
             </Link>
           </div>
         </div>

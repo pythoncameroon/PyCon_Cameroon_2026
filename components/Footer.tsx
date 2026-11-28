@@ -2,33 +2,34 @@ import Link from 'next/link';
 import { LINKS, SITE, SOCIAL, datesLabel } from '../lib/site';
 import Image from 'next/image';
 import { Arrow } from './Mark';
+import { T, type L } from './T';
 import './footer.css';
 
-const COLUMNS = [
+const COLUMNS: { title: L; links: { label: L; href: string }[] }[] = [
   {
-    title: 'Conference',
+    title: { en: 'Conference', fr: 'Conférence' },
     links: [
-      { label: 'About PyCon Cameroon', href: '/about' },
-      { label: 'Programme', href: '/agenda' },
-      { label: 'Speakers', href: '/speakers' },
-      { label: 'Code of conduct', href: '/about#code-of-conduct' },
+      { label: { en: 'About PyCon Cameroon', fr: 'À propos de PyCon Cameroon' }, href: '/about' },
+      { label: { en: 'Programme', fr: 'Programme' }, href: '/agenda' },
+      { label: { en: 'Speakers', fr: 'Intervenants' }, href: '/speakers' },
+      { label: { en: 'Code of conduct', fr: 'Code de conduite' }, href: '/about#code-of-conduct' },
     ],
   },
   {
-    title: 'Attend',
+    title: { en: 'Attend', fr: 'Participer' },
     links: [
-      { label: 'Tickets', href: '/attend#tickets' },
-      { label: 'Financial aid', href: '/attend#financial-aid' },
-      { label: 'Visas and invitation letters', href: '/attend#visas' },
-      { label: 'Douala city guide', href: '/venue' },
+      { label: { en: 'Tickets', fr: 'Billets' }, href: '/attend#tickets' },
+      { label: { en: 'Financial aid', fr: 'Aide financière' }, href: '/attend#financial-aid' },
+      { label: { en: 'Visas and invitation letters', fr: 'Visas et lettres d’invitation' }, href: '/attend#visas' },
+      { label: { en: 'Douala city guide', fr: 'Guide de Douala' }, href: '/venue' },
     ],
   },
   {
-    title: 'Sponsors',
+    title: { en: 'Sponsors', fr: 'Sponsors' },
     links: [
-      { label: 'Sponsor 2027', href: '/sponsors' },
-      { label: 'Our 2026 sponsors', href: '/sponsors#thank-you' },
-      { label: 'Contact the team', href: LINKS.mail('PyCon Cameroon 2027') },
+      { label: { en: 'Sponsor 2027', fr: 'Sponsoriser 2027' }, href: '/sponsors' },
+      { label: { en: 'Our 2026 sponsors', fr: 'Nos sponsors 2026' }, href: '/sponsors#thank-you' },
+      { label: { en: 'Contact the team', fr: 'Contacter l’équipe' }, href: LINKS.mail('PyCon Cameroon 2027') },
     ],
   },
 ];
@@ -75,7 +76,9 @@ export default function Footer() {
               <br />
               {SITE.city} {SITE.year}
             </p>
-            <p className="foot__when">{datesLabel()}</p>
+            <p className="foot__when">
+              {SITE.dates ? datesLabel() : <T en={datesLabel()} fr={`${SITE.year} · dates à annoncer`} />}
+            </p>
             <nav className="foot__social" aria-label="Social media">
               {SOCIAL_LINKS.map((social) => (
                 <a
@@ -93,12 +96,16 @@ export default function Footer() {
           </div>
           <nav className="foot__cols" aria-label="Footer">
             {COLUMNS.map((c) => (
-              <div key={c.title}>
-                <h2 className="eyebrow">{c.title}</h2>
+              <div key={c.title.en}>
+                <h2 className="eyebrow">
+                  <T v={c.title} />
+                </h2>
                 <ul>
                   {c.links.map((l) => (
-                    <li key={l.label}>
-                      <Link href={l.href}>{l.label}</Link>
+                    <li key={l.label.en}>
+                      <Link href={l.href}>
+                        <T v={l.label} />
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -108,7 +115,9 @@ export default function Footer() {
         </div>
 
         <div className="foot__past">
-          <p className="eyebrow">Past editions</p>
+          <p className="eyebrow">
+            <T en="Past editions" fr="Éditions précédentes" />
+          </p>
           <a href={LINKS.past2026} target="_blank" rel="noreferrer" className="foot__edition">
             <span className="foot__yr">2026</span>
             <span>Yaoundé</span>
@@ -116,7 +125,9 @@ export default function Footer() {
           </a>
           <Link href="/report/2026" className="foot__edition">
             <span className="foot__yr">2026</span>
-            <span>Event report</span>
+            <span>
+              <T en="Event report" fr="Bilan de l’événement" />
+            </span>
             <Arrow dir="out" />
           </Link>
         </div>
@@ -126,22 +137,33 @@ export default function Footer() {
             © 2026 Python Cameroon ·{' '}
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </p>
-          <p>Photos: PyCon Cameroon 2026 · Logo after La Nouvelle Liberté by Joseph-Francis Sumégné</p>
+          <p>
+            <T
+              en="Photos: PyCon Cameroon 2026 · Logo after La Nouvelle Liberté by Joseph-Francis Sumégné"
+              fr="Photos : PyCon Cameroon 2026 · Logo inspiré de La Nouvelle Liberté de Joseph-Francis Sumégné"
+            />
+          </p>
           <p>
             <a href={LINKS.psf} target="_blank" rel="noreferrer">
-              PyCon is a trademark of the Python Software Foundation
+              <T en="PyCon is a trademark of the Python Software Foundation" fr="PyCon est une marque de la Python Software Foundation" />
             </a>
           </p>
           <nav className="foot__legal" aria-label="Policies and safety">
-            <a href={LINKS.mail('Terms and conditions')}>Terms and Conditions</a>
-            <a href={LINKS.mail('Privacy policy')}>Privacy Policy</a>
-            <Link href="/attend#health">Health &amp; Safety</Link>
+            <a href={LINKS.mail('Terms and conditions')}>
+              <T en="Terms and Conditions" fr="Conditions générales" />
+            </a>
+            <a href={LINKS.mail('Privacy policy')}>
+              <T en="Privacy Policy" fr="Politique de confidentialité" />
+            </a>
+            <Link href="/attend#health">
+              <T en="Health & Safety" fr="Santé et sécurité" />
+            </Link>
           </nav>
         </div>
 
         <p className="foot__signature">
           <Link href="/akana">
-            Built by Almight · Akana Signing Josias Aaron
+            <T en="Built by Almight · Akana Signing Josias Aaron" fr="Conçu par Almight · Akana Signing Josias Aaron" />
           </Link>
         </p>
       </div>

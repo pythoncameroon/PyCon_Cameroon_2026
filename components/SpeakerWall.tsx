@@ -8,6 +8,8 @@ import { SPEAKERS, SPEAKER_PHOTOS_2026, nameKey, speakerPhoto, type Speaker } fr
 import { DAYS, duration, type Session } from '../content/schedule2026';
 import { Arrow } from './Mark';
 import { Weave } from './Weave';
+import { T } from './T';
+import { useTr } from '../lib/i18n';
 
 const complete = (value: string) => value && !value.trim().endsWith('…');
 const SORTED = [...SPEAKERS].sort((a, b) => a.name.localeCompare(b.name));
@@ -33,10 +35,38 @@ const sameName = (a: string, b: string) => {
   return Boolean(x && y) && (x === y || x.startsWith(y) || y.startsWith(x));
 };
 
-const LANGUAGES: Record<string, string> = { EN: 'English', FR: 'French', 'EN / FR': 'English and French', 'FR / EN': 'French and English' };
-const language = (code: string) => LANGUAGES[code] ?? code;
+const LANGUAGES: Record<string, [string, string]> = {
+  EN: ['English', 'Anglais'],
+  FR: ['French', 'Français'],
+  'EN / FR': ['English and French', 'Anglais et français'],
+  'FR / EN': ['French and English', 'Français et anglais'],
+};
+const language = (code: string): [string, string] => LANGUAGES[code] ?? [code, code];
 
-type SpeakerSession = Session & { key: string; day: string; date: string; others: string[] };
+const KINDS_FR: Record<string, string> = { talk: 'conférence', workshop: 'atelier', keynote: 'keynote', panel: 'panel', lightning: 'lightning talk' };
+const kindFr = (kind: string) => KINDS_FR[kind] ?? kind;
+
+/** "Day 2" → "Jour 2". */
+const dayFr = (label: string) => label.replace(/^Day\b/, 'Jour');
+
+const WEEKDAYS: Record<string, string> = {
+  Monday: 'lundi', Tuesday: 'mardi', Wednesday: 'mercredi', Thursday: 'jeudi', Friday: 'vendredi', Saturday: 'samedi', Sunday: 'dimanche',
+};
+const MONTHS: Record<string, string> = {
+  January: 'janvier', February: 'février', March: 'mars', April: 'avril', May: 'mai', June: 'juin',
+  July: 'juillet', August: 'août', September: 'septembre', October: 'octobre', November: 'novembre', December: 'décembre',
+};
+/** "Friday, September 18, 2026" → "vendredi 18 septembre 2026"; anything else is returned unchanged. */
+const dateFr = (date: string) => {
+  const m = date.match(/^(\w+), (\w+) (\d{1,2}), (\d{4})$/);
+  if (!m || !WEEKDAYS[m[1]] || !MONTHS[m[2]]) return date;
+  return `${WEEKDAYS[m[1]]} ${m[3]} ${MONTHS[m[2]]} ${m[4]}`;
+};
+
+/** French copy for descriptions and topics may be added to the schedule; fall back to English until it is. */
+type SessionFr = Session & { descriptionFr?: string; topicFr?: string };
+
+type SpeakerSession = SessionFr & { key: string; day: string; date: string; others: string[] };
 
 const SESSIONS = new Map<string, SpeakerSession[]>(
   SORTED.map((speaker) => [
@@ -87,6 +117,7 @@ export default function SpeakerWall() {
   const mainRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const pressedBackdrop = useRef(false);
+  const tr = useTr();
 
   const speaker: Speaker = SORTED[index];
   const sessions = SESSIONS.get(speaker.name) ?? [];
@@ -198,7 +229,7 @@ export default function SpeakerWall() {
                     <Image
                       className="wall-card__photo"
                       src={itemPhoto}
-                      alt={`Photo of ${item.name}`}
+                      alt={tr(`Photo of ${item.name}`, `Photo de ${item.name}`)}
                       fill
                       sizes="(min-width: 1060px) 30vw, (min-width: 620px) 46vw, calc(100vw - 40px)"
                     />
@@ -217,13 +248,17 @@ export default function SpeakerWall() {
                 {complete(item.role) && <p className="wall-card__role muted">{item.role}</p>}
                 {complete(item.talk) && <p className="wall-card__talk serif">“{item.talk}”</p>}
                 <span className="wall-card__more" aria-hidden="true">
-                  {(SESSIONS.get(item.name)?.length ?? 0) > 1 ? 'Sessions and details' : 'Talk details'}
+                  {(SESSIONS.get(item.name)?.length ?? 0) > 1 ? (
+                    <T en="Sessions and details" fr="Sessions et détails" />
+                  ) : (
+                    <T en="Talk details" fr="Détails de l’intervention" />
+                  )}
                   <Arrow />
                 </span>
               </div>
               <button
                 aria-haspopup="dialog"
-                aria-label={`Talk details for ${item.name}`}
+                aria-label={tr(`Talk details for ${item.name}`, `Détails de l’intervention de ${item.name}`)}
                 className="wall-card__hit"
                 onClick={() => show(itemIndex)}
                 type="button"
@@ -244,57 +279,69 @@ export default function SpeakerWall() {
         onMouseDown={onBackdropDown}
         ref={dialogRef}
       >
-        <section className="sp-sheet__person" aria-label={`About ${speaker.name}`}>
+        <section className="sp-sheet__person" aria-label={tr(`About ${speaker.name}`, `À propos de ${speaker.name}`)}>
 
           <div className="sp-sheet__topline">
             <p className="sp-sheet__tag">PyCon Cameroon <span>·</span> 2026</p>
-            <p className="sp-sheet__tag sp-sheet__tag--muted">Speaker {index + 1} of {SORTED.length}</p>
+            <p className="sp-sheet__tag sp-sheet__tag--muted">
+              {tr(`Speaker ${index + 1} of ${SORTED.length}`, `Intervenant ${index + 1} sur ${SORTED.length}`)}
+            </p>
           </div>
 
           <div className="sp-sheet__stage" key={speaker.name}>
             <div className="sp-sheet__print">
               <div className="sp-sheet__portrait">
                 {photo ? (
-                  <Image src={photo} alt={`Photo of ${speaker.name}`} fill sizes="(min-width: 860px) 340px, 112px" />
+                  <Image src={photo} alt={tr(`Photo of ${speaker.name}`, `Photo de ${speaker.name}`)} fill sizes="(min-width: 860px) 340px, 112px" />
                 ) : (
                   <span className="sp-sheet__monogram" aria-hidden="true">{initials(speaker.name)}</span>
                 )}
               </div>
             </div>
             <div className="sp-sheet__who">
-              <p className="sp-sheet__tag sp-sheet__tag--sun">{sessions.length > 1 ? `Speaker · ${sessions.length} sessions` : 'Speaker'}</p>
+              <p className="sp-sheet__tag sp-sheet__tag--sun">{sessions.length > 1
+                  ? tr(`Speaker · ${sessions.length} sessions`, `Intervenant · ${sessions.length} sessions`)
+                  : tr('Speaker', 'Intervenant')}</p>
               <h2 className="sp-sheet__name" id="sp-sheet-name">{speaker.name}</h2>
               {complete(speaker.role) && <p className="sp-sheet__role">{speaker.role}</p>}
             </div>
           </div>
 
-          <p className="sp-sheet__note">Woven together in Cameroon</p>
+          <p className="sp-sheet__note">
+            <T en="Woven together in Cameroon" fr="Tissé ensemble au Cameroun" />
+          </p>
         </section>
 
         <div className="sp-sheet__main" ref={mainRef}>
           <div className="sp-sheet__bar">
             <p className="sp-sheet__tag sp-sheet__crumb">
-              Speakers <span>·</span> {sessions.length ? [...new Set(sessions.map((session) => session.day))].join(' & ') : '2026'}
+              {tr('Speakers', 'Intervenants')} <span>·</span>{' '}
+              {sessions.length
+                ? tr(
+                    [...new Set(sessions.map((session) => session.day))].join(' & '),
+                    [...new Set(sessions.map((session) => dayFr(session.day)))].join(' et '),
+                  )
+                : '2026'}
             </p>
             <div className="sp-sheet__actions">
-              <button aria-label={`Previous speaker: ${prev.name}`} className="sp-sheet__btn sp-sheet__btn--icon" onClick={() => step(-1)} type="button">
+              <button aria-label={tr(`Previous speaker: ${prev.name}`, `Intervenant précédent : ${prev.name}`)} className="sp-sheet__btn sp-sheet__btn--icon" onClick={() => step(-1)} type="button">
                 <Chevron dir="left" />
               </button>
-              <button aria-label={`Next speaker: ${next.name}`} className="sp-sheet__btn sp-sheet__btn--icon" onClick={() => step(1)} type="button">
+              <button aria-label={tr(`Next speaker: ${next.name}`, `Intervenant suivant : ${next.name}`)} className="sp-sheet__btn sp-sheet__btn--icon" onClick={() => step(1)} type="button">
                 <Chevron dir="right" />
               </button>
               <button autoFocus className="sp-sheet__btn sp-sheet__close" onClick={close} type="button">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                 </svg>
-                Close
+                <T en="Close" fr="Fermer" />
               </button>
             </div>
           </div>
 
           <div className="sp-sheet__content" key={speaker.name}>
             {sessions.length > 1 && (
-              <div aria-label={`Sessions by ${speaker.name}`} className="sp-sheet__switch" onKeyDown={handleTabKey} role="tablist">
+              <div aria-label={tr(`Sessions by ${speaker.name}`, `Sessions de ${speaker.name}`)} className="sp-sheet__switch" onKeyDown={handleTabKey} role="tablist">
                 {sessions.map((session, sessionIndex) => (
                   <button
                     aria-controls="sp-session-panel"
@@ -308,8 +355,8 @@ export default function SpeakerWall() {
                     tabIndex={sessionIndex === active ? 0 : -1}
                     type="button"
                   >
-                    <span className="sp-sheet__switch-kind">{session.kind}</span>
-                    <span className="sp-sheet__switch-when">{session.day}{session.start ? ` · ${session.start}` : ''}</span>
+                    <span className="sp-sheet__switch-kind">{tr(session.kind, kindFr(session.kind))}</span>
+                    <span className="sp-sheet__switch-when">{tr(session.day, dayFr(session.day))}{session.start ? ` · ${session.start}` : ''}</span>
                   </button>
                 ))}
               </div>
@@ -318,7 +365,12 @@ export default function SpeakerWall() {
             {sessions.length === 0 && complete(speaker.talk) && (
               <article className="sp-session">
                 <h3 className="sp-session__title">{speaker.talk}</h3>
-                <p className="sp-session__about">Time and hall for this session are listed in the 2026 programme.</p>
+                <p className="sp-session__about">
+                  <T
+                    en="Time and hall for this session are listed in the 2026 programme."
+                    fr="L’horaire et la salle de cette session figurent dans le programme 2026."
+                  />
+                </p>
               </article>
             )}
 
@@ -331,41 +383,47 @@ export default function SpeakerWall() {
                 role={sessions.length > 1 ? 'tabpanel' : undefined}
               >
                 <p className="sp-sheet__tag sp-session__date">
-                  PyCon Cameroon <span>·</span> {session.date} <span>·</span> {session.day}
+                  PyCon Cameroon <span>·</span> {tr(session.date, dateFr(session.date))} <span>·</span> {tr(session.day, dayFr(session.day))}
                 </p>
-                <span className={`sp-session__kind sp-session__kind--${session.kind}`}>{session.kind}</span>
+                <span className={`sp-session__kind sp-session__kind--${session.kind}`}>{tr(session.kind, kindFr(session.kind))}</span>
                 <h3 className="sp-session__title">{session.title}</h3>
-                {session.description && <p className="sp-session__about">{session.description}</p>}
+                {session.description && (
+                  <p className="sp-session__about">
+                    <T en={session.description} fr={session.descriptionFr ?? session.description} />
+                  </p>
+                )}
 
-                <section className="sp-session__details" aria-label={`Details for ${session.title}`}>
-                  <h4 className="sp-session__details-title">Session details</h4>
+                <section className="sp-session__details" aria-label={tr(`Details for ${session.title}`, `Détails de ${session.title}`)}>
+                  <h4 className="sp-session__details-title">
+                    <T en="Session details" fr="Détails de la session" />
+                  </h4>
                   <dl className="sp-session__facts">
                     <div>
-                      <dt>Time</dt>
+                      <dt><T en="Time" fr="Horaire" /></dt>
                       <dd>
                         {session.start && session.end ? (
                           <><time dateTime={session.start}>{session.start}</time> – <time dateTime={session.end}>{session.end}</time></>
-                        ) : 'To be announced'}
+                        ) : <T en="To be announced" fr="À annoncer" />}
                       </dd>
                     </div>
                     {session.start && session.end && (
                       <div>
-                        <dt>Duration</dt>
+                        <dt><T en="Duration" fr="Durée" /></dt>
                         <dd>{duration(session.start, session.end)}</dd>
                       </div>
                     )}
                     <div>
-                      <dt>Hall</dt>
-                      <dd>{session.room ?? 'To be announced'}</dd>
+                      <dt><T en="Hall" fr="Salle" /></dt>
+                      <dd>{session.room ?? <T en="To be announced" fr="À annoncer" />}</dd>
                     </div>
                     <div>
-                      <dt>Language</dt>
-                      <dd>{language(session.lang)}</dd>
+                      <dt><T en="Language" fr="Langue" /></dt>
+                      <dd><T en={language(session.lang)[0]} fr={language(session.lang)[1]} /></dd>
                     </div>
                     {session.topic && (
                       <div className="sp-session__fact--wide">
-                        <dt>Talk focus</dt>
-                        <dd>{session.topic}</dd>
+                        <dt><T en="Talk focus" fr="Thème" /></dt>
+                        <dd><T en={session.topic} fr={session.topicFr ?? session.topic} /></dd>
                       </div>
                     )}
                   </dl>
@@ -373,7 +431,7 @@ export default function SpeakerWall() {
 
                 {session.others.length > 0 && (
                   <div className="sp-session__with">
-                    <p className="sp-sheet__tag sp-session__with-label">On stage with</p>
+                    <p className="sp-sheet__tag sp-session__with-label">{tr('On stage with', 'Sur scène avec')}</p>
                     <ul>
                       {session.others.map((name) => {
                         const target = wallIndex(name);
@@ -402,9 +460,11 @@ export default function SpeakerWall() {
 
             <p className="sp-sheet__foot">
               <Link className="sp-sheet__programme" href="/agenda">
-                See the full 2026 programme <Arrow />
+                <T en="See the full 2026 programme" fr="Voir tout le programme 2026" /> <Arrow />
               </Link>
-              <span className="sp-sheet__hint" aria-hidden="true">Use ← → to browse speakers</span>
+              <span className="sp-sheet__hint" aria-hidden="true">
+                <T en="Use ← → to browse speakers" fr="Utilise ← → pour passer d’un intervenant à l’autre" />
+              </span>
             </p>
           </div>
         </div>

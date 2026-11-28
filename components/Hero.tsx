@@ -5,7 +5,8 @@ import { gsap } from 'gsap';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
-import { useLang } from '../lib/i18n';
+import { DICT, useLang } from '../lib/i18n';
+import { T } from './T';
 import { SITE, STATUS } from '../lib/site';
 import { HxOut, Icons } from './HxIcons';
 
@@ -16,7 +17,6 @@ gsap.registerPlugin(useGSAP);
 export default function Hero() {
   const { t } = useLang();
   const root = useRef<HTMLElement>(null);
-  const [l1, l2, l3, l4] = t.hero.title;
 
   useGSAP(
     () => {
@@ -48,7 +48,7 @@ export default function Hero() {
           <span>{String(SITE.year).slice(2)}</span>
         </p>
 
-        <p className="hx__tag hx__tag--edition">{t.hero.edition}</p>
+        <p className="hx__tag hx__tag--edition"><T en={DICT.en.hero.edition} fr={DICT.fr.hero.edition} /></p>
         <p className="hx__tag hx__tag--sun" lang="fr">
           <span>
             {t.hero.seeYou[0]}
@@ -58,18 +58,18 @@ export default function Hero() {
         </p>
 
         <h1 className="hx__title" id="hero-title">
-          <span className="hx__line hx__line--1">{l1}</span> <span className="hx__line hx__line--2 hx__sun">{l2}</span>{' '}
-          <span className="hx__line hx__line--3">{l3}</span> <span className="hx__line hx__line--4 hx__sun">{l4}</span>
+          <span className="hx__line hx__line--1"><T en={DICT.en.hero.title[0]} fr={DICT.fr.hero.title[0]} /></span> <span className="hx__line hx__line--2 hx__sun"><T en={DICT.en.hero.title[1]} fr={DICT.fr.hero.title[1]} /></span>{' '}
+          <span className="hx__line hx__line--3"><T en={DICT.en.hero.title[2]} fr={DICT.fr.hero.title[2]} /></span> <span className="hx__line hx__line--4 hx__sun"><T en={DICT.en.hero.title[3]} fr={DICT.fr.hero.title[3]} /></span>
         </h1>
 
-        <p className="hx__lede">{t.hero.tagline}</p>
+        <p className="hx__lede"><T en={DICT.en.hero.tagline} fr={DICT.fr.hero.tagline} /></p>
 
         <div className="hx__actions">
           <Link className="hx__btn hx__btn--sun" href="/attend#tickets">
-            {STATUS.tickets === 'on-sale' ? t.hero.buyTickets : t.hero.ticketInfo} <HxOut />
+            {STATUS.tickets === 'on-sale' ? <T en={DICT.en.hero.buyTickets} fr={DICT.fr.hero.buyTickets} /> : <T en={DICT.en.hero.ticketInfo} fr={DICT.fr.hero.ticketInfo} />} <HxOut />
           </Link>
           <Link className="hx__btn hx__btn--line" href="/agenda">
-            {t.hero.agenda} <HxOut />
+            <T en={DICT.en.hero.agenda} fr={DICT.fr.hero.agenda} /> <HxOut />
           </Link>
         </div>
       </div>

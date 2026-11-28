@@ -1,11 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Arrow } from '../../components/Mark';
-import { DAYS, duration, type Session } from '../../content/schedule2026';
+import type { ReactNode } from 'react';
+import { DAYS, duration, type Kind, type Session } from '../../content/schedule2026';
 import { speakerPhoto } from '../../content/speakers2026';
 import { pageMetadata } from '../../lib/seo';
 import UbuConHero from './UbuConHero';
 import { PageScope } from '../../components/ui';
+import { T, type L } from '../../components/T';
 import './ubucon.css';
 
 export const metadata = pageMetadata({
@@ -15,45 +17,78 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const topics = [
+const topics: { number: string; title: L; description: L }[] = [
   {
     number: '01',
-    title: 'Ubuntu & Python',
-    description: 'How Python powers Ubuntu development, packaging, system tools, and automation. From apt to Juju, Python is everywhere in Ubuntu.',
+    title: { en: 'Ubuntu & Python', fr: 'Ubuntu et Python' },
+    description: {
+      en: 'How Python powers Ubuntu development, packaging, system tools, and automation. From apt to Juju, Python is everywhere in Ubuntu.',
+      fr: 'Comment Python fait tourner le développement d’Ubuntu, le packaging, les outils système et l’automatisation. D’apt à Juju, Python est partout dans Ubuntu.',
+    },
   },
   {
     number: '02',
-    title: 'Linux system administration',
-    description: 'Managing Ubuntu servers, desktop environments, networking, and security best practices for developers and sysadmins.',
+    title: { en: 'Linux system administration', fr: 'Administration système Linux' },
+    description: {
+      en: 'Managing Ubuntu servers, desktop environments, networking, and security best practices for developers and sysadmins.',
+      fr: 'Gérer des serveurs Ubuntu, des environnements de bureau, le réseau, et les bonnes pratiques de sécurité pour les développeurs et les sysadmins.',
+    },
   },
   {
     number: '03',
-    title: 'Open source contributions',
-    description: 'Getting started with open source, contributing to Ubuntu and upstream projects, and building a portfolio through FOSS.',
+    title: { en: 'Open source contributions', fr: 'Contributions open source' },
+    description: {
+      en: 'Getting started with open source, contributing to Ubuntu and upstream projects, and building a portfolio through FOSS.',
+      fr: 'Se lancer dans l’open source, contribuer à Ubuntu et aux projets upstream, et construire un portfolio grâce au logiciel libre.',
+    },
   },
   {
     number: '04',
-    title: 'Cloud & infrastructure',
-    description: 'Ubuntu Server, LXD, MicroK8s, cloud-native development, and deploying Python applications on Ubuntu infrastructure.',
+    title: { en: 'Cloud & infrastructure', fr: 'Cloud et infrastructure' },
+    description: {
+      en: 'Ubuntu Server, LXD, MicroK8s, cloud-native development, and deploying Python applications on Ubuntu infrastructure.',
+      fr: 'Ubuntu Server, LXD, MicroK8s, le développement cloud native, et le déploiement d’applications Python sur une infrastructure Ubuntu.',
+    },
   },
   {
     number: '05',
-    title: 'Snap & packaging',
-    description: 'Distributing Python applications as Snaps, building packages for Ubuntu, and understanding the Linux packaging ecosystem.',
+    title: { en: 'Snap & packaging', fr: 'Snap et packaging' },
+    description: {
+      en: 'Distributing Python applications as Snaps, building packages for Ubuntu, and understanding the Linux packaging ecosystem.',
+      fr: 'Distribuer des applications Python sous forme de Snaps, créer des paquets pour Ubuntu, et comprendre l’écosystème du packaging Linux.',
+    },
   },
   {
     number: '06',
-    title: 'IoT & embedded',
-    description: 'Ubuntu Core, Python on embedded devices, IoT solutions, and building smart devices with Ubuntu and Python.',
+    title: { en: 'IoT & embedded', fr: 'IoT et embarqué' },
+    description: {
+      en: 'Ubuntu Core, Python on embedded devices, IoT solutions, and building smart devices with Ubuntu and Python.',
+      fr: 'Ubuntu Core, Python sur les appareils embarqués, les solutions IoT, et la création d’objets connectés avec Ubuntu et Python.',
+    },
   },
 ];
 
-const stats = [
-  { value: '1', label: 'Dedicated day' },
-  { value: '6+', label: 'Talks & workshops' },
-  { value: '2', label: 'Communities united' },
-  { value: '100%', label: 'Open source' },
+const stats: { value: string; label: L }[] = [
+  { value: '1', label: { en: 'Dedicated day', fr: 'Journée dédiée' } },
+  { value: '6+', label: { en: 'Talks & workshops', fr: 'Conférences et ateliers' } },
+  { value: '2', label: { en: 'Communities united', fr: 'Communautés réunies' } },
+  { value: '100%', label: { en: 'Open source', fr: 'Open source' } },
 ];
+
+const KIND_FR: Record<Kind, string> = { talk: 'conférence', workshop: 'atelier', keynote: 'keynote', panel: 'panel', lightning: 'lightning talk' };
+
+/**
+ * Like T, but the language wrappers are <bdi>, not <span>: rules such as `.ubu-section-head h2 span`
+ * (the accent word) and `.ubu-day-banner > div span` would otherwise style the wrappers too.
+ */
+function Tb({ en, fr }: { en: ReactNode; fr: ReactNode }) {
+  return (
+    <>
+      <bdi data-l="en" lang="en">{en}</bdi>
+      <bdi data-l="fr" lang="fr">{fr}</bdi>
+    </>
+  );
+}
 
 const ubuntuDay = DAYS.find((day) => day.id === 'day-2');
 
@@ -76,11 +111,11 @@ function SessionCard({ session }: { session: Session }) {
   return (
     <article className="ubu-session">
       <div className="ubu-session__head">
-        <span className={`ubu-session__type ubu-session__type--${session.kind}`}>{session.kind}</span>
+        <span className={`ubu-session__type ubu-session__type--${session.kind}`}><T en={session.kind} fr={KIND_FR[session.kind]} /></span>
         <span className="ubu-session__time">{session.start}–{session.end}</span>
       </div>
       <h3>{session.title}</h3>
-      {session.description && <p className="ubu-session__description">{session.description}</p>}
+      {session.description && <p className="ubu-session__description"><T en={session.description} fr={session.descriptionFr ?? session.description} /></p>}
       <div className="ubu-session__foot">
         {speakers.length > 0 && (
           <div className="ubu-session__speakers" aria-label={speakers.length > 1 ? 'Speakers' : 'Speaker'}>
@@ -88,7 +123,7 @@ function SessionCard({ session }: { session: Session }) {
           </div>
         )}
         <div className="ubu-session__facts">
-          {session.room && <span className="ubu-session__fact"><HallIcon />{session.room} Hall</span>}
+          {session.room && <span className="ubu-session__fact"><HallIcon /><T en={`${session.room} Hall`} fr={`Salle ${session.room}`} /></span>}
           {session.lang && <span className="ubu-session__fact"><LanguageIcon />{session.lang}</span>}
           {session.start && session.end && <span className="ubu-session__fact"><ClockIcon />{duration(session.start, session.end)}</span>}
         </div>
@@ -139,16 +174,35 @@ export default function UbuConPage() {
         <section className="ubu-about f-paper" aria-labelledby="ubu-about-title">
           <div className="wrap ubu-about__grid">
             <div className="ubu-about__copy" data-reveal>
-              <p className="ubu-eyebrow">Ubuntu, together</p>
-              <h2 id="ubu-about-title">What is <span>UbuCon?</span></h2>
+              <p className="ubu-eyebrow"><T en="Ubuntu, together" fr="Ubuntu, ensemble" /></p>
+              <h2 id="ubu-about-title">
+                <Tb en={<>What is <span>UbuCon?</span></>} fr={<>Qu’est-ce qu’<span>UbuCon ?</span></>} />
+              </h2>
               <p>
-                UbuCon (Ubuntu Conference) is a community-driven event that brings together Ubuntu enthusiasts,
-                developers, and open source advocates. For the first time in Cameroon, UbuCon Cameroon and PyCon Cameroon
-                came together as co-organizers for a dedicated day of Ubuntu and open source.
+                <T
+                  en={<>
+                    UbuCon (Ubuntu Conference) is a community-driven event that brings together Ubuntu enthusiasts,
+                    developers, and open source advocates. For the first time in Cameroon, UbuCon Cameroon and PyCon Cameroon
+                    came together as co-organizers for a dedicated day of Ubuntu and open source.
+                  </>}
+                  fr={<>
+                    UbuCon (Ubuntu Conference) est un événement porté par la communauté qui rassemble passionnés d’Ubuntu,
+                    développeurs et défenseurs de l’open source. Pour la première fois au Cameroun, UbuCon Cameroon et PyCon Cameroon
+                    se sont associés en co-organisateurs pour une journée dédiée à Ubuntu et à l’open source.
+                  </>}
+                />
               </p>
               <p>
-                This partnership between PyCon Cameroon and UbuCon Cameroon celebrates the deep relationship between
-                Python and the Ubuntu ecosystem: from system tools and automation to cloud infrastructure and beyond.
+                <T
+                  en={<>
+                    This partnership between PyCon Cameroon and UbuCon Cameroon celebrates the deep relationship between
+                    Python and the Ubuntu ecosystem: from system tools and automation to cloud infrastructure and beyond.
+                  </>}
+                  fr={<>
+                    Ce partenariat entre PyCon Cameroon et UbuCon Cameroon célèbre le lien profond entre
+                    Python et l’écosystème Ubuntu : des outils système et de l’automatisation jusqu’à l’infrastructure cloud, et au-delà.
+                  </>}
+                />
               </p>
             </div>
             <figure className="ubu-about__photo" data-reveal>
@@ -159,15 +213,15 @@ export default function UbuConPage() {
                 height={1066}
                 sizes="(min-width: 900px) 48vw, 100vw"
               />
-              <figcaption><span>Ubuntu community, Cameroon</span><span className="ubu-mono">YAOUNDÉ · 2026</span></figcaption>
+              <figcaption><span><T en="Ubuntu community, Cameroon" fr="Communauté Ubuntu, Cameroun" /></span><span className="ubu-mono">YAOUNDÉ · 2026</span></figcaption>
             </figure>
           </div>
           <div className="wrap ubu-glance" aria-label="UbuCon Cameroon at a glance" data-reveal>
             <dl className="ubu-glance__stats">
               {stats.map((stat, index) => (
-                <div className="ubu-stat" key={stat.label}>
+                <div className="ubu-stat" key={stat.label.en}>
                   <dt><span className={index % 2 === 1 ? 'ubu-stat__number ubu-stat__number--ubuntu' : 'ubu-stat__number'}>{stat.value}</span></dt>
-                  <dd>{stat.label}</dd>
+                  <dd><T v={stat.label} /></dd>
                 </div>
               ))}
             </dl>
@@ -177,15 +231,18 @@ export default function UbuConPage() {
         <section className="ubu-topics f-paper" aria-labelledby="ubu-topics-title">
           <div className="wrap">
             <header className="ubu-section-head" data-reveal>
-              <div><p className="ubu-eyebrow">Ideas built in the open</p><h2 id="ubu-topics-title">UbuCon <span>topics</span></h2></div>
-              <p>What you can expect at the UbuCon community gathering.</p>
+              <div>
+                <p className="ubu-eyebrow"><T en="Ideas built in the open" fr="Des idées construites au grand jour" /></p>
+                <h2 id="ubu-topics-title"><Tb en={<>UbuCon <span>topics</span></>} fr={<>Les <span>thèmes</span> UbuCon</>} /></h2>
+              </div>
+              <p><T en="What you can expect at the UbuCon community gathering." fr="Ce qui t’attend au rassemblement communautaire UbuCon." /></p>
             </header>
             <div className="ubu-topics__grid" data-stagger>
               {topics.map((topic, index) => (
                 <article className={`ubu-topic ubu-topic--${index % 3}`} key={topic.number}>
                   <span className="ubu-topic__number ubu-mono">{topic.number}</span>
-                  <h3>{topic.title}</h3>
-                  <p>{topic.description}</p>
+                  <h3><T v={topic.title} /></h3>
+                  <p><T v={topic.description} /></p>
                 </article>
               ))}
             </div>
@@ -195,18 +252,23 @@ export default function UbuConPage() {
         <section className="ubu-world f-night" aria-labelledby="ubu-world-title">
           <div className="wrap ubu-world__inner">
             <div className="ubu-world__copy" data-reveal>
-              <p className="ubu-eyebrow">A global open source community</p>
-              <h2 id="ubu-world-title">Ubuntu is <span>everywhere.</span></h2>
-              <p>Discover UbuCon events happening globally and connect with Ubuntu communities wherever they meet.</p>
+              <p className="ubu-eyebrow"><T en="A global open source community" fr="Une communauté open source mondiale" /></p>
+              <h2 id="ubu-world-title"><Tb en={<>Ubuntu is <span>everywhere.</span></>} fr={<>Ubuntu est <span>partout.</span></>} /></h2>
+              <p>
+                <T
+                  en="Discover UbuCon events happening globally and connect with Ubuntu communities wherever they meet."
+                  fr="Découvre les événements UbuCon organisés dans le monde entier et rejoins les communautés Ubuntu partout où elles se retrouvent."
+                />
+              </p>
               <a className="ubu-world__link" href="https://ubuntu.com/community" target="_blank" rel="noreferrer">
-                Explore the Ubuntu community <Arrow />
+                <T en="Explore the Ubuntu community" fr="Explore la communauté Ubuntu" /> <Arrow />
               </a>
             </div>
             <div className="ubu-world__word" aria-hidden="true" data-reveal>
               <span>UBUNTU</span>
-              <span>FOR ALL</span>
+              <span><T en="FOR ALL" fr="POUR TOUS" /></span>
               <i />
-              <small className="ubu-mono">CAMEROON IS PART OF THE STORY</small>
+              <small className="ubu-mono"><T en="CAMEROON IS PART OF THE STORY" fr="LE CAMEROUN FAIT PARTIE DE L’HISTOIRE" /></small>
             </div>
           </div>
         </section>
@@ -214,21 +276,32 @@ export default function UbuConPage() {
         <section className="ubu-schedule f-paper" id="ubu-schedule" aria-labelledby="ubu-schedule-title">
           <div className="wrap">
             <header className="ubu-section-head ubu-section-head--schedule" data-reveal>
-              <div><p className="ubu-eyebrow">Friday · September 18, 2026</p><h2 id="ubu-schedule-title">UbuCon <span>schedule</span></h2></div>
-              <p>One day to build, share, and learn together.</p>
+              <div>
+                <p className="ubu-eyebrow"><T en="Friday · September 18, 2026" fr="vendredi · 18 septembre 2026" /></p>
+                <h2 id="ubu-schedule-title"><Tb en={<>UbuCon <span>schedule</span></>} fr={<>Le <span>programme</span> UbuCon</>} /></h2>
+              </div>
+              <p><T en="One day to build, share, and learn together." fr="Une journée pour construire, partager et apprendre ensemble." /></p>
             </header>
             <div className="ubu-day-banner" data-reveal>
               <span className="ubu-day-banner__icon"><Image src="/partners/ubucon-cameroon.webp" alt="" width={34} height={34} /></span>
-              <div><strong>UbuCon Cameroon Day</strong><span>Friday, September 18 · Co-organized with PyCon Cameroon</span></div>
-              <span className="ubu-day-banner__tag ubu-mono">DAY 02</span>
+              <div>
+                <strong><Tb en="UbuCon Cameroon Day" fr="Journée UbuCon Cameroon" /></strong>
+                <span><T en="Friday, September 18 · Co-organized with PyCon Cameroon" fr="vendredi 18 septembre · Co-organisé avec PyCon Cameroon" /></span>
+              </div>
+              <span className="ubu-day-banner__tag ubu-mono"><T en="DAY 02" fr="JOUR 02" /></span>
             </div>
-            <p className="ubu-schedule__note">Each session shows its start time, end time and duration. A 5-minute transition is scheduled between two presentations.</p>
+            <p className="ubu-schedule__note">
+              <T
+                en="Each session shows its start time, end time and duration. A 5-minute transition is scheduled between two presentations."
+                fr="Chaque session indique son heure de début, son heure de fin et sa durée. Une transition de 5 minutes est prévue entre deux présentations."
+              />
+            </p>
             <ol className="ubu-schedule__list">
               {ubuntuDay?.slots.map((slot, index) => slot.type === 'break' ? (
                 <li className="ubu-break" key={`break-${index}`}>
                   <time>{slot.start}{slot.end ? ` – ${slot.end}` : ''}</time>
                   <span className="ubu-break__icon"><BreakIcon label={slot.label} /></span>
-                  <span className="ubu-break__label">{slot.label}</span>
+                  <span className="ubu-break__label"><T en={slot.label} fr={slot.labelFr ?? slot.label} /></span>
                   <span className="ubu-break__line" />
                 </li>
               ) : slot.sessions.map((session) => (
@@ -244,9 +317,14 @@ export default function UbuConPage() {
         <section className="ubu-join f-river" aria-labelledby="ubu-join-title">
           <div className="wrap ubu-join__inner" data-reveal>
             <p className="ubu-eyebrow">UbuCon Cameroon × PyCon Cameroon</p>
-            <h2 id="ubu-join-title">Open source is <span>for everyone.</span></h2>
-            <p>Whether you&apos;re an Ubuntu power user or just getting started with Linux, there&apos;s a place for you in the community.</p>
-            <Link className="ubu-join__button" href="/report/2026">See the 2026 gathering <Arrow /></Link>
+            <h2 id="ubu-join-title"><Tb en={<>Open source is <span>for everyone.</span></>} fr={<>L’open source, c’est <span>pour tout le monde.</span></>} /></h2>
+            <p>
+              <T
+                en={<>Whether you&apos;re an Ubuntu power user or just getting started with Linux, there&apos;s a place for you in the community.</>}
+                fr="Que tu sois un pro d’Ubuntu ou que tu débutes tout juste avec Linux, il y a une place pour toi dans la communauté."
+              />
+            </p>
+            <Link className="ubu-join__button" href="/report/2026"><T en="See the 2026 gathering" fr="Voir le rassemblement 2026" /> <Arrow /></Link>
           </div>
         </section>
       </div>

@@ -8,78 +8,58 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { useLang } from '../lib/i18n';
 import { SITE } from '../lib/site';
+import { T, type L } from './T';
 import { Out, Title, Weave } from './Weave';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-type Pillar = { word: string; title: string; body: string };
-
-const COPY = {
-  en: {
-    welcome: 'Welcome to',
-    sticker: ['Python,', 'rooted in Africa'],
-    intro:
-      'After a first edition that filled a hall in Yaoundé, PyCon Cameroon moves to the coast. A celebration of Python, technology and African innovation: inspiring talks, hands-on workshops and the people you will keep building with long after the closing keynote.',
-    more: 'Who we are and how we work',
-    ring: 'PYCON CAMEROON · DOUALA 2027 · PYTHON, ROOTED IN AFRICA · ',
-    pillars: [
-      {
-        word: 'Connect.',
-        title: 'A welcoming community',
-        body: 'Developers, researchers, founders, students and educators from across Cameroon and the continent, in one room. Whatever your background, there is a place for you here.',
-      },
-      {
-        word: 'Learn.',
-        title: 'Talks for every level',
-        body: 'From your first script to Python in production: AI, data, the web, hardware and the language itself, chosen through an open call for proposals.',
-      },
-      {
-        word: 'Build.',
-        title: 'Workshops you leave with code from',
-        body: 'Bring a laptop. Hands-on sessions run longer than talks and end with something that works on your machine.',
-      },
-      {
-        word: 'Belong.',
-        title: 'Rooted here, open to the world',
-        body: 'Tickets priced so students can come, financial aid for those who need it, and a programme that speaks to the whole country.',
-      },
-    ],
-  },
-  fr: {
-    welcome: 'Bienvenue à',
-    sticker: ['Python,', 'enraciné en Afrique'],
-    intro:
-      'Après une première édition qui a rempli une salle à Yaoundé, PyCon Cameroon rejoint la côte. Une célébration de Python, de la technologie et de l’innovation africaine : des conférences inspirantes, des ateliers pratiques et des personnes avec qui vous continuerez à construire bien après la keynote de clôture.',
-    more: 'Qui nous sommes et comment nous travaillons',
-    ring: 'PYCON CAMEROON · DOUALA 2027 · PYTHON, ENRACINÉ EN AFRIQUE · ',
-    pillars: [
-      {
-        word: 'Connecter.',
-        title: 'Une communauté accueillante',
-        body: 'Développeurs, chercheurs, fondateurs, étudiants et enseignants de tout le Cameroun et du continent, dans une même salle. Quel que soit votre parcours, vous avez votre place ici.',
-      },
-      {
-        word: 'Apprendre.',
-        title: 'Des conférences pour tous les niveaux',
-        body: 'De votre premier script à Python en production : IA, données, web, matériel et le langage lui-même, choisis via un appel à propositions ouvert.',
-      },
-      {
-        word: 'Construire.',
-        title: 'Des ateliers dont on repart avec du code',
-        body: 'Apportez un ordinateur. Les ateliers durent plus longtemps que les conférences et se terminent par quelque chose qui fonctionne sur votre machine.',
-      },
-      {
-        word: 'Appartenir.',
-        title: 'Enraciné ici, ouvert au monde',
-        body: 'Des billets à prix étudiant, une aide financière pour ceux qui en ont besoin et un programme qui parle à tout le pays.',
-      },
-    ],
-  },
+const RING = {
+  en: 'PYCON CAMEROON · DOUALA 2027 · PYTHON, ROOTED IN AFRICA · ',
+  fr: 'PYCON CAMEROON · DOUALA 2027 · PYTHON, ENRACINÉ EN AFRIQUE · ',
 } as const;
+
+const INTRO: L = {
+  en: 'After a first edition that filled a hall in Yaoundé, PyCon Cameroon moves to the coast. A celebration of Python, technology and African innovation: inspiring talks, hands-on workshops and the people you will keep building with long after the closing keynote.',
+  fr: 'Après une première édition qui a rempli une salle à Yaoundé, PyCon Cameroon rejoint la côte. Une célébration de Python, de la technologie et de l’innovation africaine : des conférences inspirantes, des ateliers pratiques et des personnes avec qui tu continueras à construire bien après la keynote de clôture.',
+};
+
+const PILLARS: { word: L; title: L; body: L }[] = [
+  {
+    word: { en: 'Connect.', fr: 'Connecter.' },
+    title: { en: 'A welcoming community', fr: 'Une communauté accueillante' },
+    body: {
+      en: 'Developers, researchers, founders, students and educators from across Cameroon and the continent, in one room. Whatever your background, there is a place for you here.',
+      fr: 'Développeurs, chercheurs, fondateurs, étudiants et enseignants de tout le Cameroun et du continent, dans une même salle. Quel que soit ton parcours, tu as ta place ici.',
+    },
+  },
+  {
+    word: { en: 'Learn.', fr: 'Apprendre.' },
+    title: { en: 'Talks for every level', fr: 'Des conférences pour tous les niveaux' },
+    body: {
+      en: 'From your first script to Python in production: AI, data, the web, hardware and the language itself, chosen through an open call for proposals.',
+      fr: 'De ton premier script à Python en production : IA, données, web, matériel et le langage lui-même, choisis via un appel à propositions ouvert.',
+    },
+  },
+  {
+    word: { en: 'Build.', fr: 'Construire.' },
+    title: { en: 'Workshops you leave with code from', fr: 'Des ateliers dont tu repars avec du code' },
+    body: {
+      en: 'Bring a laptop. Hands-on sessions run longer than talks and end with something that works on your machine.',
+      fr: 'Apporte ton ordinateur. Les ateliers durent plus longtemps que les conférences et se terminent par quelque chose qui fonctionne sur ta machine.',
+    },
+  },
+  {
+    word: { en: 'Belong.', fr: 'Appartenir.' },
+    title: { en: 'Rooted here, open to the world', fr: 'Enraciné ici, ouvert au monde' },
+    body: {
+      en: 'Tickets priced so students can come, financial aid for those who need it, and a programme that speaks to the whole country.',
+      fr: 'Des billets à prix étudiant, une aide financière pour celles et ceux qui en ont besoin et un programme qui parle à tout le pays.',
+    },
+  },
+];
 
 export default function Welcome() {
   const { lang } = useLang();
-  const c = COPY[lang];
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -125,7 +105,7 @@ export default function Welcome() {
       <div className="wrap">
         <header className="welcome__head">
           <div className="welcome__title-wrap">
-            <Title id="welcome-title" lead={c.welcome} main={SITE.name} className="welcome__title" />
+            <Title id="welcome-title" lead={<T en="Welcome to" fr="Bienvenue à" />} main={SITE.name} className="welcome__title" />
             <p className="wv-year welcome__year">
               <span className="sr-only">{SITE.year}</span>
               <span aria-hidden="true">{String(SITE.year).slice(0, 2)}</span>
@@ -133,23 +113,29 @@ export default function Welcome() {
             </p>
           </div>
           <div className="welcome__text">
-            <p className="welcome__intro">{c.intro}</p>
+            <p className="welcome__intro">
+              <T v={INTRO} />
+            </p>
             <Link className="wv-btn wv-btn--line welcome__more" href="/about">
-              {c.more} <Out />
+              <T en="Who we are and how we work" fr="Qui nous sommes et comment nous travaillons" /> <Out />
             </Link>
           </div>
         </header>
 
         <div className="welcome__body">
           <ol className="pillars">
-            {(c.pillars as readonly Pillar[]).map((p, i) => (
-              <li key={p.word} className={`pillar${i === c.pillars.length - 1 ? ' pillar--sun' : ''}`}>
+            {PILLARS.map((p, i) => (
+              <li key={p.word.en} className={`pillar${i === PILLARS.length - 1 ? ' pillar--sun' : ''}`}>
                 <p className="pillar__word" aria-hidden="true">
-                  {p.word}
+                  <T v={p.word} />
                 </p>
                 <div className="pillar__text">
-                  <h3 className="pillar__title">{p.title}</h3>
-                  <p className="pillar__body">{p.body}</p>
+                  <h3 className="pillar__title">
+                    <T v={p.title} />
+                  </h3>
+                  <p className="pillar__body">
+                    <T v={p.body} />
+                  </p>
                 </div>
               </li>
             ))}
@@ -166,16 +152,29 @@ export default function Welcome() {
                 </defs>
                 <text>
                   <textPath href="#orbit-path" textLength={1140} lengthAdjust="spacing">
-                    {c.ring}
+                    {RING[lang]}
                   </textPath>
                 </text>
               </svg>
               <Image className="orbit__badge" src="/hero/badge-large.webp" alt="" width={1204} height={1216} sizes="(min-width: 960px) 26vw, 60vw" />
-              <p className="wv-stk wv-stk--sun orbit__stk" lang={lang}>
+              <p className="wv-stk wv-stk--sun orbit__stk">
                 <span>
-                  {c.sticker[0]}
-                  <br />
-                  {c.sticker[1]}
+                  <T
+                    en={
+                      <>
+                        Python,
+                        <br />
+                        rooted in Africa
+                      </>
+                    }
+                    fr={
+                      <>
+                        Python,
+                        <br />
+                        enraciné en Afrique
+                      </>
+                    }
+                  />
                 </span>
               </p>
             </div>

@@ -1,8 +1,15 @@
 import Link from 'next/link';
 import Mark, { Arrow } from '../components/Mark';
 import { Weave } from '../components/Weave';
+import { T } from '../components/T';
 import { PageScope } from '../components/ui';
 import './not-found.css';
+
+/*
+ * `.not-found__title span` (not-found.css) turns every span in the title into a blue block line, so the
+ * plain first half carries its language switch on spans that keep the title's inline flow and colour.
+ */
+const INLINE = { display: 'inline', color: 'inherit' } as const;
 
 export default function NotFound() {
   return (
@@ -32,20 +39,41 @@ export default function NotFound() {
               <circle className="not-found__start" cx="22" cy="466" r="8" />
             </svg>
             <Mark size={118} className="not-found__mark" />
-            <span className="not-found__map-label not-found__map-label--start">START HERE</span>
-            <span className="not-found__map-label not-found__map-label--end">DETOUR</span>
+            <span className="not-found__map-label not-found__map-label--start">
+              <T en="START HERE" fr="DÉPART ICI" />
+            </span>
+            <span className="not-found__map-label not-found__map-label--end">
+              <T en="DETOUR" fr="DÉTOUR" />
+            </span>
             <span className="not-found__stamp">DOUALA<br />ROUTE 404</span>
           </div>
 
           <div className="not-found__copy">
-            <h1 className="not-found__title" id="not-found-title">Lost in <span>Douala traffic</span></h1>
-            <p className="not-found__lede">This page does not exist, or not yet. The rest of the site is one taxi ride away.</p>
+            <h1 className="not-found__title" id="not-found-title">
+              <span data-l="en" lang="en" style={INLINE}>
+                Lost in
+              </span>
+              <span data-l="fr" lang="fr" style={INLINE}>
+                Perdu dans
+              </span>{' '}
+              <span>
+                <T en="Douala traffic" fr="les bouchons de Douala" />
+              </span>
+            </h1>
+            <p className="not-found__lede">
+              <T
+                en="This page does not exist, or not yet. The rest of the site is one taxi ride away."
+                fr="Cette page n’existe pas, ou pas encore. Le reste du site est à une course de taxi."
+              />
+            </p>
             <Link className="btn btn--taxi not-found__home" href="/">
-              Back to the home page <Arrow />
+              <T en="Back to the home page" fr="Retour à l’accueil" /> <Arrow />
             </Link>
             <div className="not-found__aside">
               <span className="not-found__aside-dot" />
-              <span>Every good detour leads somewhere.</span>
+              <span>
+                <T en="Every good detour leads somewhere." fr="Tout bon détour mène quelque part." />
+              </span>
             </div>
           </div>
         </div>

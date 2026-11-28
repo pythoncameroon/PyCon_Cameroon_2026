@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
-import { LangSwitch, useLang } from '../lib/i18n';
+import { DICT, LangSwitch, useLang, useTr } from '../lib/i18n';
 import { LINKS, NAV, SITE, SOCIAL } from '../lib/site';
 import Image from 'next/image';
 import { Arrow } from './Mark';
+import { T } from './T';
 import './header.css';
 
 const NAV_KEY = {
@@ -22,7 +23,12 @@ const NAV_KEY = {
 export default function Header() {
   const pathname = usePathname();
   const { t } = useLang();
-  const label = (href: string, fallback: string) => t.nav[NAV_KEY[href as keyof typeof NAV_KEY]] ?? fallback;
+  const tr = useTr();
+  // Visible labels render both languages (components/T.tsx) so French shows from the first paint.
+  const label = (href: string, fallback: string) => {
+    const key = NAV_KEY[href as keyof typeof NAV_KEY];
+    return key ? <T en={DICT.en.nav[key]} fr={DICT.fr.nav[key]} /> : fallback;
+  };
   const [open, setOpen] = useState(false);
   const [stuck, setStuck] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
@@ -76,7 +82,7 @@ export default function Header() {
     <>
       <header className="bar" data-open={open || undefined} data-stuck={stuck || undefined}>
         <div className="wrap bar__in">
-          <Link href="/" className="brand" aria-label={`${SITE.name} ${SITE.year}, home`}>
+          <Link href="/" className="brand" aria-label={tr(`${SITE.name} ${SITE.year}, home`, `${SITE.name} ${SITE.year}, accueil`)}>
             <Image src="/hero/badge.webp" alt="" width={60} height={60} className="brand__mark" priority />
             <span className="brand__name" aria-hidden="true">
               <span>PyCon</span>
@@ -84,7 +90,7 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav className="nav" aria-label="Main">
+          <nav className="nav" aria-label={tr('Main', 'Principale')}>
             <ul>
               {NAV.map((n) => (
                 <li key={n.href}>
@@ -104,7 +110,7 @@ export default function Header() {
           <div className="bar__end">
             <Prefs className="bar__prefs" />
             <Link className="btn btn--blue bar__cta" href="/#updates">
-              {t.getUpdates} <Arrow dir="out" />
+              <T en={DICT.en.getUpdates} fr={DICT.fr.getUpdates} /> <Arrow dir="out" />
             </Link>
             <button
               ref={button}
@@ -122,11 +128,11 @@ export default function Header() {
 
         {/* data-lenis-prevent: wheel events over the open menu are not turned into page scrolling */}
         <div id="menu" ref={panel} className="menu" hidden={!open} data-lenis-prevent>
-          <nav aria-label="Main (mobile)" className="wrap">
+          <nav aria-label={tr('Main (mobile)', 'Principale (mobile)')} className="wrap">
             <ul className="menu__list">
               <li>
                 <Link href="/" aria-current={pathname === '/' ? 'page' : undefined}>
-                  {t.home}
+                  <T en={DICT.en.home} fr={DICT.fr.home} />
                 </Link>
               </li>
               {NAV.map((n) => (
@@ -144,15 +150,15 @@ export default function Header() {
             </ul>
             <div className="menu__foot">
               <Link className="btn btn--blue" href="/#updates">
-                {t.getUpdates} <Arrow dir="out" />
+                <T en={DICT.en.getUpdates} fr={DICT.fr.getUpdates} /> <Arrow dir="out" />
               </Link>
               <Prefs className="menu__prefs" />
-              <p className="eyebrow">{t.pastEdition}</p>
+              <p className="eyebrow"><T en={DICT.en.pastEdition} fr={DICT.fr.pastEdition} /></p>
               <a className="link" href={LINKS.past2026} target="_blank" rel="noreferrer">
                 PyCon Cameroon 2026 · Yaoundé
               </a>
               <Link className="link" href="/report/2026">
-                Read the 2026 event report <Arrow dir="out" />
+                <T en="Read the 2026 event report" fr="Lis le bilan de l’édition 2026" /> <Arrow dir="out" />
               </Link>
               <ul className="menu__social">
                 {SOCIAL.slice(0, 4).map((s) => (

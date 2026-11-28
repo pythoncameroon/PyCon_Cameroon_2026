@@ -4,9 +4,20 @@ import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 import Image from 'next/image';
 import { useRef } from 'react';
+import type { ReactNode } from 'react';
 import { Arrow } from '../../components/Mark';
 
 gsap.registerPlugin(useGSAP);
+
+/* Both languages, CSS shows one (components/T.tsx). <bdi>, not <span>: `.ub-hero__secondary span` styles the arrow. */
+function Tb({ en, fr }: { en: ReactNode; fr: ReactNode }) {
+  return (
+    <>
+      <bdi data-l="en" lang="en">{en}</bdi>
+      <bdi data-l="fr" lang="fr">{fr}</bdi>
+    </>
+  );
+}
 
 export default function UbuConHero() {
   const root = useRef<HTMLElement>(null);
@@ -36,11 +47,14 @@ export default function UbuConHero() {
             <span className="ub-hero__title-mask ub-hero__title-mask--second"><span className="ub-hero__title-line">Cameroon<span className="ub-hero__period">.</span></span></span>
           </h1>
           <p className="ub-hero__lede">
-            A celebration of Ubuntu and open source, co-organized with PyCon Cameroon.
+            <Tb
+              en="A celebration of Ubuntu and open source, co-organized with PyCon Cameroon."
+              fr="Une célébration d’Ubuntu et de l’open source, co-organisée avec PyCon Cameroon."
+            />
           </p>
           <div className="ub-hero__actions">
-            <a className="ub-hero__primary" href="#ubu-schedule">Explore the day <Arrow /></a>
-            <a className="ub-hero__secondary" href="#ubu-about-title">What is UbuCon? <span aria-hidden="true">↓</span></a>
+            <a className="ub-hero__primary" href="#ubu-schedule"><Tb en="Explore the day" fr="Découvrir la journée" /> <Arrow /></a>
+            <a className="ub-hero__secondary" href="#ubu-about-title"><Tb en="What is UbuCon?" fr="Qu’est-ce qu’UbuCon ?" /> <span aria-hidden="true">↓</span></a>
           </div>
         </div>
 
@@ -59,7 +73,7 @@ export default function UbuConHero() {
               <Image src="/partners/ubucon-cameroon.webp" alt="UbuCon Cameroon Ubuntu and Cameroon emblem" width={200} height={201} priority />
             </span>
           </div>
-          <span className="ub-hero__date-stamp ubu-mono">18 SEPTEMBER · YAOUNDÉ</span>
+          <span className="ub-hero__date-stamp ubu-mono"><Tb en="18 SEPTEMBER · YAOUNDÉ" fr="18 SEPTEMBRE · YAOUNDÉ" /></span>
         </div>
       </div>
     </section>

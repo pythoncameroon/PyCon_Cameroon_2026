@@ -6,8 +6,10 @@ import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { KEYNOTES_2026 } from '../content/edition2026';
 import { SPEAKERS, nameKey, speakerPhoto } from '../content/speakers2026';
-import { DAYS, duration } from '../content/schedule2026';
-import type { Day, Session } from '../content/schedule2026';
+import { DAYS, dateFr, duration, shortDateFr } from '../content/schedule2026';
+import type { Day, Kind, Session } from '../content/schedule2026';
+import { T } from './T';
+import { useLang, useTr } from '../lib/i18n';
 
 const initials = (name: string) =>
   name
@@ -43,6 +45,22 @@ function speakerProfile(name: string) {
 const shortDate = (date: string) => {
   const match = date.match(/, ([A-Za-z]+) (\d+), \d{4}$/);
   return match ? `${match[1].slice(0, 3)} ${match[2]}` : date;
+};
+
+const KIND_FR: Record<Kind, string> = { talk: 'conférence', workshop: 'atelier', keynote: 'keynote', panel: 'panel', lightning: 'lightning talk' };
+
+/** French for the speaker topics in content/speakers2026.ts (shown in the session dialog). */
+const SPEAKER_TOPIC_FR: Record<string, string> = {
+  'Machine learning & AI': 'Machine learning et IA',
+  'Web development': 'Développement web',
+  'DevOps & infrastructure': 'DevOps et infrastructure',
+  'Open source': 'Open source',
+  'Python core': 'Cœur de Python',
+  'IoT & hardware': 'IoT et matériel',
+  'Social impact': 'Impact social',
+  'Ubuntu & Linux': 'Ubuntu et Linux',
+  Cybersecurity: 'Cybersécurité',
+  Education: 'Éducation',
 };
 
 function ActivityIcon({ label }: { label: string }) {
@@ -122,6 +140,9 @@ export default function ProgrammeSchedule() {
   const openerRef = useRef<HTMLElement | null>(null);
   const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const day = DAYS[activeDay];
+  const tr = useTr();
+  // The dialog only opens after a click, when the saved language is known, so plain strings are safe there.
+  const fr = useLang().lang === 'fr';
 
   function openSession(sessionDay: Day, session: Session, key: string) {
     if (openTimerRef.current) clearTimeout(openTimerRef.current);
@@ -189,7 +210,7 @@ export default function ProgrammeSchedule() {
 
   return (
     <div className="program__agenda-ui">
-      <div className="program__day-tabs" role="tablist" aria-label="Choose a programme day" onKeyDown={handleTabKey}>
+      <div className="program__day-tabs" role="tablist" aria-label={tr('Choose a programme day', 'Choisis un jour du programme')} onKeyDown={handleTabKey}>
         {DAYS.map((item, index) => (
           <button
             aria-controls="program-day-panel"
@@ -203,8 +224,8 @@ export default function ProgrammeSchedule() {
             tabIndex={activeDay === index ? 0 : -1}
             type="button"
           >
-            <span className="program__tab-label">{item.label}</span>
-            <span className="program__tab-date">{shortDate(item.date)}</span>
+            <span className="program__tab-label"><T en={item.label} fr={item.labelFr ?? item.label} /></span>
+            <span className="program__tab-date"><T en={shortDate(item.date)} fr={shortDateFr(item.date)} /></span>
           </button>
         ))}
       </div>
@@ -219,15 +240,25 @@ export default function ProgrammeSchedule() {
       >
         <div className="program__day-heading">
           <div>
-            <p className="program__edition-label">{day.subtitle ?? `PyCon Cameroon 2026 · ${day.label}`}</p>
-            <h2>{day.date}</h2>
+            <p className="program__edition-label">
+              <T
+                en={day.subtitle ?? `PyCon Cameroon 2026 · ${day.label}`}
+                fr={day.subtitleFr ?? day.subtitle ?? `PyCon Cameroon 2026 · ${day.labelFr ?? day.label}`}
+              />
+            </p>
+            <h2><T en={day.date} fr={dateFr(day.date)} /></h2>
           </div>
           <span className={`program__day-status ${day.complete ? 'program__day-status--complete' : ''}`}>
-            {day.complete ? 'Full timetable' : 'Schedule details coming soon'}
+            {day.complete
+              ? <T en="Full timetable" fr="Programme complet" />
+              : <T en="Schedule details coming soon" fr="Détails du programme bientôt disponibles" />}
           </span>
         </div>
         <p className="program__agenda-note">
-          Each session shows its start time, end time and duration. A 5-minute transition is scheduled between presentations.
+          <T
+            en="Each session shows its start time, end time and duration. A 5-minute transition is scheduled between presentations."
+            fr="Chaque session indique son heure de début, son heure de fin et sa durée. Une transition de 5 minutes est prévue entre les présentations."
+          />
         </p>
 
         <ol className="program__timeline">
@@ -237,11 +268,11 @@ export default function ProgrammeSchedule() {
                 <li className="program__slot program__slot--break" key={`${day.id}-break-${index}`}>
                   <div className="program__slot-time">
                     <time dateTime={slot.start}>{slot.start}</time>
-                    {slot.end && <span>to {slot.end}</span>}
+                    {slot.end && <span><T en="to" fr="à" /> {slot.end}</span>}
                   </div>
                   <div className="program__break-content">
                     <ActivityIcon label={slot.label} />
-                    <p>{slot.label}</p>
+                    <p><T en={slot.label} fr={slot.labelFr ?? slot.label} /></p>
                   </div>
                 </li>
               );
@@ -254,7 +285,7 @@ export default function ProgrammeSchedule() {
             return (
               <li className="program__slot program__slot--sessions" key={`${day.id}-sessions-${index}`}>
                 <div className="program__slot-time">
-                  {start ? <time dateTime={start}>{start}</time> : <span className="program__time-tbc">Time TBC</span>}
+                  {start ? <time dateTime={start}>{start}</time> : <span className="program__time-tbc"><T en="Time TBC" fr="Horaire à confirmer" /></span>}
                 </div>
                 <ul className={`program__session-list ${sessionListModifier}`}>
                   {slot.sessions.map((session, sessionIndex) => {
@@ -265,17 +296,17 @@ export default function ProgrammeSchedule() {
                       <li key={`${session.title}-${sessionIndex}`}>
                         <button
                           aria-haspopup="dialog"
-                          aria-label={`Open details for ${session.title}`}
+                          aria-label={tr(`Open details for ${session.title}`, `Ouvrir les détails de ${session.title}`)}
                           className={`program__session program__session--${session.kind}${openingKey === sessionKey ? ' program__session--opening' : ''}`}
                           onClick={() => openSession(day, session, sessionKey)}
                           type="button"
                         >
                           <span className="program__session-topline">
                             <span aria-level={3} className="program__session-title" role="heading">{session.title}</span>
-                            <span className={`program__kind program__kind--${session.kind}`}>{session.kind}</span>
+                            <span className={`program__kind program__kind--${session.kind}`}><T en={session.kind} fr={KIND_FR[session.kind]} /></span>
                           </span>
                           {session.description && (
-                            <span className="program__session-description">{session.description}</span>
+                            <span className="program__session-description"><T en={session.description} fr={session.descriptionFr ?? session.description} /></span>
                           )}
                           {session.start && session.end && (
                             <span className="program__session-time">
@@ -299,7 +330,11 @@ export default function ProgrammeSchedule() {
                           )}
                           <span className="program__session-meta">
                             {session.room && <span className="program__room"><HallIcon />{session.room}</span>}
-                            {session.topic && <span>{session.topic}</span>}
+                            {/* `.program__session-meta span` styles every span as a dotted item, so each language is its own item */}
+                            {session.topic && <>
+                              <span data-l="en" lang="en">{session.topic}</span>
+                              <span data-l="fr" lang="fr">{session.topicFr ?? session.topic}</span>
+                            </>}
                             {session.lang && <span className="program__language">{session.lang}</span>}
                           </span>
                         </button>
@@ -323,7 +358,7 @@ export default function ProgrammeSchedule() {
             role="dialog"
           >
             <section
-              aria-label={selectedSpeakers.length > 0 ? 'Speaker profile' : 'Session artwork'}
+              aria-label={selectedSpeakers.length > 0 ? tr('Speaker profile', 'Profil de l’intervenant') : tr('Session artwork', 'Visuel de la session')}
               className="program-detail__visual"
             >
               <svg className="program-detail__weave" viewBox="0 0 600 760" fill="none" aria-hidden="true">
@@ -346,19 +381,19 @@ export default function ProgrammeSchedule() {
                   </div>
                   <div className="program-detail__featured-person">
                     <p className="program-detail__side-label">
-                      {selectedSpeakers.length > 1 ? 'Featured speaker' : 'Speaker'}
+                      {selectedSpeakers.length > 1 ? tr('Featured speaker', 'Intervenant à la une') : tr('Speaker', 'Intervenant')}
                     </p>
                     <h3>{featuredSpeaker}</h3>
                     {featuredProfile?.role && <p className="program-detail__role">{featuredProfile.role}</p>}
                     {featuredProfile?.topics && featuredProfile.topics.length > 0 && (
-                      <ul className="program-detail__topics" aria-label={`${featuredSpeaker} topics`}>
-                        {featuredProfile.topics.map((topic) => <li key={topic}>{topic}</li>)}
+                      <ul className="program-detail__topics" aria-label={tr(`${featuredSpeaker} topics`, `Thèmes de ${featuredSpeaker}`)}>
+                        {featuredProfile.topics.map((topic) => <li key={topic}>{fr ? SPEAKER_TOPIC_FR[topic] ?? topic : topic}</li>)}
                       </ul>
                     )}
                   </div>
                   {selectedSpeakers.length > 1 && (
                     <div className="program-detail__lineup">
-                      <p className="program-detail__side-label">Also on stage</p>
+                      <p className="program-detail__side-label">{tr('Also on stage', 'Aussi sur scène')}</p>
                       {selectedSpeakers.slice(1).map((speaker, index) => (
                         <div className="program-detail__lineup-person" key={speaker}>
                           <span className="program-detail__lineup-number">0{index + 2}</span>
@@ -377,20 +412,20 @@ export default function ProgrammeSchedule() {
               ) : (
                 <div className="program-detail__session-art">
                   <span className="program-detail__session-art-mark" aria-hidden="true">Py</span>
-                  <p className="program-detail__side-label">Session format</p>
-                  <h3>{selectedProgram.session.kind}</h3>
-                  {selectedProgram.session.topic && <p>{selectedProgram.session.topic}</p>}
+                  <p className="program-detail__side-label">{tr('Session format', 'Format de la session')}</p>
+                  <h3>{fr ? KIND_FR[selectedProgram.session.kind] : selectedProgram.session.kind}</h3>
+                  {selectedProgram.session.topic && <p>{fr ? selectedProgram.session.topicFr ?? selectedProgram.session.topic : selectedProgram.session.topic}</p>}
                 </div>
               )}
 
-              <p className="program-detail__visual-foot">Woven together in Cameroon</p>
+              <p className="program-detail__visual-foot">{tr('Woven together in Cameroon', 'Tissé ensemble au Cameroun')}</p>
             </section>
 
             <section className="program-detail__main">
               <div className="program-detail__topbar">
-                <p className="program-detail__main-brand">Programme <span>·</span> {selectedProgram.day.label}</p>
+                <p className="program-detail__main-brand">Programme <span>·</span> {fr ? selectedProgram.day.labelFr ?? selectedProgram.day.label : selectedProgram.day.label}</p>
                 <button
-                  aria-label="Close programme details"
+                  aria-label={tr('Close programme details', 'Fermer les détails du programme')}
                   className="program-detail__close"
                   onClick={closeSession}
                   ref={closeButtonRef}
@@ -399,52 +434,57 @@ export default function ProgrammeSchedule() {
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>
-                  <span>Close</span>
+                  <span>{tr('Close', 'Fermer')}</span>
                 </button>
               </div>
 
               <div className="program-detail__content">
                 <header className="program-detail__intro">
                   <p className="program-detail__eyebrow">
-                    {selectedProgram.day.subtitle ?? 'PyCon Cameroon'}
+                    {(fr ? selectedProgram.day.subtitleFr : undefined) ?? selectedProgram.day.subtitle ?? 'PyCon Cameroon'}
                     <span aria-hidden="true">·</span>
-                    {selectedProgram.day.date}
+                    {fr ? dateFr(selectedProgram.day.date) : selectedProgram.day.date}
                   </p>
                   <span className={`program__kind program__kind--${selectedProgram.session.kind}`}>
-                    {selectedProgram.session.kind}
+                    {fr ? KIND_FR[selectedProgram.session.kind] : selectedProgram.session.kind}
                   </span>
                   <h2 id="program-detail-title">{selectedProgram.session.title}</h2>
                   {selectedProgram.session.description && (
-                    <p className="program-detail__description">{selectedProgram.session.description}</p>
+                    <p className="program-detail__description">
+                      {fr ? selectedProgram.session.descriptionFr ?? selectedProgram.session.description : selectedProgram.session.description}
+                    </p>
                   )}
                   {selectedProgram.session.topic && (
-                    <p className="program-detail__focus"><span>Talk focus</span>{selectedProgram.session.topic}</p>
+                    <p className="program-detail__focus">
+                      <span>{tr('Talk focus', 'Thème abordé')}</span>
+                      {fr ? selectedProgram.session.topicFr ?? selectedProgram.session.topic : selectedProgram.session.topic}
+                    </p>
                   )}
                 </header>
 
                 <section className="program-detail__facts" aria-labelledby="program-detail-facts-title">
-                  <h3 id="program-detail-facts-title">Session details</h3>
+                  <h3 id="program-detail-facts-title">{tr('Session details', 'Détails de la session')}</h3>
                   <dl>
                     <div>
-                      <dt>Time</dt>
+                      <dt>{tr('Time', 'Horaire')}</dt>
                       <dd>
                         {selectedProgram.session.start && selectedProgram.session.end
                           ? `${selectedProgram.session.start} – ${selectedProgram.session.end}`
-                          : 'Time to be announced'}
+                          : tr('Time to be announced', 'Horaire à annoncer')}
                       </dd>
                     </div>
                     {selectedProgram.session.start && selectedProgram.session.end && (
                       <div>
-                        <dt>Duration</dt>
+                        <dt>{tr('Duration', 'Durée')}</dt>
                         <dd>{duration(selectedProgram.session.start, selectedProgram.session.end)}</dd>
                       </div>
                     )}
                     <div>
-                      <dt>Hall</dt>
-                      <dd>{selectedProgram.session.room ?? 'To be announced'}</dd>
+                      <dt>{tr('Hall', 'Salle')}</dt>
+                      <dd>{selectedProgram.session.room ?? tr('To be announced', 'À annoncer')}</dd>
                     </div>
                     <div>
-                      <dt>Language</dt>
+                      <dt>{tr('Language', 'Langue')}</dt>
                       <dd>{selectedProgram.session.lang}</dd>
                     </div>
                   </dl>
