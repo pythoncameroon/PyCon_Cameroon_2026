@@ -20,7 +20,7 @@ export const DICT = {
     themeLight: 'Switch to light theme',
     language: 'Language',
     hero: {
-      title: ['Come for', 'PyCon.', 'Stay for', 'Douala.'],
+      title: ['Came for', 'the code,', 'stayed for', 'the community.'],
       tagline: 'Big ideas. Real connections. Unmistakably Cameroon. Join the Python community in a city that never does ordinary.',
       edition: '2nd edition',
       seeYou: ['On se voit', 'là-bas.'],
@@ -41,7 +41,7 @@ export const DICT = {
     themeLight: 'Passer au thème clair',
     language: 'Langue',
     hero: {
-      title: ['Viens pour', 'PyCon.', 'Reste pour', 'Douala.'],
+      title: ['Venus pour', 'le code,', 'restés pour', 'la communauté.'],
       tagline: 'De grandes idées. De vraies rencontres. Résolument camerounais. Rejoins la communauté Python dans une ville qui ne fait jamais dans l’ordinaire.',
       edition: '2e édition',
       seeYou: ['On se voit', 'là-bas.'],

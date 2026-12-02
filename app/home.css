@@ -148,18 +148,25 @@
   text-transform: uppercase;
 }
 
-/* ——— the title, pinned to the right edge ——— */
+/* ——— the title, between the statue and the right edge ———
+ *     "Came for the code, stayed for the community." runs twice as long as the two-word lines the
+ *     design was drawn for, so its last line may break at its one space ("the / community.") and the
+ *     size comes from the room: the widest word that cannot break (--fit, in em) must fit the box.
+ *     Capped at 108u so five lines fill the design's 432u block, between the two icon rows. */
 
 :where([data-page~='home']) .hx__title {
+  --fit: 5; /* "community." measures 4.97em */
   position: absolute;
-  left: calc(100% - 462 * var(--u));
+  left: calc(50% + 260 * var(--u));
+  right: calc(35 * var(--u));
   top: calc(404 * var(--u));
   margin: 0;
   font-family: var(--font-inter);
   font-weight: 900;
   font-variation-settings: 'opsz' 32;
-  font-size: calc(135 * var(--u));
-  line-height: calc(108 * var(--u));
+  /* the box is half the frame (min(100cqw, 2000u) / 2) less the statue's side and the margin */
+  font-size: min(calc(108 * var(--u)), (min(50cqw, 1000 * var(--u)) - 295 * var(--u)) / var(--fit));
+  line-height: 0.8em;
   letter-spacing: -0.08em;
   /* the tight tracking also eats the space: give the words back the design's ~0.14em gap */
   word-spacing: 0.1em;
@@ -170,6 +177,11 @@
 :where([data-page~='home']) .hx__line {
   display: block;
   white-space: nowrap;
+}
+
+/* the long last line ("the community.") breaks at its space when the box is too narrow for it */
+:where([data-page~='home']) .hx__line--4 {
+  white-space: normal;
 }
 
 /* in the design the cream lines are set smaller than the yellow ones */
@@ -273,11 +285,9 @@
   width: calc(540 * var(--u));
 }
 
-/* French runs longer: the same block, a touch smaller */
+/* French runs longer: "communauté." is the widest word, so the same block a touch smaller */
 :root:lang(fr) :where([data-page~='home']) .hx__title {
-  font-size: calc(110 * var(--u));
-  line-height: calc(92 * var(--u));
-  top: calc(469 * var(--u));
+  --fit: 5.9; /* "communauté." measures 5.85em */
 }
 
 /* ——— portrait tablets and phones: one column sized to the screen —
@@ -350,19 +360,22 @@
     margin-bottom: clamp(48px, 8svh, 104px);
   }
 
+  /* --fit-w: the column (the frame, at most 760px, less its gutters) over the widest unbreakable word */
   :where([data-page~='home']) .hx__title,
   :root:lang(fr) :where([data-page~='home']) .hx__title {
+    --fit-w: calc((min(100cqw, 760px) - 2 * var(--gutter)) / var(--fit));
     grid-area: title;
     z-index: 1;
     top: auto;
     left: auto;
+    right: auto;
     margin-top: -0.28em;
-    font-size: min(19vw, 8.6svh, 112px);
+    font-size: min(19vw, 8.6svh, 112px, var(--fit-w));
     line-height: 0.87;
   }
 
   :root:lang(fr) :where([data-page~='home']) .hx__title {
-    font-size: min(16.5vw, 7.6svh, 100px);
+    font-size: min(16.5vw, 7.6svh, 100px, var(--fit-w));
   }
 
   :where([data-page~='home']) .hx__line--1 {
@@ -422,12 +435,19 @@
   :where([data-page~='home']) .hx__icons--tl {
     width: 120px;
   }
+  /* no height to spare for a fifth line: the last line stays whole and the size fits it
+   * ("the community." 6.55em, "la communauté." 6.76em) */
   :where([data-page~='home']) .hx__title,
   :root:lang(fr) :where([data-page~='home']) .hx__title {
-    font-size: min(18vw, 8.2svh, 112px);
+    --fit: 6.6;
+    font-size: min(18vw, 8.2svh, 112px, var(--fit-w));
   }
   :root:lang(fr) :where([data-page~='home']) .hx__title {
-    font-size: min(16vw, 7.4svh, 100px);
+    --fit: 6.8;
+    font-size: min(16vw, 7.4svh, 100px, var(--fit-w));
+  }
+  :where([data-page~='home']) .hx__line--4 {
+    white-space: nowrap;
   }
   :where([data-page~='home']) .hx__lede {
     margin-top: 10px;
