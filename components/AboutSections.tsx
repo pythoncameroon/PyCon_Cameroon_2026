@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { FORMATS_2026, PARTNERS_2026, PHOTOS, STATS_2026, TEAM } from '../content/edition2026';
+import { FORMATS_2026, PARTNERS_2026, PHOTOS, TEAM } from '../content/edition2026';
 import { LINKS, SITE, SOCIAL } from '../lib/site';
 import { Out } from './Weave';
 import styles from './AboutSections.module.css';
@@ -53,13 +53,6 @@ const VALUES: { title: L; body: L }[] = [
   },
 ];
 
-const COMMUNITY_FACTS = [
-  { value: STATS_2026[0].value, label: STATS_2026[0].label },
-  { value: STATS_2026[1].value, label: STATS_2026[1].label },
-  { value: STATS_2026[2].value, label: STATS_2026[2].label },
-  { value: STATS_2026[3].value, label: { en: 'speaker countries', fr: 'pays d’intervenants' } as L },
-];
-
 const TOP_FORMATS = FORMATS_2026.slice(0, 3);
 
 const PARTNER_LOGOS: Record<string, string> = {
@@ -73,7 +66,7 @@ const PARTNER_LOGOS: Record<string, string> = {
 };
 
 const COMMUNITY_PARTNERS = [
-  { name: 'UbuCon Cameroon', href: '#ubucon-note', logo: '/partners/ubucon-cameroon.webp' },
+  { name: 'UbuCon Cameroon', href: '/ubucon', logo: '/partners/ubucon-cameroon.webp' },
   ...PARTNERS_2026.map((partner) => ({
     name: partner.name,
     href: partner.url,
@@ -84,18 +77,19 @@ const COMMUNITY_PARTNERS = [
 export default function AboutSections() {
   return (
     <div className={styles.page}>
-      <section className={`${styles.community} f-paper`} aria-labelledby="ug-title">
+      <section id="what" className={`${styles.community} f-paper`} aria-labelledby="what-title">
         <div className="wrap">
           <header className={styles.communityHeading} data-reveal>
-            <h2 className={styles.sectionTitle} id="ug-title">
-              <span>Python Cameroon</span>
-              <strong data-l="en" lang="en">User group.</strong>
-              <strong data-l="fr" lang="fr">Groupe d’utilisateurs.</strong>
+            <h2 className={styles.sectionTitle} id="what-title">
+              <span data-l="en" lang="en">What is</span>
+              <span data-l="fr" lang="fr">Qu’est-ce que</span>
+              <strong data-l="en" lang="en">PyCon Cameroon?</strong>
+              <strong data-l="fr" lang="fr">PyCon Cameroon&nbsp;?</strong>
             </h2>
             <p className={styles.communityLead}>
               <T
-                en="A community that keeps learning, building and making room for more people to take part."
-                fr="Une communauté qui ne cesse d’apprendre, de construire et de faire de la place pour que plus de monde y prenne part."
+                en="The annual Python conference of Cameroon, organised by volunteers from the Python Cameroon community."
+                fr="La conférence annuelle de Python au Cameroun, organisée par des bénévoles de la communauté Python Cameroon."
               />
             </p>
           </header>
@@ -126,20 +120,20 @@ export default function AboutSections() {
             <div className={styles.communityCopy} data-reveal>
               <p>
                 <T
-                  en="The Python Cameroon user group brings together developers, data scientists, students, teachers and tech enthusiasts who want to learn and build with Python — fostering innovation and promoting the adoption of Python across the country."
-                  fr="Le groupe d’utilisateurs Python Cameroon rassemble développeurs, data scientists, étudiants, enseignants et passionnés de tech qui veulent apprendre et construire avec Python — pour stimuler l’innovation et favoriser l’adoption de Python dans tout le pays."
+                  en={<>PyCon Cameroon brings developers, data scientists, students, teachers and tech enthusiasts together for talks, hands-on workshops and the people who build with Python. The {SITE.year} edition, the second, takes place in {SITE.city} on 26–28 August {SITE.year}, after a first edition in Yaoundé in 2026.</>}
+                  fr={<>PyCon Cameroon réunit développeurs, data scientists, étudiants, enseignants et passionnés de tech autour de conférences, d’ateliers pratiques et des personnes qui construisent avec Python. L’édition {SITE.year}, la deuxième, aura lieu à {SITE.city} du 26 au 28 août {SITE.year}, après une première édition à Yaoundé en 2026.</>}
                 />
               </p>
               <p>
                 <T
-                  en="Between conferences, the community meets regularly: speaker sessions, coding workshops, hackathons and mentoring, covering web development with Django and Flask, data and machine learning, automation, DevOps and much more."
-                  fr="Entre deux conférences, la communauté se retrouve régulièrement : sessions avec des intervenants, ateliers de code, hackathons et mentorat, autour du développement web avec Django et Flask, de la data et du machine learning, de l’automatisation, du DevOps et bien plus encore."
+                  en="It is organised by the Python Cameroon user group, a community that meets all year round: speaker sessions, coding workshops, hackathons and mentoring, from web development with Django and Flask to data, machine learning, automation and DevOps."
+                  fr="Elle est organisée par le groupe d’utilisateurs Python Cameroon, une communauté qui se retrouve toute l’année : sessions avec des intervenants, ateliers de code, hackathons et mentorat, du développement web avec Django et Flask à la data, au machine learning, à l’automatisation et au DevOps."
                 />
               </p>
               <p>
                 <T
-                  en="The annual conference brings that work into one room, with people from across Cameroon and the continent."
-                  fr="La conférence annuelle réunit tout ce travail dans une même salle, avec des gens venus de tout le Cameroun et du continent."
+                  en="The conference brings that work into one room, with people from across Cameroon and the continent."
+                  fr="La conférence réunit tout ce travail dans une même salle, avec des gens venus de tout le Cameroun et du continent."
                 />
               </p>
 
@@ -152,20 +146,6 @@ export default function AboutSections() {
                 </a>
               </div>
             </div>
-          </div>
-
-          <div className={styles.factsBand}>
-            <p className={styles.factsTitle}>
-              <T en="One recent gathering, many ways to take part." fr="Un rassemblement récent, de nombreuses façons d’y prendre part." />
-            </p>
-            <dl aria-label="PyCon Cameroon 2026 at a glance">
-              {COMMUNITY_FACTS.map((fact) => (
-                <div className={styles.fact} key={typeof fact.label === 'string' ? fact.label : fact.label.en}>
-                  <dt>{fact.value}</dt>
-                  <dd><T v={fact.label} /></dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
       </section>
@@ -261,8 +241,8 @@ export default function AboutSections() {
             </h2>
             <p>
               <T
-                en="The volunteers who brought PyCon Cameroon 2026 to life in Yaoundé — and who are building the next chapter in Douala."
-                fr="Les bénévoles qui ont donné vie à PyCon Cameroon 2026 à Yaoundé — et qui écrivent le prochain chapitre à Douala."
+                en="The volunteers who organise PyCon Cameroon — from the first edition in Yaoundé to the next one in Douala."
+                fr="Les bénévoles qui organisent PyCon Cameroon — de la première édition à Yaoundé à la prochaine, à Douala."
               />
             </p>
           </header>
@@ -282,8 +262,12 @@ export default function AboutSections() {
                 </figure>
                 <h3>{person.name}</h3>
                 <p><T v={person.role} /></p>
-                <a href={person.linkedin} target="_blank" rel="noreferrer" aria-label={`${person.name} on LinkedIn`}>
-                  LinkedIn <Out />
+                <a href={person.linkedin} target="_blank" rel="noreferrer">
+                  <span className="sr-only">
+                    <span data-l="en" lang="en">{person.name} on LinkedIn</span>
+                    <span data-l="fr" lang="fr">{person.name} sur LinkedIn</span>
+                  </span>
+                  <span aria-hidden="true">LinkedIn</span> <Out />
                 </a>
               </li>
             ))}
@@ -314,8 +298,8 @@ export default function AboutSections() {
             </h2>
             <p>
               <T
-                en="We are proud to collaborate with these amazing communities across Africa and beyond — they shared the room with us at PyCon Cameroon 2026."
-                fr="Nous sommes fiers de collaborer avec ces formidables communautés d’Afrique et d’ailleurs — elles ont partagé la salle avec nous à PyCon Cameroon 2026."
+                en="We are proud to work with these communities across Cameroon, Africa and beyond."
+                fr="Nous sommes fiers de travailler avec ces communautés, au Cameroun, en Afrique et au-delà."
               />
             </p>
           </header>
@@ -338,13 +322,6 @@ export default function AboutSections() {
               </li>
             ))}
           </ul>
-
-          <p className={styles.partnerNote} id="ubucon-note">
-            <T
-              en="In 2026, the conference also welcomed a dedicated Ubuntu and open-source track with UbuCon Cameroon."
-              fr="En 2026, la conférence a aussi accueilli un parcours dédié à Ubuntu et à l’open source avec UbuCon Cameroon."
-            />
-          </p>
         </div>
       </section>
 
