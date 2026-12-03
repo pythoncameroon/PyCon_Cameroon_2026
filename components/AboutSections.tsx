@@ -110,17 +110,6 @@ export default function AboutSections() {
                   sizes="(min-width: 960px) 48vw, 92vw"
                 />
               </div>
-              <figcaption>
-                {typeof PHOTOS.attendees.caption === 'object' ? (
-                  <>
-                    <span data-l="en" lang="en">{PHOTOS.attendees.caption.en}</span>
-                    <span data-l="fr" lang="fr">{PHOTOS.attendees.caption.fr}</span>
-                  </>
-                ) : (
-                  <span>{PHOTOS.attendees.caption}</span>
-                )}
-                <span><T en="01 / together" fr="01 / ensemble" /></span>
-              </figcaption>
             </figure>
 
             <div className={styles.communityCopy} data-reveal>

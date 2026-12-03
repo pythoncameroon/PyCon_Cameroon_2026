@@ -3,6 +3,7 @@
  * were cut short in the source; the page only shows text that is complete.
  */
 
+import type { L } from '../components/T';
 import { KEYNOTES_2026 } from './edition2026';
 
 export const TOPICS = [
@@ -19,6 +20,20 @@ export const TOPICS = [
 ] as const;
 
 export type Topic = (typeof TOPICS)[number];
+
+/** Each topic in both languages, for the pages that show them in French too. */
+export const TOPIC_LABELS: Record<Topic, L> = {
+  'Machine learning & AI': { en: 'Machine learning & AI', fr: 'Machine learning et IA' },
+  'Web development': { en: 'Web development', fr: 'Développement web' },
+  'DevOps & infrastructure': { en: 'DevOps & infrastructure', fr: 'DevOps et infrastructure' },
+  'Open source': { en: 'Open source', fr: 'Open source' },
+  'Python core': { en: 'Python core', fr: 'Cœur de Python' },
+  'IoT & hardware': { en: 'IoT & hardware', fr: 'IoT et matériel' },
+  'Social impact': { en: 'Social impact', fr: 'Impact social' },
+  'Ubuntu & Linux': { en: 'Ubuntu & Linux', fr: 'Ubuntu et Linux' },
+  Cybersecurity: { en: 'Cybersecurity', fr: 'Cybersécurité' },
+  Education: { en: 'Education', fr: 'Éducation' },
+};
 
 export type Speaker = { name: string; role: string; talk: string; topics: Topic[] };
 

@@ -118,7 +118,6 @@ export default function AttendPage() {
                 fr="Tout ce qu’il te faut pour préparer ton voyage. Ce qui n’est pas encore décidé est indiqué comme tel, et mis à jour ici en premier."
               />
             </p>
-            <p className="attend-cover__edition mono">PyCon Cameroon · {SITE.year}</p>
             <a className="btn btn--taxi attend-cover__action" href="#tickets">
               <T en="Explore the guide" fr="Parcourir le guide" /> <Arrow />
             </a>
@@ -134,14 +133,6 @@ export default function AttendPage() {
                 sizes="(min-width: 960px) 38vw, 100vw"
               />
             </div>
-            <figcaption>
-              <span>La Nouvelle Liberté · Deïdo</span>
-              <span>
-                <T en="Photo:" fr="Photo :" /> <a href="https://commons.wikimedia.org/wiki/File:Nouvelle_Libert%C3%A9_01.JPG" target="_blank" rel="noreferrer">Alessandro Aceri</a>
-                {' · '}
-                <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>
-              </span>
-            </figcaption>
           </figure>
 
           <dl className="attend-cover__facts" aria-label={`${SITE.year} conference planning status`}>

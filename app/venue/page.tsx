@@ -4,7 +4,7 @@ import { Arrow } from '../../components/Mark';
 import { Out, Title, Weave } from '../../components/Weave';
 import { EDITION_2026 } from '../../content/edition2026';
 import { SIGHTS } from '../../content/douala';
-import { LINKS, SITE, datesLabel } from '../../lib/site';
+import { LINKS, SITE } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
 import { PageScope } from '../../components/ui';
 import { T } from '../../components/T';
@@ -81,10 +81,6 @@ export default function VenuePage() {
                   fr={<>La communauté Python du Cameroun se retrouve à {SITE.city} pour des présentations, des ateliers pratiques et les personnes qui construisent la suite.</>}
                 />
               </p>
-              <ul className="v-hero__facts" aria-label="Conference details">
-                <li>{SITE.dates ? datesLabel() : <T en={datesLabel()} fr={`${SITE.year} · dates à annoncer`} />}</li>
-                <li><T en={`${SITE.region}, Cameroon`} fr="Région du Littoral, Cameroun" /></li>
-              </ul>
               <Link className="wv-btn wv-btn--sun v-hero__map" href="/#updates">
                 <T en="Get venue updates" fr="Recevoir les infos sur le lieu" /> <Out />
               </Link>
@@ -101,7 +97,6 @@ export default function VenuePage() {
               />
               <figcaption>
                 <span>La Nouvelle Liberté</span>
-                <span className="mono">DEÏDO · DOUALA</span>
               </figcaption>
               <span className="wv-stk wv-stk--paper v-hero__city-tag"><T en="Host city" fr="Ville hôte" /></span>
             </figure>
@@ -111,7 +106,6 @@ export default function VenuePage() {
         <section className="section v-location f-paper" aria-labelledby="v-location-title">
           <div className="wrap">
             <header className="v-section-head" data-reveal>
-              <p className="eyebrow"><T en="The place we’ll meet" fr="Là où l’on se retrouvera" /></p>
               <Title id="v-location-title" lead={<T en="Conference" fr="Le lieu de la" />} main={<T en="location." fr="conférence." />} />
             </header>
 
@@ -168,7 +162,6 @@ export default function VenuePage() {
 
               <aside className="v-location__note" data-reveal>
                 <Weave accent />
-                <span className="mono">{SITE.year} · DOUALA</span>
                 <strong>
                   {SITE.venue ? (
                     <T en={`See you at ${SITE.venue.name}.`} fr={`On se voit à ${SITE.venue.name}.`} />

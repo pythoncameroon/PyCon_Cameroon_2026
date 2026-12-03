@@ -10,6 +10,7 @@ import { DAYS, dateFr, duration, shortDateFr } from '../content/schedule2026';
 import type { Day, Kind, Session } from '../content/schedule2026';
 import { T } from './T';
 import { useLang, useTr } from '../lib/i18n';
+import { buildProgrammePdf } from '../lib/programmePdf';
 
 const initials = (name: string) =>
   name
@@ -122,6 +123,19 @@ function SpeakerPortrait({ name }: { name: string }) {
   return <span className="program-detail__portrait-image program-detail__portrait-image--initials" aria-hidden="true">{initials(name)}</span>;
 }
 
+/** "My programme": the sessions a visitor picked, kept in this browser only. */
+const PICKS_KEY = 'pycon:my-programme';
+const pickId = (day: Day, session: Session) => `${day.id}|${session.start ?? ''}|${session.title}`;
+
+function PickIcon({ picked }: { picked: boolean }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="10" cy="10" r="7.5" />
+      {picked ? <path d="m6.6 10.2 2.3 2.3 4.5-4.8" /> : <path d="M10 6.5v7M6.5 10h7" />}
+    </svg>
+  );
+}
+
 function HallIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -135,6 +149,9 @@ export default function ProgrammeSchedule() {
   const [activeDay, setActiveDay] = useState(0);
   const [selectedProgram, setSelectedProgram] = useState<{ day: Day; session: Session } | null>(null);
   const [openingKey, setOpeningKey] = useState<string | null>(null);
+  // Picks are read after the first render so the server and the browser draw the same page.
+  const [picks, setPicks] = useState<string[]>([]);
+  const picksLoaded = useRef(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
@@ -176,6 +193,80 @@ export default function ProgrammeSchedule() {
   useEffect(() => () => {
     if (openTimerRef.current) clearTimeout(openTimerRef.current);
   }, []);
+
+  useEffect(() => {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(PICKS_KEY) ?? '[]');
+      const known = new Set(DAYS.flatMap((d) => d.slots.flatMap((slot) => (slot.type === 'sessions' ? slot.sessions.map((session) => pickId(d, session)) : []))));
+      if (Array.isArray(saved)) setPicks(saved.filter((id): id is string => typeof id === 'string' && known.has(id)));
+    } catch {
+      // private mode or a damaged value: start with an empty programme
+    }
+    picksLoaded.current = true;
+  }, []);
+
+  function togglePick(id: string) {
+    setPicks((current) => {
+      const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
+      savePicks(next);
+      return next;
+    });
+  }
+
+  function clearPicks() {
+    setPicks([]);
+    savePicks([]);
+  }
+
+  function savePicks(next: string[]) {
+    if (!picksLoaded.current) return;
+    try {
+      localStorage.setItem(PICKS_KEY, JSON.stringify(next));
+    } catch {
+      // storage is unavailable: the picks still last until the page is closed
+    }
+  }
+
+  /** Builds the PDF in the browser: the picked sessions, in programme order, in the visitor's language. */
+  function downloadPicks() {
+    const year = DAYS[0]?.date.match(/\d{4}/)?.[0] ?? '';
+    const days = DAYS.map((d) => ({
+      heading: fr ? dateFr(d.date) : d.date,
+      rows: d.slots.flatMap((slot) =>
+        slot.type === 'sessions'
+          ? slot.sessions
+              .filter((session) => picks.includes(pickId(d, session)))
+              .map((session) => {
+                const start = session.start ?? slot.start;
+                const who = session.speakers ?? (session.speaker ? [session.speaker] : []);
+                const where = [session.room, fr ? KIND_FR[session.kind] : session.kind, session.lang].filter(Boolean).join(' · ');
+                return {
+                  time: start && session.end ? `${start}–${session.end}` : start ?? (fr ? 'À confirmer' : 'TBC'),
+                  title: session.title,
+                  details: [who.join(', '), where].filter(Boolean),
+                };
+              })
+          : [],
+      ),
+    })).filter((d) => d.rows.length > 0);
+    if (days.length === 0) return;
+
+    const bytes = buildProgrammePdf({
+      title: fr ? 'Mon programme' : 'My programme',
+      subtitle: `PyCon Cameroon ${year}`.trim(),
+      days,
+      footer: 'cm.pycon.org',
+      page: (n, total) => `${n} / ${total}`,
+    });
+    const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/pdf' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fr ? 'pycon-cameroon-mon-programme.pdf' : 'pycon-cameroon-my-programme.pdf';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  }
 
   useEffect(() => {
     if (!selectedProgram) return;
@@ -228,6 +319,35 @@ export default function ProgrammeSchedule() {
             <span className="program__tab-date"><T en={shortDate(item.date)} fr={shortDateFr(item.date)} /></span>
           </button>
         ))}
+      </div>
+
+      <div className="program__mine" role="group" aria-label={tr('My programme', 'Mon programme')}>
+        <p className="program__mine-text" aria-live="polite">
+          {picks.length === 0 ? (
+            <T
+              en="Build your own programme: add the sessions you want to attend, then download them as a PDF."
+              fr="Compose ton programme : ajoute les sessions que tu veux suivre, puis télécharge-les en PDF."
+            />
+          ) : (
+            <T
+              en={<><strong>My programme:</strong> {picks.length} {picks.length === 1 ? 'session' : 'sessions'}</>}
+              fr={<><strong>Mon programme :</strong> {picks.length} {picks.length === 1 ? 'session' : 'sessions'}</>}
+            />
+          )}
+        </p>
+        {picks.length > 0 && (
+          <div className="program__mine-actions">
+            <button className="program__mine-download" onClick={downloadPicks} type="button">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M10 3.5v9M6.2 9.2 10 13l3.8-3.8M4 16.5h12" />
+              </svg>
+              <T en="Download my programme (PDF)" fr="Télécharger mon programme (PDF)" />
+            </button>
+            <button className="program__mine-clear" onClick={clearPicks} type="button">
+              <T en="Clear my programme" fr="Vider mon programme" />
+            </button>
+          </div>
+        )}
       </div>
 
       <section
@@ -338,6 +458,24 @@ export default function ProgrammeSchedule() {
                             {session.lang && <span className="program__language">{session.lang}</span>}
                           </span>
                         </button>
+                        {(() => {
+                          const id = pickId(day, session);
+                          const picked = picks.includes(id);
+                          return (
+                            <button
+                              aria-label={picked
+                                ? tr(`Remove ${session.title} from my programme`, `Retirer ${session.title} de mon programme`)
+                                : tr(`Add ${session.title} to my programme`, `Ajouter ${session.title} à mon programme`)}
+                              aria-pressed={picked}
+                              className="program__pick"
+                              onClick={() => togglePick(id)}
+                              type="button"
+                            >
+                              <PickIcon picked={picked} />
+                              {picked ? <T en="In my programme" fr="Dans mon programme" /> : <T en="Add to my programme" fr="Ajouter à mon programme" />}
+                            </button>
+                          );
+                        })()}
                       </li>
                     );
                   })}
@@ -418,7 +556,6 @@ export default function ProgrammeSchedule() {
                 </div>
               )}
 
-              <p className="program-detail__visual-foot">{tr('Woven together in Cameroon', 'Tissé ensemble au Cameroun')}</p>
             </section>
 
             <section className="program-detail__main">

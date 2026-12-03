@@ -59,10 +59,6 @@ export default function AboutHero() {
               sizes="(min-width: 960px) 21vw, 44vw"
             />
           </div>
-          <figcaption className={styles.caption}>
-            <span>PyCon Cameroon</span>
-            <span>Yaoundé · 2026</span>
-          </figcaption>
         </figure>
       </div>
     </section>

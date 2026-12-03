@@ -2617,6 +2617,317 @@
   background: var(--brand-paper);
 }
 
+/* ——— sponsors: the 2026 edition (knowledge, speakers, vibe, report) ———
+ *     grounds alternate with the sections around them: paper, cream, deep, paper (the directory), cream */
+
+:where([data-page~='inner']) .sp-knowledge {
+  background: var(--brand-paper);
+}
+
+:where([data-page~='inner']) .sp-knowledge .head,
+:where([data-page~='inner']) .sp-speakers .head,
+:where([data-page~='inner']) .sp-vibe .head,
+:where([data-page~='inner']) .sp-report .head {
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+:where([data-page~='inner']) .sp-aside {
+  max-width: 34ch;
+}
+
+/* the keynotes, then every other face */
+:where([data-page~='inner']) .sp-faces__title {
+  margin-top: clamp(72px, 9vw, 124px);
+  margin-bottom: 28px;
+}
+
+/* 31 faces and the link make 32: four rows of eight, or eight rows of four, with nobody left alone */
+:where([data-page~='inner']) .sp-faces {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 12px;
+}
+
+@media (min-width: 900px) {
+  :where([data-page~='inner']) .sp-faces {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 26px 16px;
+  }
+}
+
+:where([data-page~='inner']) .sp-faces__more a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 1;
+  padding: clamp(10px, 1.4vw, 16px);
+  background: var(--taxi);
+  color: var(--on-taxi);
+  font-size: clamp(12px, 1.2vw, 15px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.25s var(--ease);
+}
+
+:where([data-page~='inner']) .sp-faces__more a:hover {
+  background: #f7d578;
+}
+
+:where([data-page~='inner']) .sp-faces__more a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* on narrow screens the three keynotes become compact rows: the portrait beside the words */
+@media (max-width: 849px) {
+  :where([data-page~='inner']) .sp-speakers .report-keynotes__grid > li {
+    display: grid;
+    grid-template-columns: minmax(96px, 34%) minmax(0, 1fr);
+    column-gap: 18px;
+    align-content: start;
+  }
+
+  :where([data-page~='inner']) .sp-speakers .report-keynotes__grid .figure {
+    grid-row: span 4;
+  }
+
+  :where([data-page~='inner']) .sp-speakers .report-keynotes__day {
+    margin-top: 0;
+  }
+
+  :where([data-page~='inner']) .sp-speakers .report-keynotes__talk {
+    margin-top: 10px;
+    font-size: 17px;
+  }
+}
+
+:where([data-page~='inner']) .sp-faces img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--rule);
+}
+
+:where([data-page~='inner']) .sp-faces span {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* the vibe: on a phone two wide pictures then a 2 × 2; on desktop a wide and a tall one, then four */
+:where([data-page~='inner']) .sp-vibe__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 14px;
+}
+
+:where([data-page~='inner']) .sp-vibe__grid > li:nth-child(-n + 2) {
+  grid-column: span 2;
+}
+
+:where([data-page~='inner']) .sp-vibe__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: var(--rule);
+}
+
+:where([data-page~='inner']) .sp-vibe__grid > li:nth-child(-n + 2) .sp-vibe__frame {
+  aspect-ratio: 4 / 3;
+}
+
+:where([data-page~='inner']) .sp-vibe__frame img {
+  object-fit: cover;
+}
+
+:where([data-page~='inner']) .sp-vibe figcaption {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-style: italic;
+}
+
+:where([data-page~='inner']) .sp-vibe__credit {
+  margin-top: 32px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+@media (min-width: 900px) {
+  :where([data-page~='inner']) .sp-vibe__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 36px 20px;
+  }
+
+  :where([data-page~='inner']) .sp-vibe__grid > li {
+    grid-column: span 3;
+  }
+
+  :where([data-page~='inner']) .sp-vibe__grid > li:nth-child(1) {
+    grid-column: span 8;
+  }
+
+  :where([data-page~='inner']) .sp-vibe__grid > li:nth-child(1) .sp-vibe__frame {
+    aspect-ratio: 8 / 5;
+  }
+
+  /* the tall one takes the row's height from the wide one, so both pictures end on one line */
+  :where([data-page~='inner']) .sp-vibe__grid > li:nth-child(2) {
+    grid-column: span 4;
+  }
+
+  :where([data-page~='inner']) .sp-vibe__grid > li:nth-child(2) figure {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  :where([data-page~='inner']) .sp-vibe__grid > li:nth-child(2) .sp-vibe__frame {
+    flex: 1;
+    aspect-ratio: auto;
+  }
+}
+
+/* the report, in short: the facts beside the ways in */
+:where([data-page~='inner']) .sp-report__body {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 900px) {
+  :where([data-page~='inner']) .sp-report__body {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: start;
+    gap: clamp(48px, 8vw, 120px);
+  }
+}
+
+:where([data-page~='inner']) .sp-report__facts > div {
+  grid-template-columns: 7.5em 1fr;
+}
+
+:where([data-page~='inner']) .sp-report__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* ——— sponsors: the offer, in the two routes of the first edition ——— */
+
+/* the cover sets its own ink in each theme, so the jump link follows it instead of the river blue */
+:where([data-page~='inner']) .sponsor-cover__jump,
+:where([data-page~='inner']) .sponsor-cover__jump:hover {
+  color: inherit;
+}
+
+:where([data-page~='inner']) .sp-offer {
+  background: var(--brand-paper);
+  scroll-margin-top: 80px;
+}
+
+:where([data-page~='inner']) .sp-offer .head {
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+:where([data-page~='inner']) .sp-offer__body {
+  display: grid;
+  gap: 48px;
+}
+
+@media (min-width: 900px) {
+  :where([data-page~='inner']) .sp-offer__body {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: start;
+    gap: clamp(48px, 7vw, 104px);
+  }
+
+  /* the personalized route stays in view while the tiers scroll past */
+  :where([data-page~='inner']) .sp-offer__custom {
+    position: sticky;
+    top: 112px;
+  }
+}
+
+:where([data-page~='inner']) .sp-offer__lede {
+  max-width: 56ch;
+  margin-top: 12px;
+}
+
+/* one tier per row: the name, then what it carries */
+:where([data-page~='inner']) .sp-tiers {
+  margin-block: 32px 36px;
+  border-top: 1px solid var(--ink);
+}
+
+:where([data-page~='inner']) .sp-tiers > li {
+  display: grid;
+  gap: 10px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--rule);
+}
+
+:where([data-page~='inner']) .sp-tiers__name {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+:where([data-page~='inner']) .sp-tiers ul {
+  display: grid;
+  gap: 6px 32px;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+@media (min-width: 600px) {
+  :where([data-page~='inner']) .sp-tiers > li {
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 24px;
+  }
+
+  :where([data-page~='inner']) .sp-tiers ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+:where([data-page~='inner']) .sp-offer__custom {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--taxi);
+  color: var(--on-taxi);
+}
+
+:where([data-page~='inner']) .sp-offer__custom p {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+:where([data-page~='inner']) .sp-offer__custom :focus-visible {
+  outline-color: var(--on-taxi);
+}
+
+:where([data-page~='inner']) .sp-offer__btn {
+  margin-top: 6px;
+  background: var(--on-taxi);
+  color: var(--taxi);
+}
+
+:where([data-page~='inner']) .sp-offer__btn:hover {
+  background: #000;
+}
+
 :where([data-page~='inner']) .finale.sponsor-final-cta {
   isolation: isolate;
   background: var(--brand-river);
@@ -3064,3 +3375,22 @@
   }
 }
 
+
+/* ——— coming soon (programme and speakers, until 2027 is announced) ——— */
+
+:where([data-page~='inner']) .soon-actions {
+  margin-top: 32px;
+}
+
+:where([data-page~='inner']) .soon-archive {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 28px;
+  font-size: 15px;
+}
+
+:where([data-page~='inner']) .soon-lede {
+  max-width: 56ch;
+}

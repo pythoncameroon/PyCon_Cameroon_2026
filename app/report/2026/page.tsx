@@ -1,12 +1,12 @@
-import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Arrow } from '../../../components/Mark';
+import { ReportBars } from '../../../components/ReportBars';
 import { Figure, Head, PageIntro, PageScope } from '../../../components/ui';
 import { EDITION_2026, FORMATS_2026, KEYNOTES_2026, LANGUAGES_2026, PHOTOS, SPONSORS_2026, STATS_2026 } from '../../../content/edition2026';
 import { LINKS } from '../../../lib/site';
 import { pageMetadata } from '../../../lib/seo';
 import '../../pages.css';
-import { T, type L } from '../../../components/T';
+import { T } from '../../../components/T';
 
 export const metadata = pageMetadata({
   title: 'PyCon Cameroon 2026 Report | Yaoundé',
@@ -138,23 +138,5 @@ export default function Report2026Page() {
         </div>
       </section>
     </PageScope>
-  );
-}
-
-function ReportBars({ title, items, max }: { title: ReactNode; items: readonly { label: L; value: number }[]; max: number }) {
-  return (
-    <div className="report-bars">
-      <h3 className="h3">{title}</h3>
-      <ul>
-        {items.map((item) => (
-          <li key={item.label.en}>
-            <div className="report-bars__meta"><span><T v={item.label} /></span><span className="mono">{item.value}</span></div>
-            <span className="report-bars__track" aria-hidden="true">
-              <span style={{ width: `${(item.value / max) * 100}%` }} />
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

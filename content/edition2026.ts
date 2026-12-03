@@ -100,13 +100,13 @@ export const SPONSORS_2026: Tier[] = [
       { name: 'Apify', url: 'https://apify.com/', logo: '/sponsors/apify.svg', lockup: true },
       { name: 'Valkey', url: 'https://valkey.io/', logo: '/sponsors/valkey.svg' },
       { name: 'SupraPay', url: 'https://www.suprapay.io/', logo: '/sponsors/suprapay.svg' },
-      { name: 'Trust Consulting', url: 'https://www.linkedin.com/company/trust-consulting-sarl' },
+      { name: 'Trust Consulting', url: 'https://www.linkedin.com/company/trust-consulting-sarl', logo: '/sponsors/trust-consulting.webp', lockup: true },
     ],
   },
   {
     tier: { en: 'Community', fr: 'Communauté' },
     sponsors: [
-      { name: 'Black Python Devs', url: 'https://blackpythondevs.com/' },
+      { name: 'Black Python Devs', url: 'https://blackpythondevs.com/', logo: '/sponsors/black-python-devs.webp', lockup: true },
       { name: 'CHAOSS', url: 'https://chaoss.community/', logo: '/sponsors/chaoss.png', lockup: true },
       { name: 'Django Software Foundation', url: 'https://www.djangoproject.com/foundation/', logo: '/sponsors/django.svg' },
       { name: 'JetBrains', url: 'https://www.jetbrains.com/', logo: '/sponsors/jetbrains.svg' },

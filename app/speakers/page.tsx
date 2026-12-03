@@ -1,16 +1,15 @@
 import Link from 'next/link';
 import { Arrow } from '../../components/Mark';
-import SpeakerWall from '../../components/SpeakerWall';
 import { Figure, Head, PageIntro, PageScope } from '../../components/ui';
-import { KEYNOTES_2026 } from '../../content/edition2026';
-import { LINKS, STATUS } from '../../lib/site';
+import { PHOTOS } from '../../content/edition2026';
+import { LINKS, SITE, STATUS } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
 import '../pages.css';
 import { T } from '../../components/T';
 
 export const metadata = pageMetadata({
   title: 'Speakers & Call for Proposals',
-  description: 'Explore the PyCon Cameroon 2027 call for proposals in Douala, submission status, talk formats, languages, and speakers from the 2026 conference.',
+  description: 'The PyCon Cameroon 2027 speakers in Douala are announced after the call for proposals. See the submission status, talk formats and languages.',
   path: '/speakers',
 });
 
@@ -24,15 +23,15 @@ export default function SpeakersPage() {
         lede={
           <p>
             <T
-              en="2027 speakers are chosen from a public call for proposals. Until then, here are the thirty-four people who took the stage in Yaoundé."
-              fr="Les intervenants 2027 sont choisis par un appel à propositions public. En attendant, voici les trente-quatre personnes qui sont montées sur scène à Yaoundé."
+              en="2027 speakers are chosen from a public call for proposals. The line-up is announced here once the selection is made."
+              fr="Les intervenants 2027 sont choisis par un appel à propositions public. La liste sera annoncée ici une fois la sélection faite."
             />
           </p>
         }
       >
         <div className="sp-intro__faces">
-          {KEYNOTES_2026.map((k) => (
-            <Figure key={k.name} photo={k.photo} ratio="3 / 4" caption={false} top sizes="16vw" />
+          {[PHOTOS.hands, PHOTOS.workshops, PHOTOS.notes].map((photo) => (
+            <Figure key={photo.src} photo={photo} ratio="3 / 4" caption={false} sizes="16vw" />
           ))}
         </div>
       </PageIntro>
@@ -90,44 +89,29 @@ export default function SpeakersPage() {
         </div>
       </section>
 
-      <section className="section sp-keynotes" aria-labelledby="kn-title">
-        <div className="wrap">
-          <Head
-            label={<T en="2026 keynotes" fr="Keynotes 2026" />}
-            id="kn-title"
-            title={<T en="One voice to open each day" fr="Une voix pour ouvrir chaque journée" />}
-          />
-          <div className="sp-kn">
-            {KEYNOTES_2026.map((k, i) => (
-              <article key={k.name} className="sp-kn__item" data-reveal>
-                <Figure photo={k.photo} ratio="4 / 5" caption={false} top parallax sizes="(min-width: 900px) 30vw, 100vw" />
-                <div className="sp-kn__text">
-                  <p className="mono sp-kn__meta">
-                    0{i + 1} · <T v={k.day} /> · {k.lang === 'FR' ? <T en="In French" fr="En français" /> : <T en="In English" fr="En anglais" />}
-                  </p>
-                  <h3 className="h3">{k.name}</h3>
-                  <p className="muted">{k.role}</p>
-                  <p className="serif sp-kn__talk">“{k.talk}”</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section sp-all-speakers" aria-labelledby="all-title">
         <div className="wrap">
           <Head
-            label={<T en="Everyone else" fr="Tous les autres" />}
+            label={<T en={`${SITE.year} speakers`} fr={`Intervenants ${SITE.year}`} />}
             id="all-title"
-            title={<T en="The 2026 speakers" fr="Les intervenants 2026" />}
+            title={<T en="The line-up is coming soon" fr="La liste arrive bientôt" />}
             aside={
-              <a className="link" href="https://cm.pycon.org/2026/en/speakers" target="_blank" rel="noreferrer">
-                <T en="Profiles on the 2026 site" fr="Les profils sur le site 2026" /> <Arrow dir="out" />
-              </a>
+              <Link className="link" href="/report/2026">
+                <T en="See who spoke in 2026" fr="Vois qui est intervenu en 2026" /> <Arrow />
+              </Link>
             }
           />
-          <SpeakerWall />
+          <p className="lede soon-lede">
+            <T
+              en="Keynotes and speakers are announced here after the call for proposals. Sign up and we will tell you when the first names are out."
+              fr="Les keynotes et les intervenants seront annoncés ici après l’appel à propositions. Inscris-toi et on te préviendra dès les premiers noms."
+            />
+          </p>
+          <div className="actions soon-actions">
+            <Link className="btn btn--taxi" href="/#updates">
+              <T en="Sign up for updates" fr="Inscris-toi pour être prévenu" /> <Arrow />
+            </Link>
+          </div>
           <aside className="sp-cfp-cta" aria-labelledby="sp-cfp-cta-title" data-reveal>
             <div className="sp-cfp-cta__copy">
               <p className="sp-cfp-cta__eyebrow mono">PyCon Cameroon 2027 · Douala</p>

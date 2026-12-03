@@ -1602,3 +1602,109 @@
     transition: none;
   }
 }
+
+/* ——— my programme: pick sessions, then download them as a PDF ——— */
+
+.program__mine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--field-rule);
+  background: rgb(25 38 76 / 0.04);
+}
+
+.program__mine-text {
+  max-width: 62ch;
+  color: var(--field-ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.program__mine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.program__mine-download,
+.program__mine-clear,
+.program__pick {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--field-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.program__mine-download {
+  padding: 0 16px;
+  background: var(--brand-sun);
+  color: var(--brand-night);
+  transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.program__mine-download:hover {
+  background: #f7d578;
+}
+
+.program__mine-download:active {
+  transform: translateY(1px);
+}
+
+.program__mine-clear {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.program__mine svg,
+.program__pick svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* the card keeps its full height; the pick control sits under it */
+.program__session-list > li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.program__session-list > li > .program__session {
+  flex: 1;
+}
+
+.program__pick {
+  align-self: flex-start;
+  padding: 0 4px;
+  color: var(--field-accent);
+  transition: color 180ms var(--ease);
+}
+
+.program__pick:hover {
+  color: var(--field-ink);
+}
+
+.program__pick[aria-pressed='true'] {
+  color: var(--field-ink);
+}
+
+.program__pick[aria-pressed='true'] svg {
+  border-radius: 50%;
+  background: var(--brand-sun);
+  color: var(--brand-night);
+}

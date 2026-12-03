@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { LINKS, SITE, SOCIAL, datesLabel } from '../lib/site';
+import { LINKS, SITE, SOCIAL } from '../lib/site';
 import Image from 'next/image';
 import { Arrow } from './Mark';
 import { T, type L } from './T';
@@ -75,9 +75,6 @@ export default function Footer() {
               PyCon Cameroon
               <br />
               {SITE.city} {SITE.year}
-            </p>
-            <p className="foot__when">
-              {SITE.dates ? datesLabel() : <T en={datesLabel()} fr={`${SITE.year} · dates à annoncer`} />}
             </p>
             <nav className="foot__social" aria-label="Social media">
               {SOCIAL_LINKS.map((social) => (

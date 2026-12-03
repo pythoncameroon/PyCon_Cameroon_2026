@@ -306,10 +306,6 @@ export default function SpeakerWall() {
               {complete(speaker.role) && <p className="sp-sheet__role">{speaker.role}</p>}
             </div>
           </div>
-
-          <p className="sp-sheet__note">
-            <T en="Woven together in Cameroon" fr="Tissé ensemble au Cameroun" />
-          </p>
         </section>
 
         <div className="sp-sheet__main" ref={mainRef}>
