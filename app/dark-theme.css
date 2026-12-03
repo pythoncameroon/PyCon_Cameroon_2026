@@ -150,8 +150,7 @@
 /* Speakers, sponsorship, visitor guide and archive sections. */
 :root[data-theme='dark'] .sp-all-speakers,
 :root[data-theme='dark'] .agenda-dates,
-:root[data-theme='dark'] .sponsor-directory-sec,
-:root[data-theme='dark'] .sp-knowledge,
+:root[data-theme='dark'] .sp-report,
 :root[data-theme='dark'] .sp-offer,
 :root[data-theme='dark'] .city-story,
 :root[data-theme='dark'] .principles-sec,

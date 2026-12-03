@@ -1513,19 +1513,6 @@
   mask: url('/hero/edge-top.svg') 0 0 / 1440px 12px repeat-x;
 }
 
-:where([data-page~='inner']) .finale::after {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 12px;
-  background: #19264c;
-  -webkit-mask: url('/hero/edge-bottom.svg') 0 0 / 1440px 12px repeat-x;
-  mask: url('/hero/edge-bottom.svg') 0 0 / 1440px 12px repeat-x;
-  content: '';
-  pointer-events: none;
-}
-
 :where([data-page~='inner']) .finale__in {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 0.75fr);

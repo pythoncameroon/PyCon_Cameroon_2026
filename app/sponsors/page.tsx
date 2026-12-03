@@ -1,11 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Arrow } from '../../components/Mark';
-import { ReportBars } from '../../components/ReportBars';
 import { Figure, Head, PageScope } from '../../components/ui';
 import { Title as WeaveTitle, Weave } from '../../components/Weave';
-import { EDITION_2026, FORMATS_2026, KEYNOTES_2026, LANGUAGES_2026, PARTNERS_2026, PHOTOS, SPONSORS_2026, STATS_2026, type Photo } from '../../content/edition2026';
-import { SPEAKERS, TOPICS, TOPIC_LABELS, speakerPhoto } from '../../content/speakers2026';
+import { EDITION_2026, FORMATS_2026, KEYNOTES_2026, LANGUAGES_2026, PARTNERS_2026, PHOTOS, SPONSORS_2026, STATS_2026 } from '../../content/edition2026';
 import { SPONSOR_TIERS } from '../../content/sponsorship';
 import { LINKS } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
@@ -14,30 +12,30 @@ import { T, type L } from '../../components/T';
 
 export const metadata = pageMetadata({
   title: 'Sponsorship',
-  description: 'Sponsor PyCon Cameroon 2027 in Douala and see how sponsorship supports lower ticket costs, financial aid, community access and the 2026 partners.',
+  description: 'Sponsor PyCon Cameroon 2027 in Douala: reach 500+ Python developers, data teams and founders, hire in person and fund access. Two ways to sponsor, and the 2026 track record.',
   path: '/sponsors',
 });
 
 const WHY: { title: L; body: L }[] = [
   {
-    title: { en: 'Reach the people who write Python here', fr: 'Touche les personnes qui écrivent du Python ici' },
+    title: { en: 'Reach Cameroon’s Python talent', fr: 'Touche les talents Python du Cameroun' },
     body: {
-      en: 'Students, working developers, data teams and founders from across Cameroon, in one place for several days.',
-      fr: 'Étudiants, développeurs en poste, équipes data et fondateurs venus de tout le Cameroun, réunis au même endroit pendant plusieurs jours.',
+      en: 'Students, working developers, data teams and founders from across the country, in one room for several days. An audience that is hard to reach any other way.',
+      fr: 'Étudiants, développeurs en poste, équipes data et fondateurs venus de tout le pays, dans une même salle pendant plusieurs jours. Un public difficile à atteindre autrement.',
     },
   },
   {
-    title: { en: 'Hire', fr: 'Recrute' },
+    title: { en: 'Hire before others do', fr: 'Recrute avant les autres' },
     body: {
-      en: 'A booth and a talk put you in front of developers looking for their next job or internship, in person.',
-      fr: 'Un stand et une intervention te placent face à des développeurs qui cherchent leur prochain emploi ou stage, en personne.',
+      en: 'A booth and a talk put you face to face with developers looking for their next job or internship. Meet them before their CV reaches anyone else.',
+      fr: 'Un stand et une intervention te placent face à face avec des développeurs qui cherchent leur prochain emploi ou stage. Rencontre-les avant que leur CV n’arrive ailleurs.',
     },
   },
   {
-    title: { en: 'Fund access', fr: 'Finance l’accès' },
+    title: { en: 'Be the brand that opened the door', fr: 'Sois la marque qui a ouvert la porte' },
     body: {
-      en: 'Part of every package pays for financial aid: tickets, transport and rooms for people who could not come otherwise.',
-      fr: 'Une partie de chaque formule paie l’aide financière : billets, transport et chambres pour celles et ceux qui ne pourraient pas venir autrement.',
+      en: 'Part of every package pays for financial aid: tickets, transport and rooms for people who could not come otherwise. The community remembers who made that possible.',
+      fr: 'Une partie de chaque formule paie l’aide financière : billets, transport et chambres pour celles et ceux qui ne pourraient pas venir autrement. La communauté se souvient de qui l’a rendu possible.',
     },
   },
 ];
@@ -46,19 +44,6 @@ const WHY: { title: L; body: L }[] = [
 
 const stat = (en: string) => STATS_2026.find((s) => s.label.en === en)?.value ?? '';
 const langCount = (en: string) => LANGUAGES_2026.find((l) => l.label.en === en)?.value ?? 0;
-
-/** Topics by the number of talks that covered them, most first. */
-const TOPIC_COUNTS = TOPICS.map((topic) => ({ label: TOPIC_LABELS[topic], value: SPEAKERS.filter((s) => s.topics.includes(topic)).length }))
-  .filter((t) => t.value > 0)
-  .sort((a, b) => b.value - a.value);
-
-/** Every non-keynote speaker with a portrait. */
-const FACES = SPEAKERS.flatMap((s) => {
-  const photo = speakerPhoto(s.name);
-  return photo ? [{ name: s.name, photo }] : [];
-});
-
-const VIBE: Photo[] = [PHOTOS.hall, PHOTOS.friends, PHOTOS.workshops, PHOTOS.graffiti, PHOTOS.lunch, PHOTOS.laptops];
 
 const SESSIONS = FORMATS_2026.reduce((sum, f) => sum + f.value, 0);
 const SUPPORTERS = SPONSORS_2026.flatMap((tier) => tier.sponsors).length;
@@ -78,7 +63,12 @@ export default function SponsorsPage() {
             </span>
           </h1>
           <div className="sponsor-cover__foot" data-hero>
-            <p className="lede"><T en="Tickets stay cheap enough for students because sponsors pay for what tickets don’t." fr="Les billets restent abordables pour les étudiants parce que les sponsors financent ce que les billets ne couvrent pas." /></p>
+            <p className="lede">
+              <T
+                en={`${stat('people in the room')} Python developers, data teams, students and founders came to Yaoundé in 2026. In Douala, make your company the one they remember, and the one they want to work for.`}
+                fr={`Plus de ${stat('people in the room').replace('+', '')} développeurs Python, équipes data, étudiants et fondateurs sont venus à Yaoundé en 2026. À Douala, fais de ton entreprise celle dont ils se souviennent, et celle où ils veulent travailler.`}
+              />
+            </p>
             <div className="actions">
               <a className="btn sponsor-cover__btn" href={LINKS.mail('Sponsoring PyCon Cameroon 2027')}>
                 <T en="Discuss sponsorship" fr="Parlons sponsoring" /> <Arrow />
@@ -91,8 +81,64 @@ export default function SponsorsPage() {
         </div>
       </section>
 
+      <section id="offer" className="section sp-offer" aria-labelledby="sp-offer-title">
+        <div className="wrap">
+          <Head
+            label={<T en="2027 · Choose your route" fr="2027 · Choisis ta voie" />}
+            id="sp-offer-title"
+            title={<T en="Two ways to sponsor" fr="Deux façons de sponsoriser" />}
+            aside={
+              <p className="muted sp-aside">
+                <T
+                  en="Take a ready-made package, or tell us what you want to achieve and we build the sponsorship around it. Either way, your brand is in the room."
+                  fr="Prends une formule clé en main, ou dis-nous ce que tu veux accomplir et nous construisons le sponsoring autour. Dans les deux cas, ta marque est dans la salle."
+                />
+              </p>
+            }
+          />
+          <div className="sp-offer__body">
+            <div className="sp-offer__lane">
+              <h3 className="h3"><T en="Ready-made: choose a tier" fr="Clé en main : choisis une formule" /></h3>
+              <p className="prose sp-offer__lede">
+                <T
+                  en={`${SPONSOR_TIERS.length} packages, from your logo on the website to the keynote stage. Here is what each one delivered in 2026. Ask us for the 2027 prices.`}
+                  fr={`${SPONSOR_TIERS.length} formules, de ton logo sur le site jusqu’à la scène plénière. Voici ce que chacune a apporté en 2026. Demande-nous les tarifs 2027.`}
+                />
+              </p>
+              <ol className="sp-tiers" data-stagger>
+                {SPONSOR_TIERS.map((tier) => (
+                  <li key={tier.name.en}>
+                    <h4 className="sp-tiers__name"><T v={tier.name} /></h4>
+                    <ul>
+                      {tier.benefits.map((benefit) => (
+                        <li key={benefit.en}><T v={benefit} /></li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+              <a className="btn btn--line" href={LINKS.mail('Sponsorship tiers and prices · PyCon Cameroon 2027')}>
+                <T en="Get the 2027 prices" fr="Reçois les tarifs 2027" /> <Arrow />
+              </a>
+            </div>
+            <div className="sp-offer__custom" data-reveal>
+              <h3 className="h3"><T en="Made to measure: start from your goal" fr="Sur mesure : pars de ton objectif" /></h3>
+              <p>
+                <T
+                  en="Hiring a data team? Launching a product? Want students to know your name before they graduate? Tell us the result you need and we design the sponsorship around it."
+                  fr="Tu recrutes une équipe data ? Tu lances un produit ? Tu veux que les étudiants connaissent ton nom avant leur diplôme ? Dis-nous le résultat attendu et nous concevons le sponsoring autour."
+                />
+              </p>
+              <a className="btn sp-offer__btn" href={LINKS.mail('Personalized sponsorship · PyCon Cameroon 2027')}>
+                <T en="Plan your sponsorship with us" fr="Construis ton sponsoring avec nous" /> <Arrow />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section wrap" aria-labelledby="why-title">
-        <Head label={<T en="Why sponsor" fr="Pourquoi sponsoriser" />} id="why-title" title={<T en="What your support does" fr="Ce que ton soutien permet" />} />
+        <Head label={<T en="Why sponsor" fr="Pourquoi sponsoriser" />} id="why-title" title={<T en="What your company gets" fr="Ce que ton entreprise y gagne" />} />
         <div className="split">
           <div data-reveal>
             <Figure photo={PHOTOS.sponsorsSlide} ratio="4 / 3" sizes="(min-width: 900px) 40vw, 100vw" caption={false} />
@@ -118,93 +164,54 @@ export default function SponsorsPage() {
         </div>
       </section>
 
-      <section className="section sp-knowledge" aria-labelledby="sp-knowledge-title">
+      <section className="section sp-report" aria-labelledby="sp-report-title">
         <div className="wrap">
-          <Head
-            label={<T en="2026 · The knowledge" fr="2026 · Le savoir" />}
-            id="sp-knowledge-title"
-            title={<T en="What Yaoundé learned" fr="Ce que Yaoundé a appris" />}
-            aside={
-              <p className="muted sp-aside">
-                <T
-                  en={`${SESSIONS} sessions over three days, from machine learning to the Python core, in English and French.`}
-                  fr={`${SESSIONS} sessions sur trois jours, du machine learning au cœur de Python, en anglais et en français.`}
-                />
-              </p>
-            }
-          />
-          <div className="report-programme__columns">
-            <ReportBars title={<T en="Session formats" fr="Formats des sessions" />} items={FORMATS_2026} max={Math.max(...FORMATS_2026.map((f) => f.value))} />
-            <ReportBars title={<T en="Topics, by number of talks" fr="Thèmes, par nombre de conférences" />} items={TOPIC_COUNTS} max={TOPIC_COUNTS[0].value} />
-          </div>
-        </div>
-      </section>
-
-      <section className="section sp-speakers" aria-labelledby="sp-speakers-title">
-        <div className="wrap">
-          <Head
-            label={<T en="2026 · The speakers" fr="2026 · Les intervenants" />}
-            id="sp-speakers-title"
-            title={<T en={`${stat('speakers')} speakers from ${stat('speaker countries')} countries`} fr={`${stat('speakers')} intervenants venus de ${stat('speaker countries')} pays`} />}
-          />
-          <ol className="report-keynotes__grid">
-            {KEYNOTES_2026.map((keynote) => (
-              <li key={keynote.name}>
-                <Figure photo={keynote.photo} ratio="4 / 5" sizes="(min-width: 900px) 30vw, 90vw" caption={false} top />
-                <p className="eyebrow report-keynotes__day"><T en={`Keynote · ${keynote.day.en}`} fr={`Keynote · ${keynote.day.fr}`} /></p>
-                <h3 className="h3">{keynote.name}</h3>
-                <p className="muted">{keynote.role}</p>
-                <p className="report-keynotes__talk"><T en={<>“{keynote.talk}”</>} fr={<>« {keynote.talk} »</>} /></p>
-              </li>
-            ))}
-          </ol>
-          <h3 className="h3 sp-faces__title"><T en={`And ${FACES.length} more on stage`} fr={`Et ${FACES.length} autres sur scène`} /></h3>
-          <ul className="sp-faces">
-            {FACES.map((face) => (
-              <li key={face.name}>
-                <Image src={face.photo} alt="" width={160} height={160} sizes="(min-width: 900px) 9vw, 22vw" />
-                <span>{face.name}</span>
-              </li>
-            ))}
-            <li className="sp-faces__more">
-              <a href="https://cm.pycon.org/2026/en/speakers" target="_blank" rel="noreferrer">
-                <T en="Every speaker and their talk" fr="Chaque intervenant et sa conférence" /> <Arrow dir="out" />
+          <Head label={<T en="2026 · The track record" fr="2026 · Le bilan" />} id="sp-report-title" title={<T en="The edition, in short" fr="L’édition en bref" />} />
+          <div className="sp-report__body">
+            <dl className="facts sp-report__facts">
+              <div><dt><T en="When" fr="Quand" /></dt><dd><T v={EDITION_2026.dates} /></dd></div>
+              <div><dt><T en="Where" fr="Où" /></dt><dd>{EDITION_2026.venue}</dd></div>
+              <div><dt><T en="People" fr="Public" /></dt><dd><T en={`${stat('people in the room')} in the room`} fr={`${stat('people in the room')} dans la salle`} /></dd></div>
+              <div>
+                <dt><T en="Sessions" fr="Sessions" /></dt>
+                <dd>
+                  <T
+                    en={`${SESSIONS}: ${langCount('English')} in English, ${langCount('French')} in French, ${langCount('Bilingual')} bilingual`}
+                    fr={`${SESSIONS} : ${langCount('English')} en anglais, ${langCount('French')} en français, ${langCount('Bilingual')} bilingues`}
+                  />
+                </dd>
+              </div>
+              <div>
+                <dt><T en="Speakers" fr="Intervenants" /></dt>
+                <dd><T en={`${stat('speakers')} from ${stat('speaker countries')} countries, ${KEYNOTES_2026.length} keynotes`} fr={`${stat('speakers')} venus de ${stat('speaker countries')} pays, dont ${KEYNOTES_2026.length} keynotes`} /></dd>
+              </div>
+              <div>
+                <dt><T en="Support" fr="Soutiens" /></dt>
+                <dd><T en={`${SUPPORTERS} sponsors and ${PARTNERS_2026.length} community partners`} fr={`${SUPPORTERS} sponsors et ${PARTNERS_2026.length} partenaires communautaires`} /></dd>
+              </div>
+            </dl>
+            <div className="sp-report__actions">
+              <Link className="btn btn--taxi" href="/report/2026">
+                <T en="Read the 2026 report" fr="Lis le rapport 2026" /> <Arrow />
+              </Link>
+              <a className="btn btn--line" data-l="en" lang="en" href={LINKS.reportPdfEn} target="_blank" rel="noreferrer">
+                Download the PDF <Arrow dir="out" />
               </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="section deep sp-vibe" aria-labelledby="sp-vibe-title">
-        <div className="wrap">
-          <Head
-            label={<T en="2026 · The vibe" fr="2026 · L’ambiance" />}
-            id="sp-vibe-title"
-            title={<T en="More than talks: three days together" fr="Plus que des conférences : trois jours ensemble" />}
-          />
-          <ul className="sp-vibe__grid">
-            {VIBE.map((photo) => (
-              <li key={photo.src}>
-                <figure>
-                  <div className="sp-vibe__frame">
-                    <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 900px) 40vw, 50vw" />
-                  </div>
-                  {photo.caption && <figcaption><T v={photo.caption} /></figcaption>}
-                </figure>
-              </li>
-            ))}
-          </ul>
-          <p className="sp-vibe__credit"><T en="Photos: PyCon Cameroon 2026" fr="Photos : PyCon Cameroon 2026" /></p>
+              <a className="btn btn--line" data-l="fr" lang="fr" href={LINKS.reportPdfFr} target="_blank" rel="noreferrer">
+                Télécharge le PDF <Arrow dir="out" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
       <section id="thank-you" className="section sponsor-directory-sec" aria-labelledby="ty-title">
         <div className="wrap">
           <Head
-            label={<T en="The people behind 2026" fr="Celles et ceux derrière 2026" />}
+            label={<T en="2026 sponsors" fr="Sponsors 2026" />}
             id="ty-title"
-            title={<T en="Made possible together" fr="Rendu possible ensemble" />}
-            aside={<p className="muted" style={{ maxWidth: '34ch' }}><T en="The companies and communities below helped put 500+ people in the room in Yaoundé." fr="Les entreprises et communautés ci-dessous ont aidé à réunir plus de 500 personnes dans la salle à Yaoundé." /></p>}
+            title={<T en="In good company" fr="En bonne compagnie" />}
+            aside={<p className="muted" style={{ maxWidth: '34ch' }}><T en={`These companies and communities backed the first edition and put ${stat('people in the room')} people in the room in Yaoundé. Your logo belongs next to theirs.`} fr={`Ces entreprises et communautés ont soutenu la première édition et réuni plus de ${stat('people in the room').replace('+', '')} personnes à Yaoundé. Ton logo a sa place à côté des leurs.`} /></p>}
           />
           <div className="sponsor-directory" role="group" aria-label="2026 sponsors by tier">
             {SPONSORS_2026.map((tier, tierIndex) => (
@@ -229,101 +236,6 @@ export default function SponsorsPage() {
                 </ul>
               </section>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section wrap sp-report" aria-labelledby="sp-report-title">
-        <Head label={<T en="2026 · The report" fr="2026 · Le rapport" />} id="sp-report-title" title={<T en="The edition, in short" fr="L’édition en bref" />} />
-        <div className="sp-report__body">
-          <dl className="facts sp-report__facts">
-            <div><dt><T en="When" fr="Quand" /></dt><dd><T v={EDITION_2026.dates} /></dd></div>
-            <div><dt><T en="Where" fr="Où" /></dt><dd>{EDITION_2026.venue}</dd></div>
-            <div><dt><T en="People" fr="Public" /></dt><dd><T en={`${stat('people in the room')} in the room`} fr={`${stat('people in the room')} dans la salle`} /></dd></div>
-            <div>
-              <dt><T en="Sessions" fr="Sessions" /></dt>
-              <dd>
-                <T
-                  en={`${SESSIONS}: ${langCount('English')} in English, ${langCount('French')} in French, ${langCount('Bilingual')} bilingual`}
-                  fr={`${SESSIONS} : ${langCount('English')} en anglais, ${langCount('French')} en français, ${langCount('Bilingual')} bilingues`}
-                />
-              </dd>
-            </div>
-            <div>
-              <dt><T en="Speakers" fr="Intervenants" /></dt>
-              <dd><T en={`${stat('speakers')} from ${stat('speaker countries')} countries, ${KEYNOTES_2026.length} keynotes`} fr={`${stat('speakers')} venus de ${stat('speaker countries')} pays, dont ${KEYNOTES_2026.length} keynotes`} /></dd>
-            </div>
-            <div>
-              <dt><T en="Support" fr="Soutiens" /></dt>
-              <dd><T en={`${SUPPORTERS} sponsors and ${PARTNERS_2026.length} community partners`} fr={`${SUPPORTERS} sponsors et ${PARTNERS_2026.length} partenaires communautaires`} /></dd>
-            </div>
-          </dl>
-          <div className="sp-report__actions">
-            <Link className="btn btn--taxi" href="/report/2026">
-              <T en="Read the 2026 report" fr="Lis le rapport 2026" /> <Arrow />
-            </Link>
-            <a className="btn btn--line" data-l="en" lang="en" href={LINKS.reportPdfEn} target="_blank" rel="noreferrer">
-              Download the PDF <Arrow dir="out" />
-            </a>
-            <a className="btn btn--line" data-l="fr" lang="fr" href={LINKS.reportPdfFr} target="_blank" rel="noreferrer">
-              Télécharge le PDF <Arrow dir="out" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="offer" className="section sp-offer" aria-labelledby="sp-offer-title">
-        <div className="wrap">
-          <Head
-            label={<T en="2027 · The offer" fr="2027 · L’offre" />}
-            id="sp-offer-title"
-            title={<T en="Two ways to sponsor" fr="Deux façons de sponsoriser" />}
-            aside={
-              <p className="muted sp-aside">
-                <T
-                  en="The same two routes as the first edition: a tier with set benefits, or a sponsorship shaped around your goal."
-                  fr="Les deux mêmes voies que pour la première édition : une formule aux avantages définis, ou un sponsoring construit autour de ton objectif."
-                />
-              </p>
-            }
-          />
-          <div className="sp-offer__body">
-            <div className="sp-offer__lane">
-              <h3 className="h3"><T en="Traditional: choose a tier" fr="Traditionnel : choisis une formule" /></h3>
-              <p className="prose sp-offer__lede">
-                <T
-                  en={`${SPONSOR_TIERS.length} tiers, each with set benefits. Below is what each tier carried in 2026. Ask the organisers for the 2027 prices.`}
-                  fr={`${SPONSOR_TIERS.length} formules, chacune avec des avantages définis. Voici ce que chaque formule comprenait en 2026. Demande les tarifs 2027 aux organisateurs.`}
-                />
-              </p>
-              <ol className="sp-tiers" data-stagger>
-                {SPONSOR_TIERS.map((tier) => (
-                  <li key={tier.name.en}>
-                    <h4 className="sp-tiers__name"><T v={tier.name} /></h4>
-                    <ul>
-                      {tier.benefits.map((benefit) => (
-                        <li key={benefit.en}><T v={benefit} /></li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ol>
-              <a className="btn btn--line" href={LINKS.mail('Sponsorship tiers and prices · PyCon Cameroon 2027')}>
-                <T en="Ask for the 2027 prices" fr="Demande les tarifs 2027" /> <Arrow />
-              </a>
-            </div>
-            <div className="sp-offer__custom" data-reveal>
-              <h3 className="h3"><T en="Personalized: start from your goal" fr="Personnalisé : pars de ton objectif" /></h3>
-              <p>
-                <T
-                  en="No tier fits? Tell the organisers what you want to achieve, whether that is hiring, visibility or helping students attend, and we shape the sponsorship around it."
-                  fr="Aucune formule ne te convient ? Dis aux organisateurs ce que tu veux accomplir, que ce soit recruter, gagner en visibilité ou aider des étudiants à venir, et nous construisons le sponsoring autour de cet objectif."
-                />
-              </p>
-              <a className="btn sp-offer__btn" href={LINKS.mail('Personalized sponsorship · PyCon Cameroon 2027')}>
-                <T en="Plan a personalized sponsorship" fr="Prépare un sponsoring personnalisé" /> <Arrow />
-              </a>
-            </div>
           </div>
         </div>
       </section>
