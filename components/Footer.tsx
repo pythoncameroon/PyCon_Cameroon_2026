@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { LINKS, SITE, SOCIAL, datesLabel } from '../lib/site';
+import { LINKS, SITE, SOCIAL } from '../lib/site';
 import Image from 'next/image';
 import { Arrow } from './Mark';
 import { T, type L } from './T';
@@ -66,7 +66,7 @@ function SocialMark({ network }: { network: string }) {
 
 export default function Footer() {
   return (
-    <footer className="foot deep">
+    <footer id="updates" className="foot deep">
       <div className="wrap">
         <div className="foot__top">
           <div className="foot__brand">
@@ -77,7 +77,7 @@ export default function Footer() {
               {SITE.city} {SITE.year}
             </p>
             <p className="foot__when">
-              {SITE.dates ? datesLabel() : <T en={datesLabel()} fr={`${SITE.year} · dates à annoncer`} />}
+              {SITE.dates ? <T v={SITE.dates.label} /> : <T en={`${SITE.year} · dates to be announced`} fr={`${SITE.year} · dates à annoncer`} />}
             </p>
             <nav className="foot__social" aria-label="Social media">
               {SOCIAL_LINKS.map((social) => (

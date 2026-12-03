@@ -147,7 +147,7 @@ export default function AttendPage() {
           <dl className="attend-cover__facts" aria-label={`${SITE.year} conference planning status`}>
             <div>
               <dt><T en="Dates" fr="Dates" /></dt>
-              <dd>{SITE.dates?.label ?? <T en="To be announced" fr="À annoncer" />}</dd>
+              <dd>{SITE.dates ? <T v={SITE.dates.label} /> : <T en="To be announced" fr="À annoncer" />}</dd>
             </div>
             <div>
               <dt><T en="Venue" fr="Lieu" /></dt>

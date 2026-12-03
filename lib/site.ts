@@ -11,7 +11,7 @@ export const SITE = {
   country: 'Cameroon',
   url: 'https://cm.pycon.org/2027',
   /** Null until confirmed. When set, start/end should be ISO 8601 date or date-time values. */
-  dates: null as null | { start: string; end: string; label: string },
+  dates: { start: '2027-08-26', end: '2027-08-28', label: { en: '26–28 August 2027', fr: '26–28 août 2027' }, short: { en: '26–28 Aug.', fr: '26–28 août' } } as null | { start: string; end: string; label: { en: string; fr: string }; short: { en: string; fr: string } },
   venue: null as null | { name: string; address: string; mapsUrl: string },
   languages: 'English and French',
   email: 'organizers@pythoncameroon.org',
@@ -56,5 +56,3 @@ export const NAV = [
   { label: 'Venue', href: '/venue' },
   { label: 'UbuCon', href: '/ubucon' },
 ];
-
-export const datesLabel = () => SITE.dates?.label ?? `${SITE.year} · dates to be announced`;

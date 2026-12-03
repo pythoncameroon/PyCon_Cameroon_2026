@@ -4,7 +4,7 @@ import { Arrow } from '../../components/Mark';
 import { Out, Title, Weave } from '../../components/Weave';
 import { EDITION_2026 } from '../../content/edition2026';
 import { SIGHTS } from '../../content/douala';
-import { LINKS, SITE, datesLabel } from '../../lib/site';
+import { LINKS, SITE } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
 import { PageScope } from '../../components/ui';
 import { T } from '../../components/T';
@@ -82,7 +82,7 @@ export default function VenuePage() {
                 />
               </p>
               <ul className="v-hero__facts" aria-label="Conference details">
-                <li>{SITE.dates ? datesLabel() : <T en={datesLabel()} fr={`${SITE.year} · dates à annoncer`} />}</li>
+                <li>{SITE.dates ? <T v={SITE.dates.label} /> : <T en={`${SITE.year} · dates to be announced`} fr={`${SITE.year} · dates à annoncer`} />}</li>
                 <li><T en={`${SITE.region}, Cameroon`} fr="Région du Littoral, Cameroun" /></li>
               </ul>
               <Link className="wv-btn wv-btn--sun v-hero__map" href="/#updates">
