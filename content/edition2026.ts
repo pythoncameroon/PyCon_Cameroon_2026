@@ -52,6 +52,67 @@ export const PHOTOS = {
   veliswa: p('day3-02', 'Veliswa Boya laughing on stage'),
 };
 
+/**
+ * The recap, day by day: four pictures taken that day (the first one leads), and a short account
+ * that only says what the 2026 schedule and the photos show. `id` matches a day in schedule2026.
+ */
+export type RecapDay = { id: string; title: L; text: L; photos: Photo[] };
+
+export const RECAP_DAYS: RecapDay[] = [
+  {
+    id: 'day-1',
+    title: { en: 'Doors open in Yaoundé', fr: 'Les portes s’ouvrent à Yaoundé' },
+    text: {
+      en: 'Registration and coffee from 8:30, an opening in English and French, then Sarah Abderemane’s keynote. After that, talks ran in three rooms until a workshop on burnout, community games and a social hour closed the day.',
+      fr: 'Inscription et café dès 8 h 30, une ouverture en anglais et en français, puis la keynote de Sarah Abderemane. Ensuite, les conférences se sont enchaînées dans trois salles, avant un atelier sur le burn-out, des jeux communautaires et un moment d’échange pour finir la journée.',
+    },
+    photos: [
+      p('day1-04', 'A full hall seen from the back, watching a talk projected on the screen', { en: 'The main hall, day 1', fr: 'La grande salle, jour 1' }),
+      p('day1-03', 'Attendees with badges gathering outside Girafe Hôtel before the doors open', { en: 'Arriving at Girafe Hôtel', fr: 'L’arrivée au Girafe Hôtel' }),
+      p('day1-06', 'Audience members raising their hands during a session', { en: 'Questions from the floor', fr: 'Questions du public' }),
+      p('day1-07', 'Five attendees dancing in front of the PyCon and UbuCon Cameroon backdrop', { en: 'Social hour', fr: 'Le moment d’échange' }),
+    ],
+  },
+  {
+    id: 'day-2',
+    title: { en: 'Laptops open: UbuCon Cameroon Day', fr: 'Ordinateurs ouverts : la journée UbuCon Cameroon' },
+    text: {
+      en: 'The second day belonged to UbuCon Cameroon and to hands-on work. Adonis Simo’s keynote opened it, then the hall turned into one long workshop: open source, Django with Valkey, two-factor authentication, careers and documentation.',
+      fr: 'La deuxième journée était celle d’UbuCon Cameroon et de la pratique. La keynote d’Adonis Simo l’a ouverte, puis la salle est devenue un long atelier : open source, Django avec Valkey, authentification à deux facteurs, carrières et documentation.',
+    },
+    photos: [
+      p('day2-02', 'A wide hall of attendees working on laptops at round tables', { en: 'Workshop hall, day 2', fr: 'Salle des ateliers, jour 2' }),
+      p('day2-06', 'Attendees at a round table with sticker-covered laptops, working together', { en: 'Hands-on workshop', fr: 'Atelier pratique' }),
+      p('day2-09', 'Two attendees clapping at their table during a workshop', { en: 'A good answer', fr: 'Une bonne réponse' }),
+      p('day2-08', 'A volunteer holding up a PyCon and UbuCon Cameroon hoodie on stage', { en: 'Conference hoodie', fr: 'Le sweat de la conférence' }),
+    ],
+  },
+  {
+    id: 'day-3',
+    title: { en: 'A panel, lightning talks and a loud goodbye', fr: 'Un panel, des lightning talks et un au revoir bruyant' },
+    text: {
+      en: 'Veliswa Boya opened the last day on AI and the human in the loop. Talks ran in three rooms, a panel took on tech jobs and AI, the floor opened for lightning talks, and the closing ceremony ended with awards, photos and a live graffiti canvas.',
+      fr: 'Veliswa Boya a ouvert la dernière journée sur l’IA et l’humain dans la boucle. Les conférences ont occupé trois salles, un panel a abordé les métiers de la tech et l’IA, la scène s’est ouverte aux lightning talks, et la cérémonie de clôture s’est terminée avec des prix, des photos et une toile de graffiti réalisée en direct.',
+    },
+    photos: [
+      p('day3-03', 'Five panellists seated on stage during the panel on tech jobs and AI', { en: 'Panel on tech jobs and AI', fr: 'Panel sur les métiers de la tech et l’IA' }),
+      p('day3-05', 'A live graffiti canvas reading PyCon UbuCon Cameroon held up on stage', { en: 'Live graffiti', fr: 'Graffiti en direct' }),
+      p('day3-08', 'An attendee standing with a microphone to ask a question', { en: 'A question from the room', fr: 'Une question de la salle' }),
+      p('day3-04', 'Four dancers performing on stage in white shirts and red scarves', { en: 'Dance at the closing', fr: 'Danse à la clôture' }),
+    ],
+  },
+];
+
+/** Moments between the sessions, for the recap gallery. None of these repeats a day picture. */
+export const RECAP_MOMENTS: Photo[] = [
+  PHOTOS.hall,
+  p('day2-01', 'A group of attendees posing and cheering in front of the conference backdrop', { en: 'Group photo, day 2', fr: 'Photo de groupe, jour 2' }),
+  PHOTOS.friends,
+  PHOTOS.lunch,
+  PHOTOS.notes,
+  p('day3-09', 'An attendee making peace signs with both arms raised', { en: 'Last day energy', fr: 'L’énergie du dernier jour' }),
+];
+
 export type Keynote = {
   name: string;
   role: string;

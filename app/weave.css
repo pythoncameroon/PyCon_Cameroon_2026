@@ -122,9 +122,11 @@
 :where([data-page~='inner']) .hx__tag--edition {
   left: calc(111.6 * var(--u));
   top: calc(296 * var(--u));
-  width: calc(216.4 * var(--u));
+  /* the paper grows with its words: never narrower than the design, never shorter than the text, in any font or language */
+  width: max-content;
+  min-width: calc(216.4 * var(--u));
   height: calc(44 * var(--u));
-  padding: calc(2 * var(--u)) 0 0 calc(12.6 * var(--u));
+  padding: calc(2 * var(--u)) calc(12.6 * var(--u)) 0;
   transform: rotate(6deg);
   background: var(--hx-paper);
   color: var(--hx-navy);

@@ -179,7 +179,7 @@
 }
 
 :where([data-page~='inner']) .report-community__copy .mono {
-  color: var(--on-deep-2);
+  color: var(--ink-2);
   font-size: 12px;
 }
 
@@ -199,6 +199,445 @@
   display: grid;
   justify-items: start;
   gap: 16px;
+}
+
+/* ——— the recap: day by day, everyone who spoke, the moments between, who backed it ———
+ *     grounds alternate down the page: deep, cream, paper, cream, paper, deep, cream, paper, deep */
+
+:where([data-page~='inner']) .report-aside {
+  max-width: 36ch;
+}
+
+:where([data-page~='inner']) .report-days .head,
+:where([data-page~='inner']) .report-speakers .head,
+:where([data-page~='inner']) .report-moments .head,
+:where([data-page~='inner']) .report-backers .head {
+  margin-bottom: clamp(40px, 6vw, 76px);
+}
+
+:where([data-page~='inner']) .report-days__list {
+  display: grid;
+  gap: clamp(64px, 9vw, 128px);
+}
+
+:where([data-page~='inner']) .report-day {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  :where([data-page~='inner']) .report-day {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: clamp(40px, 6vw, 96px);
+  }
+
+  /* the middle day turns round, so the three days do not read as one repeated block */
+  /* an open session list is long: the day's pictures stay in view beside it */
+  :where([data-page~='inner']) .report-day__photos {
+    position: sticky;
+    top: 104px;
+  }
+
+  :where([data-page~='inner']) .report-day:nth-child(even) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  :where([data-page~='inner']) .report-day:nth-child(even) .report-day__text {
+    order: 2;
+  }
+}
+
+:where([data-page~='inner']) .report-day__when {
+  margin-bottom: 14px;
+  color: var(--river);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+:where([data-page~='inner']) .report-day__title {
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+
+:where([data-page~='inner']) .report-day__counts {
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+:where([data-page~='inner']) .report-day__sessions {
+  margin-top: 22px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+:where([data-page~='inner']) .report-day__sessions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s var(--ease);
+}
+
+:where([data-page~='inner']) .report-day__sessions summary::-webkit-details-marker {
+  display: none;
+}
+
+/* a plus that turns into a minus when the list is open */
+:where([data-page~='inner']) .report-day__sessions summary::after {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  content: '';
+  transition: transform 0.3s var(--ease);
+}
+
+:where([data-page~='inner']) .report-day__sessions[open] summary::after {
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+  transform: rotate(180deg);
+}
+
+:where([data-page~='inner']) .report-day__sessions summary:hover {
+  color: var(--river);
+}
+
+:where([data-page~='inner']) .report-day__sessions summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+:where([data-page~='inner']) .report-day__sessions ul {
+  padding-bottom: 8px;
+}
+
+:where([data-page~='inner']) .report-day__sessions li {
+  display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr);
+  gap: 2px 14px;
+  padding-block: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+:where([data-page~='inner']) .report-day__time {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+:where([data-page~='inner']) .report-day__session {
+  display: grid;
+  gap: 2px;
+}
+
+:where([data-page~='inner']) .report-day__session strong {
+  font-weight: 650;
+}
+
+:where([data-page~='inner']) .report-day__session span,
+:where([data-page~='inner']) .report-day__kind {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+:where([data-page~='inner']) .report-day__kind {
+  grid-column: 2;
+}
+
+/* one wide picture, then three small ones under it */
+:where([data-page~='inner']) .report-day__photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+:where([data-page~='inner']) .report-shot--lead {
+  grid-column: 1 / -1;
+}
+
+:where([data-page~='inner']) .report-shot__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: var(--rule);
+}
+
+:where([data-page~='inner']) .report-shot--lead .report-shot__frame {
+  aspect-ratio: 16 / 9;
+}
+
+:where([data-page~='inner']) .report-shot__frame img,
+:where([data-page~='inner']) .report-moments__frame img {
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+@media (hover: hover) {
+  :where([data-page~='inner']) .report-shot:hover img,
+  :where([data-page~='inner']) .report-moments__grid li:hover img {
+    transform: scale(1.04);
+  }
+}
+
+:where([data-page~='inner']) .report-shot figcaption,
+:where([data-page~='inner']) .report-moments figcaption {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+:where([data-page~='inner']) .report-moments figcaption {
+  color: var(--on-deep-2);
+}
+
+/* three thumbnails across a phone leave no room for words: the wide picture keeps its caption */
+@media (max-width: 599px) {
+  :where([data-page~='inner']) .report-shot:not(.report-shot--lead) figcaption {
+    display: none;
+  }
+
+  :where([data-page~='inner']) .report-day__photos {
+    gap: 8px;
+  }
+}
+
+:where([data-page~='inner']) .report-credit {
+  margin-top: 32px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+:where([data-page~='inner']) .report-moments .report-credit {
+  color: var(--on-deep-2);
+}
+
+/* formats and languages stack on the left; topics, the long chart, takes the right column beside both */
+@media (min-width: 850px) {
+  :where([data-page~='inner']) .report-programme__columns {
+    align-items: start;
+    row-gap: clamp(44px, 5vw, 64px);
+  }
+
+  :where([data-page~='inner']) .report-programme__columns > :nth-child(3) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* everyone who spoke: a portrait, a name, the talk */
+:where([data-page~='inner']) .report-speakers {
+  background: var(--brand-paper);
+}
+
+:where([data-page~='inner']) .report-speakers__list {
+  display: grid;
+  gap: 26px 32px;
+}
+
+@media (min-width: 640px) {
+  :where([data-page~='inner']) .report-speakers__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  :where([data-page~='inner']) .report-speakers__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 34px 48px;
+  }
+}
+
+:where([data-page~='inner']) .report-speakers__list > li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+:where([data-page~='inner']) .report-speakers__list img,
+:where([data-page~='inner']) .report-speakers__blank {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  background: var(--rule);
+}
+
+:where([data-page~='inner']) .report-speakers__blank {
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+:where([data-page~='inner']) .report-speakers__name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+:where([data-page~='inner']) .report-speakers__talk {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+:where([data-page~='inner']) .report-speakers__topic {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+/* the moments: on a phone two wide pictures then a 2 × 2; on desktop a wide and a tall one, then four */
+:where([data-page~='inner']) .report-moments__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 14px;
+}
+
+:where([data-page~='inner']) .report-moments__grid > li:nth-child(-n + 2) {
+  grid-column: span 2;
+}
+
+:where([data-page~='inner']) .report-moments__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: rgb(255 255 255 / 0.08);
+}
+
+:where([data-page~='inner']) .report-moments__grid > li:nth-child(-n + 2) .report-moments__frame {
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 900px) {
+  :where([data-page~='inner']) .report-moments__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 36px 20px;
+  }
+
+  :where([data-page~='inner']) .report-moments__grid > li {
+    grid-column: span 3;
+  }
+
+  :where([data-page~='inner']) .report-moments__grid > li:nth-child(1) {
+    grid-column: span 8;
+  }
+
+  :where([data-page~='inner']) .report-moments__grid > li:nth-child(1) .report-moments__frame {
+    aspect-ratio: 8 / 5;
+  }
+
+  /* the tall one takes the row's height from the wide one, so both pictures end on one line */
+  :where([data-page~='inner']) .report-moments__grid > li:nth-child(2) {
+    grid-column: span 4;
+  }
+
+  :where([data-page~='inner']) .report-moments__grid > li:nth-child(2) figure {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  :where([data-page~='inner']) .report-moments__grid > li:nth-child(2) .report-moments__frame {
+    flex: 1;
+    aspect-ratio: auto;
+  }
+}
+
+/* who backed it: sponsors by tier beside the community partners */
+:where([data-page~='inner']) .report-backers {
+  background: var(--brand-paper);
+}
+
+:where([data-page~='inner']) .report-backers__columns {
+  display: grid;
+  gap: clamp(44px, 8vw, 112px);
+}
+
+@media (min-width: 850px) {
+  :where([data-page~='inner']) .report-backers__columns {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+:where([data-page~='inner']) .report-backers__columns .h3 {
+  margin-bottom: 20px;
+}
+
+:where([data-page~='inner']) .report-backers__tiers > div {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+:where([data-page~='inner']) .report-backers__tiers > div:last-child,
+:where([data-page~='inner']) .report-backers__partners li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+:where([data-page~='inner']) .report-backers__tiers dt {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+:where([data-page~='inner']) .report-backers__tiers dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-weight: 650;
+}
+
+:where([data-page~='inner']) .report-backers__partners li {
+  padding-block: 14px;
+  border-top: 1px solid var(--rule);
+  font-weight: 650;
+}
+
+:where([data-page~='inner']) .report-backers__tiers a,
+:where([data-page~='inner']) .report-backers__partners a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+:where([data-page~='inner']) .report-backers__tiers a:hover,
+:where([data-page~='inner']) .report-backers__partners a:hover {
+  color: var(--river);
+  text-decoration-color: currentColor;
+}
+
+:where([data-page~='inner']) .report-backers__tiers a:focus-visible,
+:where([data-page~='inner']) .report-backers__partners a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+:where([data-page~='inner']) .report-backers__team {
+  margin-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-page~='inner']) .report-shot__frame img,
+  :where([data-page~='inner']) .report-moments__frame img,
+  :where([data-page~='inner']) .report-day__sessions summary::after {
+    transition: none;
+  }
 }
 
 /* Douala's history and city facts live with the visitor guide. */

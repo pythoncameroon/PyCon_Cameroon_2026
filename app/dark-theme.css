@@ -371,7 +371,10 @@
 }
 
 /* 2026 report: the keynote section kept its paper ground while its text turned cream */
-:root[data-theme='dark'] .report-keynotes {
+/* …and so do the two other paper sections of the recap: everyone who spoke, and who backed it */
+:root[data-theme='dark'] .report-keynotes,
+:root[data-theme='dark'] .report-speakers,
+:root[data-theme='dark'] .report-backers {
   background: var(--bg-2);
 }
 
