@@ -243,3 +243,10 @@
     transition: none;
   }
 }
+
+/* After dark the footer is the deepest ground on the site, so the block above it (a raised ink or a
+   Wouri-blue field) always reads as a separate block and never melts into it. */
+:root[data-theme='dark'] .foot {
+  background: var(--deep);
+  box-shadow: inset 0 1px 0 var(--rule);
+}

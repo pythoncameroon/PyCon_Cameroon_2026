@@ -48,12 +48,12 @@ export default function UbuConHero() {
           </h1>
           <p className="ub-hero__lede">
             <Tb
-              en="A celebration of Ubuntu and open source, co-organized with PyCon Cameroon."
-              fr="Une célébration d’Ubuntu et de l’open source, co-organisée avec PyCon Cameroon."
+              en="A celebration of Ubuntu and open source, back in 2027 with PyCon Cameroon in Douala."
+              fr="Une célébration d’Ubuntu et de l’open source, de retour en 2027 avec PyCon Cameroon à Douala."
             />
           </p>
           <div className="ub-hero__actions">
-            <a className="ub-hero__primary" href="#ubu-schedule"><Tb en="Explore the day" fr="Découvrir la journée" /> <Arrow /></a>
+            <a className="ub-hero__primary" href="#ubu-schedule"><Tb en="2027 programme" fr="Programme 2027" /> <Arrow /></a>
             <a className="ub-hero__secondary" href="#ubu-about-title"><Tb en="What is UbuCon?" fr="Qu’est-ce qu’UbuCon ?" /> <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function UbuConHero() {
               <Image src="/partners/ubucon-cameroon.webp" alt="UbuCon Cameroon Ubuntu and Cameroon emblem" width={200} height={201} priority />
             </span>
           </div>
-          <span className="ub-hero__date-stamp ubu-mono"><Tb en="18 SEPTEMBER · YAOUNDÉ" fr="18 SEPTEMBRE · YAOUNDÉ" /></span>
+          <span className="ub-hero__date-stamp ubu-mono">DOUALA · 2027</span>
         </div>
       </div>
     </section>

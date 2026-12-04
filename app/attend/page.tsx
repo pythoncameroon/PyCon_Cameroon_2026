@@ -11,8 +11,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Arrow } from '../../components/Mark';
-import { Weave } from '../../components/Weave';
-import { LINKS, SITE, STATUS } from '../../lib/site';
+import { LINKS, SITE, STATUS, UPDATES_SUBJECT } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
 import { PageScope } from '../../components/ui';
 import { T, type L } from '../../components/T';
@@ -106,53 +105,36 @@ export default function AttendPage() {
   return (
     <PageScope name="inner attend">
       <section className="attend-cover deep" aria-labelledby="attend-title">
-        <Weave className="attend-cover__weave" accent />
         <div className="wrap attend-cover__in">
           <div className="attend-cover__intro">
-            <h1 className="attend-cover__title" id="attend-title">
+            <h1 className="attend-cover__title" id="attend-title" data-hero>
               <Bi en="Coming to" fr="Viens à" /> <span>Douala.</span>
             </h1>
-            <p className="attend-cover__lede">
+            <p className="attend-cover__lede" data-hero>
               <T
                 en="Everything you need to plan the trip. What is not decided yet says so, and is updated here first."
                 fr="Tout ce qu’il te faut pour préparer ton voyage. Ce qui n’est pas encore décidé est indiqué comme tel, et mis à jour ici en premier."
               />
             </p>
-            <a className="btn btn--taxi attend-cover__action" href="#tickets">
+            <a className="btn btn--taxi attend-cover__action" href="#tickets" data-hero>
               <T en="Explore the guide" fr="Parcourir le guide" /> <Arrow />
             </a>
           </div>
 
-          <figure className="attend-cover__photo">
-            <div className="attend-cover__frame">
-              <Image
-                src="/venue/nouvelle-liberte.webp"
-                alt="La Nouvelle Liberté sculpture at the Deïdo roundabout in Douala"
-                fill
-                priority
-                sizes="(min-width: 960px) 38vw, 100vw"
-              />
-            </div>
-          </figure>
-
-          <dl className="attend-cover__facts" aria-label={`${SITE.year} conference planning status`}>
-            <div>
-              <dt><T en="Dates" fr="Dates" /></dt>
-              <dd>{SITE.dates?.label ?? <T en="To be announced" fr="À annoncer" />}</dd>
-            </div>
-            <div>
-              <dt><T en="Venue" fr="Lieu" /></dt>
-              <dd>{SITE.venue?.name ?? <T en="Being confirmed" fr="En cours de confirmation" />}</dd>
-            </div>
-            <div>
-              <dt><T en="Tickets" fr="Billets" /></dt>
-              <dd><T v={ticketStatus} /></dd>
-            </div>
-            <div>
-              <dt><T en="Financial aid" fr="Aide financière" /></dt>
-              <dd><T v={aidStatus} /></dd>
-            </div>
-          </dl>
+          <div className="attend-cover__stage" data-hero>
+            <figure className="attend-cover__photo">
+              <div className="attend-cover__frame">
+                <Image
+                  src="/venue/nouvelle-liberte.webp"
+                  alt="La Nouvelle Liberté sculpture at the Deïdo roundabout in Douala"
+                  fill
+                  priority
+                  sizes="(min-width: 960px) 40vw, 100vw"
+                />
+              </div>
+              <figcaption>La Nouvelle Liberté · Deïdo, Douala</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -199,9 +181,9 @@ export default function AttendPage() {
                 ))}
               </tbody>
             </table>
-            <Link className="btn btn--taxi attend-chapter__action" href="/#updates">
+            <a className="btn btn--taxi attend-chapter__action" href={LINKS.mail(UPDATES_SUBJECT)}>
               <T en="Tell me when tickets open" fr="Préviens-moi quand la billetterie ouvre" /> <Arrow />
-            </Link>
+            </a>
           </div>
         </section>
 

@@ -7,9 +7,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { PHOTOS } from '../content/edition2026';
-import { LINKS, SITE, SOCIAL, STATUS } from '../lib/site';
+import { LINKS, SITE, SOCIAL, STATUS, UPDATES_SUBJECT } from '../lib/site';
 import { Out, Title, Weave } from './Weave';
-import { T, type L } from './T';
+import { Brief, T, type L } from './T';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -117,6 +117,62 @@ export default function HomeSections() {
         });
         return () => section.classList.remove('is-travelling');
       });
+
+      // On phones the same photos travel left as the page is scrolled down: the section holds still
+      // (heading included) while the photos pass, then the page carries on. Without motion it is a strip to swipe.
+      mm.add('(max-width: 600px)', () => {
+        const section = q('.expect')[0] as HTMLElement | undefined;
+        const track = q('.expect__track')[0] as HTMLElement | undefined;
+        const panels = q('.expect__panel');
+        if (!section || !track || !panels.length) return;
+        section.classList.add('is-swiping');
+        const dist = () => Math.max(0, track.scrollWidth - track.clientWidth);
+        gsap.to(panels, {
+          x: () => -dist(),
+          ease: 'none',
+          scrollTrigger: { trigger: section, start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.4, invalidateOnRefresh: true },
+        });
+        // The strip reads as something to swipe, so a sideways drag moves it too: it advances the page
+        // scroll by the same distance, which is what moves the photos. Vertical drags stay native (pan-y).
+        let id = -1;
+        let lastX = 0;
+        let v = 0;
+        const glide = () => {
+          v *= 0.94;
+          if (Math.abs(v) < 0.4) return gsap.ticker.remove(glide);
+          window.scrollBy(0, v);
+        };
+        const down = (e: PointerEvent) => {
+          if (e.pointerType === 'mouse') return;
+          gsap.ticker.remove(glide);
+          id = e.pointerId;
+          lastX = e.clientX;
+          v = 0;
+        };
+        const move = (e: PointerEvent) => {
+          if (e.pointerId !== id) return;
+          v = lastX - e.clientX;
+          lastX = e.clientX;
+          window.scrollBy(0, v);
+        };
+        const up = (e: PointerEvent) => {
+          if (e.pointerId !== id) return;
+          id = -1;
+          if (e.type === 'pointerup' && Math.abs(v) > 2) gsap.ticker.add(glide);
+        };
+        track.addEventListener('pointerdown', down);
+        track.addEventListener('pointermove', move);
+        track.addEventListener('pointerup', up);
+        track.addEventListener('pointercancel', up);
+        return () => {
+          gsap.ticker.remove(glide);
+          track.removeEventListener('pointerdown', down);
+          track.removeEventListener('pointermove', move);
+          track.removeEventListener('pointerup', up);
+          track.removeEventListener('pointercancel', up);
+          section.classList.remove('is-swiping');
+        };
+      });
     },
     { scope: root },
   );
@@ -173,7 +229,7 @@ export default function HomeSections() {
               </Link>
             </li>
           </ul>
-          <a className="wv-btn wv-btn--sun sec__cta" href="#updates" data-rise>
+          <a className="wv-btn wv-btn--sun sec__cta" href={LINKS.mail(UPDATES_SUBJECT)} data-rise>
             <T en="Sign up for updates" fr="Inscris-toi pour être prévenu" /> <Out />
           </a>
         </div>
@@ -265,9 +321,11 @@ export default function HomeSections() {
           <Title id="fn-title" lead={<T en="Thank you for" fr="Merci pour" />} main={<T en="an amazing 2026!" fr="une édition 2026 incroyable !" />} />
           <div className="finale__side">
             <p className="finale__text" data-rise>
-              <T
-                en="Join us in Douala for PyCon Cameroon 2027. RSVP with the team or check the programme page for the latest agenda updates."
-                fr="Rejoins-nous à Douala pour PyCon Cameroon 2027. Confirme ta venue auprès de l’équipe ou consulte la page du programme pour les dernières mises à jour."
+              <Brief
+                v={{
+                  en: 'Join us in Douala for PyCon Cameroon 2027. RSVP with the team or check the programme page for the latest agenda updates.',
+                  fr: 'Rejoins-nous à Douala pour PyCon Cameroon 2027. Confirme ta venue auprès de l’équipe ou consulte la page du programme pour les dernières mises à jour.',
+                }}
               />
             </p>
             <div className="finale__actions" data-rise>

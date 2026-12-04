@@ -18,24 +18,24 @@ export const metadata = pageMetadata({
 
 const WHY: { title: L; body: L }[] = [
   {
-    title: { en: 'Reach Cameroon’s Python talent', fr: 'Touche les talents Python du Cameroun' },
+    title: { en: 'Reach Cameroon’s Python talent', fr: 'Rencontrez les talents Python du Cameroun' },
     body: {
       en: 'Students, working developers, data teams and founders from across the country, in one room for several days. An audience that is hard to reach any other way.',
       fr: 'Étudiants, développeurs en poste, équipes data et fondateurs venus de tout le pays, dans une même salle pendant plusieurs jours. Un public difficile à atteindre autrement.',
     },
   },
   {
-    title: { en: 'Hire before others do', fr: 'Recrute avant les autres' },
+    title: { en: 'Hire before others do', fr: 'Recrutez avant vos concurrents' },
     body: {
       en: 'A booth and a talk put you face to face with developers looking for their next job or internship. Meet them before their CV reaches anyone else.',
-      fr: 'Un stand et une intervention te placent face à face avec des développeurs qui cherchent leur prochain emploi ou stage. Rencontre-les avant que leur CV n’arrive ailleurs.',
+      fr: 'Un stand et une prise de parole vous mettent en contact direct avec des développeurs à la recherche de leur prochain emploi ou stage. Rencontrez-les avant que leur candidature ne parte ailleurs.',
     },
   },
   {
-    title: { en: 'Be the brand that opened the door', fr: 'Sois la marque qui a ouvert la porte' },
+    title: { en: 'Be the brand that opened the door', fr: 'Soyez l’entreprise qui a ouvert la porte' },
     body: {
       en: 'Part of every package pays for financial aid: tickets, transport and rooms for people who could not come otherwise. The community remembers who made that possible.',
-      fr: 'Une partie de chaque formule paie l’aide financière : billets, transport et chambres pour celles et ceux qui ne pourraient pas venir autrement. La communauté se souvient de qui l’a rendu possible.',
+      fr: 'Une partie de chaque formule finance le programme d’aide : billets, transport et hébergement pour celles et ceux qui ne pourraient pas venir autrement. La communauté se souvient des entreprises qui l’ont rendu possible.',
     },
   },
 ];
@@ -56,7 +56,7 @@ export default function SponsorsPage() {
         <div className="wrap sponsor-cover__in">
           <h1 className="h1" id="sp-title">
             <span className="line-mask">
-              <span data-hero-line><T en="Put your name" fr="Mets ton nom" /></span>
+              <span data-hero-line><T en="Put your name" fr="Votre nom" /></span>
             </span>
             <span className="line-mask">
               <span data-hero-line><T en="on Douala 2027" fr="sur Douala 2027" /></span>
@@ -66,15 +66,15 @@ export default function SponsorsPage() {
             <p className="lede">
               <T
                 en={`${stat('people in the room')} Python developers, data teams, students and founders came to Yaoundé in 2026. In Douala, make your company the one they remember, and the one they want to work for.`}
-                fr={`Plus de ${stat('people in the room').replace('+', '')} développeurs Python, équipes data, étudiants et fondateurs sont venus à Yaoundé en 2026. À Douala, fais de ton entreprise celle dont ils se souviennent, et celle où ils veulent travailler.`}
+                fr={`Plus de ${stat('people in the room').replace('+', '')} développeurs Python, équipes data, étudiants et fondateurs sont venus à Yaoundé en 2026. À Douala, faites de votre entreprise celle dont ils se souviennent, et celle où ils souhaitent travailler.`}
               />
             </p>
             <div className="actions">
               <a className="btn sponsor-cover__btn" href={LINKS.mail('Sponsoring PyCon Cameroon 2027')}>
-                <T en="Discuss sponsorship" fr="Parlons sponsoring" /> <Arrow />
+                <T en="Discuss sponsorship" fr="Parlons de votre sponsoring" /> <Arrow />
               </a>
               <a className="link sponsor-cover__jump" href="#offer">
-                <T en="See the two ways to sponsor" fr="Vois les deux façons de sponsoriser" /> <Arrow dir="down" />
+                <T en="See the two ways to sponsor" fr="Voir les deux options" /> <Arrow dir="down" />
               </a>
             </div>
           </div>
@@ -84,25 +84,25 @@ export default function SponsorsPage() {
       <section id="offer" className="section sp-offer" aria-labelledby="sp-offer-title">
         <div className="wrap">
           <Head
-            label={<T en="2027 · Choose your route" fr="2027 · Choisis ta voie" />}
+            label={<T en="2027 · Choose your route" fr="2027 · Deux options" />}
             id="sp-offer-title"
-            title={<T en="Two ways to sponsor" fr="Deux façons de sponsoriser" />}
+            title={<T en="Two ways to sponsor" fr="Deux façons de devenir sponsor" />}
             aside={
               <p className="muted sp-aside">
                 <T
                   en="Take a ready-made package, or tell us what you want to achieve and we build the sponsorship around it. Either way, your brand is in the room."
-                  fr="Prends une formule clé en main, ou dis-nous ce que tu veux accomplir et nous construisons le sponsoring autour. Dans les deux cas, ta marque est dans la salle."
+                  fr="Choisissez une formule clé en main, ou indiquez-nous vos objectifs et nous construisons une offre adaptée. Dans les deux cas, votre marque est présente dans la salle."
                 />
               </p>
             }
           />
           <div className="sp-offer__body">
             <div className="sp-offer__lane">
-              <h3 className="h3"><T en="Ready-made: choose a tier" fr="Clé en main : choisis une formule" /></h3>
+              <h3 className="h3"><T en="Ready-made: choose a tier" fr="Clé en main : choisissez une formule" /></h3>
               <p className="prose sp-offer__lede">
                 <T
                   en={`${SPONSOR_TIERS.length} packages, from your logo on the website to the keynote stage. Here is what each one delivered in 2026. Ask us for the 2027 prices.`}
-                  fr={`${SPONSOR_TIERS.length} formules, de ton logo sur le site jusqu’à la scène plénière. Voici ce que chacune a apporté en 2026. Demande-nous les tarifs 2027.`}
+                  fr={`${SPONSOR_TIERS.length} formules, de votre logo sur le site jusqu’à la scène plénière. Voici ce que chacune comprenait en 2026. Les tarifs 2027 sont disponibles sur demande.`}
                 />
               </p>
               <ol className="sp-tiers" data-stagger>
@@ -118,19 +118,19 @@ export default function SponsorsPage() {
                 ))}
               </ol>
               <a className="btn btn--line" href={LINKS.mail('Sponsorship tiers and prices · PyCon Cameroon 2027')}>
-                <T en="Get the 2027 prices" fr="Reçois les tarifs 2027" /> <Arrow />
+                <T en="Get the 2027 prices" fr="Recevoir les tarifs 2027" /> <Arrow />
               </a>
             </div>
             <div className="sp-offer__custom" data-reveal>
-              <h3 className="h3"><T en="Made to measure: start from your goal" fr="Sur mesure : pars de ton objectif" /></h3>
+              <h3 className="h3"><T en="Made to measure: start from your goal" fr="Sur mesure : partez de votre objectif" /></h3>
               <p>
                 <T
                   en="Hiring a data team? Launching a product? Want students to know your name before they graduate? Tell us the result you need and we design the sponsorship around it."
-                  fr="Tu recrutes une équipe data ? Tu lances un produit ? Tu veux que les étudiants connaissent ton nom avant leur diplôme ? Dis-nous le résultat attendu et nous concevons le sponsoring autour."
+                  fr="Vous recrutez une équipe data ? Vous lancez un produit ? Vous souhaitez que les étudiants connaissent votre nom avant leur diplôme ? Indiquez-nous le résultat attendu et nous concevons le partenariat en conséquence."
                 />
               </p>
               <a className="btn sp-offer__btn" href={LINKS.mail('Personalized sponsorship · PyCon Cameroon 2027')}>
-                <T en="Plan your sponsorship with us" fr="Construis ton sponsoring avec nous" /> <Arrow />
+                <T en="Plan your sponsorship with us" fr="Construire votre offre avec nous" /> <Arrow />
               </a>
             </div>
           </div>
@@ -138,7 +138,7 @@ export default function SponsorsPage() {
       </section>
 
       <section className="section wrap" aria-labelledby="why-title">
-        <Head label={<T en="Why sponsor" fr="Pourquoi sponsoriser" />} id="why-title" title={<T en="What your company gets" fr="Ce que ton entreprise y gagne" />} />
+        <Head label={<T en="Why sponsor" fr="Pourquoi devenir sponsor" />} id="why-title" title={<T en="What your company gets" fr="Ce que votre entreprise y gagne" />} />
         <div className="split">
           <div data-reveal>
             <Figure photo={PHOTOS.sponsorsSlide} ratio="4 / 3" sizes="(min-width: 900px) 40vw, 100vw" caption={false} />
@@ -192,7 +192,7 @@ export default function SponsorsPage() {
             </dl>
             <div className="sp-report__actions">
               <Link className="btn btn--taxi" href="/report/2026">
-                <T en="Read the 2026 report" fr="Lis le rapport 2026" /> <Arrow />
+                <T en="Read the 2026 report" fr="Lire le rapport 2026" /> <Arrow />
               </Link>
               <a className="btn btn--line" data-l="en" lang="en" href={LINKS.reportPdfEn} target="_blank" rel="noreferrer">
                 Download the PDF <Arrow dir="out" />
@@ -211,7 +211,7 @@ export default function SponsorsPage() {
             label={<T en="2026 sponsors" fr="Sponsors 2026" />}
             id="ty-title"
             title={<T en="In good company" fr="En bonne compagnie" />}
-            aside={<p className="muted" style={{ maxWidth: '34ch' }}><T en={`These companies and communities backed the first edition and put ${stat('people in the room')} people in the room in Yaoundé. Your logo belongs next to theirs.`} fr={`Ces entreprises et communautés ont soutenu la première édition et réuni plus de ${stat('people in the room').replace('+', '')} personnes à Yaoundé. Ton logo a sa place à côté des leurs.`} /></p>}
+            aside={<p className="muted" style={{ maxWidth: '34ch' }}><T en={`These companies and communities backed the first edition and put ${stat('people in the room')} people in the room in Yaoundé. Your logo belongs next to theirs.`} fr={`Ces entreprises et communautés ont soutenu la première édition et réuni plus de ${stat('people in the room').replace('+', '')} personnes à Yaoundé. Votre logo a toute sa place à leurs côtés.`} /></p>}
           />
           <div className="sponsor-directory" role="group" aria-label="2026 sponsors by tier">
             {SPONSORS_2026.map((tier, tierIndex) => (
@@ -246,7 +246,7 @@ export default function SponsorsPage() {
             <Weave className="sponsor-final-cta__weave" accent />
             <WeaveTitle
               id="sponsor-final-title"
-              lead={<T en="Shape the future" fr="Façonne l’avenir" />}
+              lead={<T en="Shape the future" fr="Façonnez l’avenir" />}
               main={<T en="of Python in Cameroon." fr="de Python au Cameroun." />}
               className="finale__title sponsor-final-cta__title"
             />
@@ -255,7 +255,7 @@ export default function SponsorsPage() {
             <p className="finale__text sponsor-final-cta__text" data-reveal>
               <T
                 en="Bring your organisation into the room with the developers, founders and students building with Python. Tell the organisers what you want to achieve and explore a partnership that helps more students take part."
-                fr="Fais entrer ton organisation dans la salle avec les développeurs, fondateurs et étudiants qui construisent avec Python. Dis aux organisateurs ce que tu veux accomplir et explore un partenariat qui aide davantage d’étudiants à participer."
+                fr="Faites entrer votre organisation dans la salle, aux côtés des développeurs, fondateurs et étudiants qui construisent avec Python. Présentez vos objectifs aux organisateurs et étudions ensemble un partenariat qui permet à davantage d’étudiants de participer."
               />
             </p>
             <div className="finale__actions" data-reveal>

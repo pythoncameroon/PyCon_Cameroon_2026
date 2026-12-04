@@ -4,7 +4,7 @@ import { Arrow } from '../../components/Mark';
 import { Out, Title, Weave } from '../../components/Weave';
 import { EDITION_2026 } from '../../content/edition2026';
 import { SIGHTS } from '../../content/douala';
-import { LINKS, SITE } from '../../lib/site';
+import { LINKS, SITE, UPDATES_SUBJECT } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
 import { PageScope } from '../../components/ui';
 import { T } from '../../components/T';
@@ -81,9 +81,9 @@ export default function VenuePage() {
                   fr={<>La communauté Python du Cameroun se retrouve à {SITE.city} pour des présentations, des ateliers pratiques et les personnes qui construisent la suite.</>}
                 />
               </p>
-              <Link className="wv-btn wv-btn--sun v-hero__map" href="/#updates">
+              <a className="wv-btn wv-btn--sun v-hero__map" href={LINKS.mail(UPDATES_SUBJECT)}>
                 <T en="Get venue updates" fr="Recevoir les infos sur le lieu" /> <Out />
-              </Link>
+              </a>
             </div>
             <figure className="v-hero__city-art">
               <Image
@@ -131,9 +131,9 @@ export default function VenuePage() {
                           fr={<>PyCon Cameroon {SITE.year} arrive à {SITE.city}. Nous publierons le nom du lieu, l’adresse et le plan dès qu’ils seront confirmés.</>}
                         />
                       </p>
-                      <Link className="wv-btn wv-btn--ink" href="/#updates">
+                      <a className="wv-btn wv-btn--ink" href={LINKS.mail(UPDATES_SUBJECT)}>
                         <T en="Get announcement updates" fr="Être prévenu de l’annonce" /> <Out />
-                      </Link>
+                      </a>
                     </>
                   )}
                 </div>

@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { useLang } from '../lib/i18n';
 import { SITE } from '../lib/site';
-import { T, type L } from './T';
+import { Brief, T, type L } from './T';
 import { Out, Title, Weave } from './Weave';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -114,7 +114,7 @@ export default function Welcome() {
           </div>
           <div className="welcome__text">
             <p className="welcome__intro">
-              <T v={INTRO} />
+              <Brief v={INTRO} />
             </p>
             <Link className="wv-btn wv-btn--line welcome__more" href="/about">
               <T en="Who we are and how we work" fr="Qui nous sommes et comment nous travaillons" /> <Out />

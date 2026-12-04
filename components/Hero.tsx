@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { DICT, useLang } from '../lib/i18n';
-import { T } from './T';
+import { T, Brief } from './T';
 import { SITE, STATUS } from '../lib/site';
 import { HxOut, Icons } from './HxIcons';
 
@@ -62,7 +62,7 @@ export default function Hero() {
           <span className="hx__line hx__line--3"><T en={DICT.en.hero.title[2]} fr={DICT.fr.hero.title[2]} /></span> <span className="hx__line hx__line--4 hx__sun"><T en={DICT.en.hero.title[3]} fr={DICT.fr.hero.title[3]} /></span>
         </h1>
 
-        <p className="hx__lede"><T en={DICT.en.hero.tagline} fr={DICT.fr.hero.tagline} /></p>
+        <p className="hx__lede"><Brief v={{ en: DICT.en.hero.tagline, fr: DICT.fr.hero.tagline }} keep={3} /></p>
 
         <div className="hx__actions">
           <Link className="hx__btn hx__btn--sun" href="/attend#tickets">

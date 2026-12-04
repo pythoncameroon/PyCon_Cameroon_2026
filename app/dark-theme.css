@@ -1,52 +1,52 @@
-/* Site-wide dark surfaces. Keep the Wouri blue and sun accents; move paper areas to night navy. */
+/* Site-wide dark surfaces. Every ground and text colour points at the dark tokens in globals.css, so the palette is changed in one place. */
 :root[data-theme='dark'] .f-paper {
   --field-rule: rgb(244 237 218 / 0.14);
   --field-rule-strong: rgb(244 237 218 / 0.3);
-  --field-copy: #c2ccd9;
+  --field-copy: var(--ink-2);
   --field-ink: #f4edda;
-  --field-accent: #a9c8e1;
+  --field-accent: var(--river);
   --field-highlight: #f3c857;
-  --field-tone: #a9c8e1;
-  --field-paper: #202b3a;
-  background: #111a26;
+  --field-tone: var(--river);
+  --field-paper: var(--surface);
+  background: var(--bg);
   color: #f4edda;
 }
 
 :root[data-theme='dark'] .f-river {
   --field-rule: rgb(244 237 218 / 0.16);
   --field-rule-strong: rgb(244 237 218 / 0.34);
-  --field-copy: #c7d3df;
+  --field-copy: var(--ink-2);
   --field-ink: #f4edda;
   --field-accent: #f3c857;
   --field-highlight: #f3c857;
   --field-tone: #f3c857;
-  --field-paper: #202b3a;
-  background: linear-gradient(145deg, #1a3652, #13293f 70%, #0e243a);
+  --field-paper: var(--surface);
+  background: linear-gradient(145deg, var(--field-1), var(--field-2) 70%, var(--field-3));
   color: #f4edda;
 }
 
 :root[data-theme='dark'] .f-night {
   --field-rule: rgb(244 237 218 / 0.14);
   --field-rule-strong: rgb(244 237 218 / 0.3);
-  --field-copy: #bac6d6;
+  --field-copy: var(--ink-2);
   --field-ink: #f4edda;
   --field-accent: #f3c857;
   --field-highlight: #f3c857;
   --field-tone: #f3c857;
-  --field-paper: #202b3a;
-  background: #08101a;
+  --field-paper: var(--surface);
+  background: var(--deep);
   color: #f4edda;
 }
 
 :root[data-theme='dark'] .f-sun {
   --field-rule: rgb(244 237 218 / 0.17);
   --field-rule-strong: rgb(244 237 218 / 0.32);
-  --field-copy: #d2c8aa;
+  --field-copy: var(--ink-2);
   --field-ink: #f4edda;
-  --field-accent: #a9c8e1;
+  --field-accent: var(--river);
   --field-highlight: #f3c857;
   --field-tone: #f3c857;
-  --field-paper: #202b3a;
+  --field-paper: var(--surface);
   background: var(--sun-glow), var(--sun-night);
   color: #f4edda;
 }
@@ -75,36 +75,36 @@
 
 /* Inner-page openings use the same palette as the home page fields. */
 :root[data-theme='dark'] .intro--paper {
-  --intro-ground: #111a26;
+  --intro-ground: var(--bg);
   --intro-ink: #f4edda;
-  --intro-highlight: #a9c8e1;
-  --intro-copy: #c2ccd9;
+  --intro-highlight: var(--river);
+  --intro-copy: var(--ink-2);
 }
 
 :root[data-theme='dark'] .intro--river {
-  --intro-ground: #1a3652;
+  --intro-ground: var(--field-1);
   --intro-ink: #f4edda;
   --intro-highlight: #f3c857;
-  --intro-copy: #c7d3df;
+  --intro-copy: var(--ink-2);
 }
 
 :root[data-theme='dark'] .intro--night {
-  --intro-ground: #08101a;
+  --intro-ground: var(--deep);
   --intro-ink: #f4edda;
   --intro-highlight: #f3c857;
-  --intro-copy: #bac6d6;
+  --intro-copy: var(--ink-2);
 }
 
 :root[data-theme='dark'] .intro--sun {
   --intro-ground: var(--sun-night);
   --intro-ink: #f4edda;
   --intro-highlight: #f3c857;
-  --intro-copy: #d2c8aa;
+  --intro-copy: var(--ink-2);
 }
 
 /* Homepage uses a dedicated sponsor paper token outside the field utilities. */
 :root[data-theme='dark'] .sponsors {
-  --sponsors-paper: #111a26;
+  --sponsors-paper: var(--bg);
 }
 
 :root[data-theme='dark'] .sponsors__tier {
@@ -117,7 +117,7 @@
 
 :root[data-theme='dark'] .sponsors__tier-name,
 :root[data-theme='dark'] .sponsors__tier--featured .sponsors__tier-name {
-  color: #aab6c8;
+  color: var(--on-deep-2);
 }
 
 :root[data-theme='dark'] .douala__code {
@@ -125,7 +125,7 @@
 }
 
 :root[data-theme='dark'] .douala__facts dt {
-  color: #a9c8e1;
+  color: var(--river);
 }
 
 :root[data-theme='dark'] main#main .finale.f-sun {
@@ -156,33 +156,30 @@
 :root[data-theme='dark'] .principles-sec,
 :root[data-theme='dark'] .there,
 :root[data-theme='dark'] .stay {
-  background: #111a26;
+  background: var(--bg);
   color: #f4edda;
   --ink: #f4edda;
-  --ink-2: #c2ccd9;
-  --ink-3: #9ba9bb;
   --rule: rgb(244 237 218 / 0.14);
   --rule-strong: rgb(244 237 218 / 0.28);
-  --river: #a9c8e1;
 }
 
 :root[data-theme='dark'] .principles li {
-  background: #1b2532;
+  background: var(--bg-2);
   color: #f4edda;
 }
 
 :root[data-theme='dark'] .principles li:nth-child(3n + 2) {
-  background: #202b3a;
+  background: var(--surface);
 }
 
 :root[data-theme='dark'] .guide__index {
-  background: #202b3a;
+  background: var(--surface);
   color: #f4edda;
   box-shadow: 0 18px 34px -28px rgb(0 0 0 / 0.8);
 }
 
 :root[data-theme='dark'] .guide__index .eyebrow {
-  color: #a9c8e1;
+  color: var(--river);
 }
 
 :root[data-theme='dark'] .sponsor-cover,
@@ -218,17 +215,17 @@
 
 :root[data-theme='dark'] .sponsor-directory__logo {
   border-color: rgb(244 237 218 / 0.14);
-  background: #1b2532;
+  background: var(--bg-2);
 }
 
 :root[data-theme='dark'] .sponsor-directory__logo:hover {
   border-color: rgb(243 200 87 / 0.45);
-  background: #202b3a;
+  background: var(--surface);
 }
 
 :root[data-theme='dark'] .wall-card__print--0,
 :root[data-theme='dark'] .wall-card__print--2 {
-  --print-bg: #202b3a;
+  --print-bg: var(--surface);
 }
 
 :root[data-theme='dark'] .wall-card__print--1 {
@@ -241,13 +238,13 @@
 }
 
 :root[data-theme='dark'] .head__weave {
-  color: #a9c8e1;
+  color: var(--river);
 }
 
 /* Venue guide cards keep their layout while changing to layered navy surfaces. */
 :root[data-theme='dark'] .v-address {
   border-color: rgb(244 237 218 / 0.15);
-  background: #202b3a;
+  background: var(--surface);
   box-shadow: 8px 8px 0 rgb(0 0 0 / 0.22);
 }
 
@@ -261,19 +258,19 @@
 :root[data-theme='dark'] .v-trip-card,
 :root[data-theme='dark'] .v-sight-card {
   border-color: rgb(244 237 218 / 0.15);
-  background: #1b2532;
+  background: var(--bg-2);
   box-shadow: 8px 8px 0 rgb(0 0 0 / 0.22);
   color: #f4edda;
 }
 
 :root[data-theme='dark'] .v-trip-card--arrival {
-  background: #202b3a;
+  background: var(--surface);
 }
 
 :root[data-theme='dark'] .v-trip-card > p,
 :root[data-theme='dark'] .v-arrivals li,
 :root[data-theme='dark'] .v-sight-card__copy > p:not(.v-sight-card__credit) {
-  color: #c2ccd9;
+  color: var(--ink-2);
 }
 
 :root[data-theme='dark'] .v-trip-card__aside,
@@ -285,11 +282,11 @@
 :root[data-theme='dark'] .v-trip-card__number,
 :root[data-theme='dark'] .v-sight-card__number,
 :root[data-theme='dark'] .v-sight-card__map {
-  color: #a9c8e1;
+  color: var(--river);
 }
 
 :root[data-theme='dark'] .v-sight-card__credit {
-  color: #aab6c8;
+  color: var(--on-deep-2);
 }
 
 :root[data-theme='dark'] .v-sight-card__credit a {
@@ -298,9 +295,9 @@
 
 /* Agenda's full-screen detail sheet has a paper-colored reading pane in light mode. */
 :root[data-theme='dark'] .program-detail {
-  --brand-paper: #111a26;
+  --brand-paper: var(--bg);
   --brand-night: #f4edda;
-  --brand-river: #a9c8e1;
+  --brand-river: var(--river);
 }
 
 :root[data-theme='dark'] .program-detail__topbar {
@@ -353,7 +350,7 @@
 
 /* Sponsorship cover: its sentence and button were night navy on the night field */
 :root[data-theme='dark'] .sponsor-cover .lede {
-  color: #d2c8aa;
+  color: var(--ink-2);
 }
 
 :root[data-theme='dark'] .sponsor-cover__foot {
@@ -380,12 +377,12 @@
 
 /* Home pillars and the drifting themes row: the river blue goes light, as every other river text does */
 :root[data-theme='dark'] .pillar:not(.pillar--sun) .pillar__word {
-  color: #8bb4d8;
+  color: var(--river);
 }
 
 :root[data-theme='dark'] .wv-drift__row--tone {
-  color: #8bb4d8;
-  -webkit-text-stroke-color: #8bb4d8;
+  color: var(--river);
+  -webkit-text-stroke-color: var(--river);
 }
 
 /* Agenda: the selected day's date on its sun tab */
@@ -401,9 +398,20 @@
 
 :root[data-theme='dark'] .program__activity-icon--coffee,
 :root[data-theme='dark'] .program__activity-icon--meal {
-  color: #8bb4d8;
+  color: var(--river);
 }
 
 :root[data-theme='dark'] .program__activity-icon--community {
   color: #f3c857;
+}
+
+/* The banner's button was night navy on a dark ground: after dark it takes the sun. */
+:root[data-theme='dark'] .sp-cfp-cta .btn {
+  background: var(--taxi);
+  color: var(--on-taxi);
+}
+
+:root[data-theme='dark'] .sp-cfp-cta .btn:hover {
+  background: var(--taxi-hover);
+  color: var(--on-taxi);
 }

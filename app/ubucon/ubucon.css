@@ -2805,3 +2805,16 @@
     transition: none;
   }
 }
+
+/* the programme is not out yet: two ways forward under the banner */
+:where([data-page~='ubucon']) .ubu-soon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 28px;
+}
+
+:where([data-page~='ubucon']) .ubu-soon-actions__past {
+  color: var(--ink);
+}

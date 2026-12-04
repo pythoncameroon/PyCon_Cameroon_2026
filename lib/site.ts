@@ -58,3 +58,6 @@ export const NAV = [
 ];
 
 export const datesLabel = () => SITE.dates?.label ?? `${SITE.year} · dates to be announced`;
+
+/** Subject of the email that the “get updates” buttons open to the organisers. */
+export const UPDATES_SUBJECT = `Keep me updated on ${SITE.name} ${SITE.year}`;

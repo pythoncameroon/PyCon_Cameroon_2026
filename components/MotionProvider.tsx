@@ -29,7 +29,11 @@ export default function MotionProvider() {
     const tick = (time: number) => l.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+    // after a language switch the page is put back on the same content (lib/i18n): follow it, do not glide there
+    const follow = () => l.scrollTo(window.scrollY, { immediate: true, force: true });
+    window.addEventListener('pycon:lang', follow);
     return () => {
+      window.removeEventListener('pycon:lang', follow);
       gsap.ticker.remove(tick);
       l.destroy();
       lenis.current = null;

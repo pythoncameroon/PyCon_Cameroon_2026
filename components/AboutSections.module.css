@@ -252,6 +252,14 @@
   text-wrap: balance;
 }
 
+/* French runs longer: its lines are set by hand (lead, then the word in italics) at a size where
+   the longest lead fits the column, so both languages make a block of about the same height. */
+.missionStatement h2:lang(fr) {
+  max-width: none;
+  font-size: clamp(32px, 4.7vw, 70px);
+  text-wrap: nowrap;
+}
+
 .missionStatement h2 span {
   color: var(--about-sun);
   font-family: var(--font-serif);
@@ -830,6 +838,10 @@
   font-size: clamp(42px, 11vw, 66px);
 }
 
+.missionStatement h2:lang(fr) {
+  font-size: clamp(30px, 9.2vw, 58px);
+}
+
 .missionThread {
   width: 86%;
   margin-top: 22px;
@@ -1051,6 +1063,10 @@
 
   .missionStatement h2 {
     font-size: clamp(46px, 6.2vw, 84px);
+  }
+
+  .missionStatement h2:lang(fr) {
+    font-size: clamp(32px, 4.7vw, 70px);
   }
 
   .missionThread {
