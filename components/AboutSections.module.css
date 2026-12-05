@@ -173,55 +173,6 @@
   outline-offset: 4px;
 }
 
-.factsBand {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.78fr) minmax(0, 1.8fr);
-  align-items: center;
-  gap: clamp(24px, 5vw, 64px);
-  padding-top: 26px;
-  border-top: 1px solid var(--about-rule-mid);
-}
-
-.factsTitle {
-  max-width: 22ch;
-  color: var(--about-navy);
-  font-family: var(--font-tag);
-  font-size: 12px;
-  font-stretch: 84%;
-  font-weight: 650;
-  letter-spacing: 0.1em;
-  line-height: 1.45;
-  text-transform: uppercase;
-}
-
-.factsBand dl {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.fact {
-  padding-inline: clamp(12px, 2vw, 26px);
-  border-left: 1px solid var(--about-rule-soft);
-}
-
-.fact dt {
-  color: var(--about-river);
-  font-family: var(--font-inter);
-  font-size: clamp(36px, 4.6vw, 62px);
-  font-variation-settings: 'opsz' 32;
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  line-height: 0.96;
-  font-variant-numeric: lining-nums;
-}
-
-.fact dd {
-  margin-top: 9px;
-  color: var(--about-copy);
-  font-size: 12px;
-  line-height: 1.35;
-}
-
 .mission {
   padding-block: clamp(86px, 10vw, 144px);
   background: var(--about-navy);
@@ -680,16 +631,6 @@
   transform: translate(0, 0);
 }
 
-.partnerNote {
-  max-width: 74ch;
-  margin-top: 32px;
-  padding-top: 16px;
-  border-top: 1px solid var(--about-rule-faint);
-  color: var(--about-copy);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
 .conduct {
   padding-block: clamp(88px, 10vw, 144px);
   background: var(--about-river);
@@ -807,29 +748,6 @@
   margin-top: 24px;
 }
 
-.factsBand {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  padding-top: 20px;
-}
-
-.factsBand dl {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  row-gap: 20px;
-}
-
-.fact {
-  padding-inline: 14px;
-}
-
-.fact:nth-child(odd) {
-  border-left: 0;
-}
-
-.fact dt {
-  font-size: 46px;
-}
-
 .missionInner {
   gap: 34px;
 }
@@ -934,11 +852,6 @@
   font-size: clamp(13px, 3.8vw, 16px);
 }
 
-.partnerNote {
-  margin-top: 26px;
-  padding-top: 14px;
-}
-
 .conductInner {
   gap: 30px;
 }
@@ -1030,30 +943,6 @@
   .communityActions {
     gap: 14px 24px;
     margin-top: 30px;
-  }
-
-  .factsBand {
-    grid-template-columns: minmax(180px, 0.78fr) minmax(0, 1.8fr);
-    gap: clamp(24px, 5vw, 64px);
-    padding-top: 26px;
-  }
-
-  .factsBand dl {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    row-gap: 0;
-  }
-
-  .fact {
-    padding-inline: clamp(12px, 2vw, 26px);
-    border-left: 1px solid var(--about-rule-soft);
-  }
-
-  .fact:nth-child(odd) {
-    border-left: 1px solid var(--about-rule-soft);
-  }
-
-  .fact dt {
-    font-size: clamp(36px, 4.6vw, 62px);
   }
 
   .missionInner {
@@ -1149,11 +1038,6 @@
 
   .partnerName {
     font-size: clamp(15px, 1.45vw, 20px);
-  }
-
-  .partnerNote {
-    margin-top: 32px;
-    padding-top: 16px;
   }
 
   .conductInner {
@@ -1272,7 +1156,6 @@
 }
 
 :global(:root[data-theme='dark']) .community .textLink,
-:global(:root[data-theme='dark']) .community .factsTitle,
 :global(:root[data-theme='dark']) .partners .partnerList li a {
   color: #f4edda;
 }

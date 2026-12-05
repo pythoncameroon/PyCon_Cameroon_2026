@@ -371,6 +371,7 @@
   bottom: 0;
   background: var(--bg);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 24px 0 48px;
   border-top: 1px solid var(--rule);
 }

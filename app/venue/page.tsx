@@ -81,6 +81,10 @@ export default function VenuePage() {
                   fr={<>La communauté Python du Cameroun se retrouve à {SITE.city} pour des présentations, des ateliers pratiques et les personnes qui construisent la suite.</>}
                 />
               </p>
+              <ul className="v-hero__facts" aria-label="Conference details">
+                <li>{SITE.dates ? <T v={SITE.dates.label} /> : <T en={`${SITE.year} · dates to be announced`} fr={`${SITE.year} · dates à annoncer`} />}</li>
+                <li><T en={`${SITE.region}, Cameroon`} fr="Région du Littoral, Cameroun" /></li>
+              </ul>
               <a className="wv-btn wv-btn--sun v-hero__map" href={LINKS.mail(UPDATES_SUBJECT)}>
                 <T en="Get venue updates" fr="Recevoir les infos sur le lieu" /> <Out />
               </a>
@@ -312,8 +316,8 @@ export default function VenuePage() {
                   fr={<>L’an dernier, PyCon Cameroon a rassemblé la communauté à {EDITION_2026.city}.</>}
                 />
               </p>
-              <a className="link" href={LINKS.report2026} target="_blank" rel="noreferrer">
-                <T en="Read the 2026 event report" fr="Lire le bilan de l’édition 2026" /> <Out />
+              <a className="link" href={LINKS.past2026} target="_blank" rel="noreferrer">
+                <T en="Visit the 2026 edition site" fr="Visiter le site de l’édition 2026" /> <Out />
               </a>
             </div>
           </div>

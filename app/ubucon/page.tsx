@@ -219,7 +219,7 @@ export default function UbuConPage() {
             </div>
             <p className="ubu-soon-actions">
               <a className="ubu-join__button" href={LINKS.mail(UPDATES_SUBJECT)}><T en="Tell me when it is published" fr="Me prévenir à la publication" /> <Arrow /></a>
-              <Link className="ubu-world__link ubu-soon-actions__past" href="/report/2026"><T en="See the 2026 UbuCon day" fr="Voir la journée UbuCon 2026" /> <Arrow /></Link>
+              <a className="ubu-world__link ubu-soon-actions__past" href={LINKS.past2026} target="_blank" rel="noreferrer"><T en="See the 2026 edition site" fr="Voir le site de l’édition 2026" /> <Arrow /></a>
             </p>
           </div>
         </section>
@@ -234,7 +234,7 @@ export default function UbuConPage() {
                 fr="Que tu sois un pro d’Ubuntu ou que tu débutes tout juste avec Linux, il y a une place pour toi dans la communauté."
               />
             </p>
-            <Link className="ubu-join__button" href="/report/2026"><T en="See the 2026 gathering" fr="Voir le rassemblement 2026" /> <Arrow /></Link>
+            <a className="ubu-join__button" href={LINKS.past2026} target="_blank" rel="noreferrer"><T en="See the 2026 edition site" fr="Voir le site de l’édition 2026" /> <Arrow /></a>
           </div>
         </section>
       </div>

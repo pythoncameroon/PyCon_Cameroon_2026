@@ -6,7 +6,7 @@ import '../pages.css';
 
 export const metadata = pageMetadata({
   title: 'About',
-  description: 'Learn about PyCon Cameroon 2027 in Douala, meet the Python Cameroon community and organizers, and read the conference values and code of conduct.',
+  description: 'What PyCon Cameroon is, its mission and values, the organising team, our partner communities and the code of conduct.',
   path: '/about',
 });
 

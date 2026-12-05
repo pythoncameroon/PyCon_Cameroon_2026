@@ -33,11 +33,7 @@ const INDEX: { id: string; label: L }[] = [
   { id: 'faq', label: { en: 'Questions', fr: 'Questions' } },
 ];
 
-const RATES_2026: { name: L; price: L }[] = [
-  { name: { en: 'Early bird', fr: 'Prévente' }, price: { en: '3,100', fr: '3 100' } },
-  { name: { en: 'Normal', fr: 'Normal' }, price: { en: '5,100', fr: '5 100' } },
-  { name: { en: 'On site', fr: 'Sur place' }, price: { en: '10,200', fr: '10 200' } },
-];
+
 
 const FAQ: { q: L; a: L }[] = [
   {
@@ -159,28 +155,7 @@ export default function AttendPage() {
             <p className="attend-chapter__note">{SITE.year} · <T v={ticketStatus} /></p>
           </div>
           <div className="attend-chapter__body">
-            <p className="attend-chapter__lead"><T en="Prices are announced with the dates." fr="Les prix sont annoncés en même temps que les dates." /></p>
-            <p>
-              <T
-                en={<>In 2026, every ticket included all talks and workshops, coffee, lunch and conference swag. Those prices in
-              CFA francs are kept here as a reference for the previous edition.</>}
-                fr="En 2026, chaque billet comprenait toutes les présentations et tous les ateliers, le café, le déjeuner et les goodies de la conférence. Ces prix en francs CFA sont conservés ici comme référence de l’édition précédente."
-              />
-            </p>
-            <table className="attend-rates">
-              <caption>PyCon Cameroon 2026 · Yaoundé · XAF</caption>
-              <thead>
-                <tr><th scope="col"><T en="Ticket" fr="Billet" /></th><th scope="col"><T en="Price" fr="Prix" /></th></tr>
-              </thead>
-              <tbody>
-                {RATES_2026.map((rate) => (
-                  <tr key={rate.name.en}>
-                    <th scope="row"><T v={rate.name} /></th>
-                    <td><Bi en={rate.price.en} fr={rate.price.fr} /> <span>XAF</span></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <p className="attend-chapter__lead"><T en="Ticket prices are announced when sales open." fr="Les prix des billets seront annoncés à l’ouverture de la billetterie." /></p>
             <a className="btn btn--taxi attend-chapter__action" href={LINKS.mail(UPDATES_SUBJECT)}>
               <T en="Tell me when tickets open" fr="Préviens-moi quand la billetterie ouvre" /> <Arrow />
             </a>
@@ -197,13 +172,6 @@ export default function AttendPage() {
               <T
                 en="Money should not be the reason you miss PyCon Cameroon."
                 fr="L’argent ne devrait pas être la raison pour laquelle tu manques PyCon Cameroon."
-              />
-            </p>
-            <p>
-              <T
-                en={<>In 2026, part of the budget paid for free tickets, hotel nights and travel to Yaoundé for speakers and grant
-              recipients from other cities.</>}
-                fr="En 2026, une partie du budget a financé des billets gratuits, des nuits d’hôtel et le voyage jusqu’à Yaoundé pour les intervenants et les bénéficiaires d’une aide venus d’autres villes."
               />
             </p>
             <p>

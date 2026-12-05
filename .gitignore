@@ -7,5 +7,8 @@ tsconfig.tsbuildinfo
 
 # local tooling
 .agents/
-.claude/
 skills-lock.json
+
+# design-tool working files (impeccable), not part of the site
+.impeccable/
+PRODUCT.md

@@ -7,9 +7,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { PHOTOS } from '../content/edition2026';
-import { LINKS, SITE, SOCIAL, STATUS, UPDATES_SUBJECT } from '../lib/site';
+import { LINKS, SITE, STATUS, UPDATES_SUBJECT } from '../lib/site';
 import { Out, Title, Weave } from './Weave';
-import { Brief, T, type L } from './T';
+import { T, type L } from './T';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -55,7 +55,6 @@ const EXPECT: { word: L; body: L; photo: (typeof PHOTOS)[keyof typeof PHOTOS] }[
   },
 ];
 
-
 const THEMES: L[] = [
   { en: 'Machine learning & AI', fr: 'Machine learning & IA' },
   { en: 'Web & Django', fr: 'Web & Django' },
@@ -68,9 +67,6 @@ const THEMES: L[] = [
   { en: 'Security', fr: 'Sécurité' },
   { en: 'Python in African industry', fr: 'Python dans l’industrie africaine' },
 ];
-
-/** The social links' labels in French; network names stay as they are. */
-const SOCIAL_FR: Record<string, string> = { 'WhatsApp community': 'Communauté WhatsApp', 'Discord server': 'Serveur Discord' };
 
 /** A drifting row, doubled so the scroll never shows its end; the copy is hidden from assistive tech. */
 function Drift({ items, dir, className = '' }: { items: readonly L[]; dir: 'left' | 'right'; className?: string }) {
@@ -92,16 +88,7 @@ export default function HomeSections() {
     () => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const q = gsap.utils.selector(root);
-      const ease = 'expo.out';
-
-      // The recap photo is the one full-page reveal: a framed print opens onto the crowd.
-      gsap.fromTo(
-        q('.reveal__frame'),
-        { clipPath: 'inset(23% 20% 23% 20%)' },
-        { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: q('.reveal')[0], start: 'top 85%', end: 'top 15%', scrub: 0.6 } },
-      );
-      gsap.fromTo(q('.reveal__frame img'), { scale: 1.38 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: q('.reveal')[0], start: 'top bottom', end: 'bottom top', scrub: true } });
-
+      
       // On wide screens, the photo sequence moves sideways as one editorial strip.
       const mm = gsap.matchMedia();
       mm.add('(min-width: 1100px) and (min-height: 680px)', () => {
@@ -173,58 +160,47 @@ export default function HomeSections() {
           section.classList.remove('is-swiping');
         };
       });
+
     },
     { scope: root },
   );
 
   return (
     <div ref={root}>
-      {/* ——— the 2026 crowd: a framed print that opens to the full width ——— */}
-      <div className="reveal f-paper">
-        <figure className="reveal__frame">
-          <Image src={PHOTOS.closing.src} alt={PHOTOS.closing.alt} fill sizes="100vw" />
-        </figure>
-        <div className="wrap reveal__cap">
-          <span className="wv-stk wv-stk--paper" data-slap>
-            <T v={PHOTOS.closing.caption} />
-          </span>
-        </div>
-      </div>
-
-      {/* ——— programme and speakers: coming soon, until the call for proposals has run ——— */}
+      {/* ——— speakers and sponsors: both calls are announced soon ——— */}
       <section className="sec keynotes f-river" aria-labelledby="kn-title">
         <Weave className="wv-corner wv-corner--tr" />
         <div className="wrap">
           <header className="split-head">
             <p className="split-head__text" data-rise>
               <T
-                en={`The ${SITE.year} programme and speakers are chosen through an open call for proposals. Both are announced here as soon as they are ready.`}
-                fr={`Le programme et les intervenants ${SITE.year} sont choisis par un appel à propositions ouvert. Ils seront annoncés ici dès qu’ils seront prêts.`}
+                en={`PyCon Cameroon ${SITE.year} takes place in ${SITE.city} from 26 to 28 August. The call for speakers and the call for sponsors are both announced here soon.`}
+                fr={`PyCon Cameroon ${SITE.year} a lieu à ${SITE.city} du 26 au 28 août. L’appel à intervenants et l’appel à sponsors seront annoncés ici bientôt.`}
               />
             </p>
             <Title
               id="kn-title"
-              lead={<T en={`The ${SITE.year} line-up`} fr={`Le programme ${SITE.year}`} />}
-              main={<T en="is coming soon." fr="arrive bientôt." />}
+              lead={<T en={`The ${SITE.year} calls`} fr={`Les appels ${SITE.year}`} />}
+              main={<T en="open soon." fr="ouvrent bientôt." />}
               className="split-head__title"
             />
           </header>
           <ul className="soon" data-rise>
             <li>
-              <Link href="/agenda">
-                <span className="soon__what"><T en="Programme" fr="Programme" /></span>
-                <span className="soon__state"><T en="Published after the call for proposals" fr="Publié après l’appel à propositions" /></span>
-                <Out />
-              </Link>
-            </li>
-            <li>
               <Link href="/speakers">
                 <span className="soon__what"><T en="Speakers" fr="Intervenants" /></span>
                 <span className="soon__state">
                   {STATUS.cfp === 'open'
-                    ? <T en="The call for proposals is open" fr="L’appel à propositions est ouvert" />
-                    : <T en="The call for proposals opens soon" fr="L’appel à propositions ouvre bientôt" />}
+                    ? <T en="The call for speakers is open" fr="L’appel à intervenants est ouvert" />
+                    : <T en="Call for speakers announced soon" fr="Appel à intervenants annoncé bientôt" />}
                 </span>
+                <Out />
+              </Link>
+            </li>
+            <li>
+              <Link href="/sponsors">
+                <span className="soon__what"><T en="Sponsors" fr="Sponsors" /></span>
+                <span className="soon__state"><T en="Call for sponsors launching soon" fr="Appel à sponsors lancé bientôt" /></span>
                 <Out />
               </Link>
             </li>
@@ -232,29 +208,6 @@ export default function HomeSections() {
           <a className="wv-btn wv-btn--sun sec__cta" href={LINKS.mail(UPDATES_SUBJECT)} data-rise>
             <T en="Sign up for updates" fr="Inscris-toi pour être prévenu" /> <Out />
           </a>
-        </div>
-      </section>
-
-      {/* ——— sponsors: the offer for this edition, not last year's wall ——— */}
-      <section className="sec sponsors f-paper" aria-labelledby="sp-title">
-        <div className="wrap sponsors__head">
-          <div className="sponsors__heading">
-            <Title id="sp-title" lead={<T en="Become a" fr="Deviens" />} main={<T en={`${SITE.year} sponsor.`} fr={`sponsor ${SITE.year}.`} />} />
-          </div>
-          <div className="sponsors__intro">
-            <p>
-              <T
-                en="Two ways to sponsor, as in the first edition: a tier with set benefits, or a sponsorship shaped around your goal."
-                fr="Deux façons de sponsoriser, comme pour la première édition : une formule aux avantages définis, ou un sponsoring construit autour de ton objectif."
-              />
-            </p>
-            <Link className="wv-btn wv-btn--sun" href="/sponsors#offer" data-rise>
-              <T en="See the sponsor packages" fr="Vois les formules de sponsoring" /> <Out />
-            </Link>
-          </div>
-        </div>
-        <div className="wrap sponsors__endmark">
-          <Weave accent />
         </div>
       </section>
 
@@ -312,45 +265,6 @@ export default function HomeSections() {
           <Link className="wv-btn wv-btn--line" href="/speakers#cfp" data-rise>
             <T en="How to propose a talk" fr="Comment proposer une conférence" /> <Out />
           </Link>
-        </div>
-      </section>
-
-      {/* ——— closing call to action: the sun sticker, full size ——— */}
-      <section id="updates" className="finale f-sun" aria-labelledby="fn-title">
-        <div className="wrap finale__in">
-          <Title id="fn-title" lead={<T en="Thank you for" fr="Merci pour" />} main={<T en="an amazing 2026!" fr="une édition 2026 incroyable !" />} />
-          <div className="finale__side">
-            <p className="finale__text" data-rise>
-              <Brief
-                v={{
-                  en: 'Join us in Douala for PyCon Cameroon 2027. RSVP with the team or check the programme page for the latest agenda updates.',
-                  fr: 'Rejoins-nous à Douala pour PyCon Cameroon 2027. Confirme ta venue auprès de l’équipe ou consulte la page du programme pour les dernières mises à jour.',
-                }}
-              />
-            </p>
-            <div className="finale__actions" data-rise>
-              <a className="wv-btn wv-btn--ink" href={LINKS.mail(`RSVP for PyCon Cameroon ${SITE.year}`)}>
-                <T en={<>RSVP for {SITE.year}</>} fr={<>Confirme ta venue pour {SITE.year}</>} /> <Out />
-              </a>
-              <Link className="wv-btn wv-btn--line" href="/agenda">
-                <T en="View agenda" fr="Voir le programme" /> <Out />
-              </Link>
-            </div>
-            <ul className="finale__social" data-rise>
-              {SOCIAL.map((s) => (
-                <li key={s.href}>
-                  <a href={s.href} target="_blank" rel="noreferrer">
-                    <T en={s.label} fr={SOCIAL_FR[s.label] ?? s.label} /> <Out />
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href={LINKS.mail('Keep me posted about PyCon Cameroon 2027')}>
-                  <T en="Email the organisers" fr="Écrire aux organisateurs" /> <Out />
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
       </section>
     </div>
