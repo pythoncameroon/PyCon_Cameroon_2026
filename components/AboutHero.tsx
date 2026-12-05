@@ -27,8 +27,8 @@ export default function AboutHero() {
             <Link className={`wv-btn wv-btn--sun ${styles.primary}`} href="#team">
               <T en="Meet the team" fr="Rencontre l’équipe" /> <Out />
             </Link>
-            <Link className={styles.secondary} href="#mission">
-              <T en="How we work" fr="Notre façon de faire" /> <Out />
+            <Link className={styles.secondary} href="#what">
+              <T en="What is PyCon Cameroon?" fr="Qu’est-ce que PyCon Cameroon ?" /> <Out />
             </Link>
           </div>
         </div>

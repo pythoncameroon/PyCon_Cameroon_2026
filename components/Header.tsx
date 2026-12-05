@@ -158,9 +158,6 @@ export default function Header() {
               <a className="link" href={LINKS.past2026} target="_blank" rel="noreferrer">
                 PyCon Cameroon 2026 · Yaoundé
               </a>
-              <Link className="link" href="/report/2026">
-                <T en="Read the 2026 event report" fr="Lis le bilan de l’édition 2026" /> <Arrow dir="out" />
-              </Link>
               <ul className="menu__social">
                 {SOCIAL.slice(0, 4).map((s) => (
                   <li key={s.href}>

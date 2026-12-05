@@ -101,9 +101,9 @@ function ProgrammeSoon() {
             </div>
             <p className="muted soon-archive">
               <T en="Looking for last year? " fr="Tu cherches l’édition passée ? " />
-              <Link className="link" href="/report/2026">
-                <T en="Read the 2026 report" fr="Lis le rapport 2026" /> <Arrow />
-              </Link>
+              <a className="link" href={LINKS.past2026} target="_blank" rel="noreferrer">
+                <T en="Visit the 2026 site" fr="Visite le site 2026" /> <Arrow />
+              </a>
             </p>
           </div>
         </div>

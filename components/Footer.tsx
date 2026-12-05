@@ -10,7 +10,6 @@ const COLUMNS: { title: L; links: { label: L; href: string }[] }[] = [
     title: { en: 'Conference', fr: 'Conférence' },
     links: [
       { label: { en: 'About PyCon Cameroon', fr: 'À propos de PyCon Cameroon' }, href: '/about' },
-      { label: { en: 'Programme', fr: 'Programme' }, href: '/agenda' },
       { label: { en: 'Speakers', fr: 'Intervenants' }, href: '/speakers' },
       { label: { en: 'Code of conduct', fr: 'Code de conduite' }, href: '/about#code-of-conduct' },
     ],
@@ -28,7 +27,6 @@ const COLUMNS: { title: L; links: { label: L; href: string }[] }[] = [
     title: { en: 'Sponsors', fr: 'Sponsors' },
     links: [
       { label: { en: 'Sponsor 2027', fr: 'Sponsoriser 2027' }, href: '/sponsors' },
-      { label: { en: 'Our 2026 sponsors', fr: 'Nos sponsors 2026' }, href: '/sponsors#thank-you' },
       { label: { en: 'Contact the team', fr: 'Contacter l’équipe' }, href: LINKS.mail('PyCon Cameroon 2027') },
     ],
   },
@@ -66,7 +64,7 @@ function SocialMark({ network }: { network: string }) {
 
 export default function Footer() {
   return (
-    <footer className="foot deep">
+    <footer id="updates" className="foot deep">
       <div className="wrap">
         <div className="foot__top">
           <div className="foot__brand">
@@ -75,6 +73,9 @@ export default function Footer() {
               PyCon Cameroon
               <br />
               {SITE.city} {SITE.year}
+            </p>
+            <p className="foot__when">
+              {SITE.dates ? <T v={SITE.dates.label} /> : <T en={`${SITE.year} · dates to be announced`} fr={`${SITE.year} · dates à annoncer`} />}
             </p>
             <nav className="foot__social" aria-label="Social media">
               {SOCIAL_LINKS.map((social) => (
@@ -120,13 +121,6 @@ export default function Footer() {
             <span>Yaoundé</span>
             <Arrow dir="out" />
           </a>
-          <Link href="/report/2026" className="foot__edition">
-            <span className="foot__yr">2026</span>
-            <span>
-              <T en="Event report" fr="Bilan de l’événement" />
-            </span>
-            <Arrow dir="out" />
-          </Link>
         </div>
 
         <div className="foot__base">

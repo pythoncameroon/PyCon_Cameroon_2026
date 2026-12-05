@@ -19,7 +19,7 @@ const tag = Saira({ subsets: ['latin'], axes: ['wdth'], variable: '--f-tag', dis
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--f-mono', display: 'swap' });
 
 const description =
-  'Join PyCon Cameroon 2027 in Douala, Cameroon for Python talks and workshops in English and French, with developers, students and researchers from across Africa.';
+  'Join PyCon Cameroon 2027 in Douala, Cameroon, from 26 to 28 August 2027, for Python talks and workshops in English and French, with developers, students and researchers from across Africa.';
 
 const PYCON_URL = 'https://cm.pycon.org/';
 const AKANA_PROFILE_URL = `${PYCON_URL}akana`;

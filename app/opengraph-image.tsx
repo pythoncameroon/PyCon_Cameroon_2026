@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { SITE } from '../lib/site';
 
 export const alt = 'PyCon Cameroon 2027 · Douala';
 export const size = { width: 1200, height: 630 };
@@ -15,7 +16,7 @@ export default function OpengraphImage() {
             <div style={{ fontSize: 180, fontWeight: 800, lineHeight: 0.9, letterSpacing: -6 }}>Douala 2027</div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 28 }}>
-            <div style={{ background: '#f6c300', color: '#14130f', padding: '10px 18px', fontWeight: 700 }}>Dates to be announced</div>
+            <div style={{ background: '#f6c300', color: '#14130f', padding: '10px 18px', fontWeight: 700 }}>{SITE.dates ? SITE.dates.label.en : 'Dates to be announced'}</div>
             <div style={{ color: '#a6bbb1' }}>cm.pycon.org</div>
           </div>
         </div>

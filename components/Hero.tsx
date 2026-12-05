@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { DICT, useLang } from '../lib/i18n';
 import { T, Brief } from './T';
-import { SITE, STATUS } from '../lib/site';
+import { LINKS, SITE } from '../lib/site';
 import { HxOut, Icons } from './HxIcons';
 
 gsap.registerPlugin(useGSAP);
@@ -49,13 +49,20 @@ export default function Hero() {
         </p>
 
         <p className="hx__tag hx__tag--edition"><T en={DICT.en.hero.edition} fr={DICT.fr.hero.edition} /></p>
-        <p className="hx__tag hx__tag--sun" lang="fr">
-          <span>
-            {t.hero.seeYou[0]}
-            <br />
-            {t.hero.seeYou[1]}
-          </span>
-        </p>
+
+        {SITE.dates && (
+          <p className="hx__tag hx__tag--date">
+            <time dateTime={SITE.dates.start}>
+              <span className="sr-only">
+                <T v={SITE.dates.label} />, {SITE.city}
+              </span>
+              <span aria-hidden="true">
+                <span><T v={SITE.dates.short} /></span>
+                <span className="hx__city">{SITE.city}</span>
+              </span>
+            </time>
+          </p>
+        )}
 
         <h1 className="hx__title" id="hero-title">
           <span className="hx__line hx__line--1"><T en={DICT.en.hero.title[0]} fr={DICT.fr.hero.title[0]} /></span> <span className="hx__line hx__line--2 hx__sun"><T en={DICT.en.hero.title[1]} fr={DICT.fr.hero.title[1]} /></span>{' '}
@@ -65,12 +72,12 @@ export default function Hero() {
         <p className="hx__lede"><Brief v={{ en: DICT.en.hero.tagline, fr: DICT.fr.hero.tagline }} keep={3} /></p>
 
         <div className="hx__actions">
-          <Link className="hx__btn hx__btn--sun" href="/attend#tickets">
-            {STATUS.tickets === 'on-sale' ? <T en={DICT.en.hero.buyTickets} fr={DICT.fr.hero.buyTickets} /> : <T en={DICT.en.hero.ticketInfo} fr={DICT.fr.hero.ticketInfo} />} <HxOut />
+          <Link className="hx__btn hx__btn--sun" href="/about">
+            <T en={DICT.en.hero.aboutCta} fr={DICT.fr.hero.aboutCta} /> <HxOut />
           </Link>
-          <Link className="hx__btn hx__btn--line" href="/agenda">
-            <T en={DICT.en.hero.agenda} fr={DICT.fr.hero.agenda} /> <HxOut />
-          </Link>
+          <a className="hx__btn hx__btn--line" href={LINKS.past2026} target="_blank" rel="noreferrer">
+            <T en={DICT.en.hero.reportCta} fr={DICT.fr.hero.reportCta} /> <HxOut />
+          </a>
         </div>
       </div>
     </section>

@@ -3,7 +3,7 @@ import { KEYNOTES_2026, PHOTOS, SPONSORS_2026, TEAM } from '../content/edition20
 import { SPEAKER_PHOTOS_2026 } from '../content/speakers2026';
 
 const BASE = 'https://cm.pycon.org';
-const ROUTES = ['', '/about', '/agenda', '/ubucon', '/speakers', '/sponsors', '/attend', '/venue', '/report/2026', '/akana'];
+const ROUTES = ['', '/about', '/ubucon', '/speakers', '/sponsors', '/attend', '/venue', '/akana'];
 
 const keynotePhotos = KEYNOTES_2026.map((keynote) => keynote.photo.src);
 const speakerPhotos = Object.values(SPEAKER_PHOTOS_2026);
@@ -40,9 +40,7 @@ const IMAGES_BY_ROUTE: Record<string, string[]> = {
     ...TEAM.map((person) => person.image),
     ...partnerLogos,
   ],
-  '/agenda': [...keynotePhotos, ...speakerPhotos],
-  '/speakers': [...keynotePhotos, ...speakerPhotos],
-  '/sponsors': [PHOTOS.sponsorsSlide.src, ...sponsorLogos],
+  '/speakers': [PHOTOS.hands.src, PHOTOS.workshops.src, PHOTOS.notes.src],
   '/venue': [
     '/hero/statue.webp',
     '/venue/nouvelle-liberte.webp',
@@ -50,7 +48,6 @@ const IMAGES_BY_ROUTE: Record<string, string[]> = {
     '/venue/cathedrale-douala.webp',
     '/venue/wouri-bridge.webp',
   ],
-  '/report/2026': [PHOTOS.closing.src, PHOTOS.attendees.src, ...keynotePhotos],
   '/akana': ['/akana-profile.webp'],
   '/ubucon': [
     '/partners/ubucon-cameroon.webp',

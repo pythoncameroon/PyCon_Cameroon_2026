@@ -102,49 +102,12 @@
   --intro-copy: var(--ink-2);
 }
 
-/* Homepage uses a dedicated sponsor paper token outside the field utilities. */
-:root[data-theme='dark'] .sponsors {
-  --sponsors-paper: var(--bg);
-}
-
-:root[data-theme='dark'] .sponsors__tier {
-  border-top-color: rgb(244 237 218 / 0.16);
-}
-
-:root[data-theme='dark'] .sponsors__tier:not(.sponsors__tier--featured) .sponsors__tier-meta::before {
-  background: rgb(244 237 218 / 0.16);
-}
-
-:root[data-theme='dark'] .sponsors__tier-name,
-:root[data-theme='dark'] .sponsors__tier--featured .sponsors__tier-name {
-  color: var(--on-deep-2);
-}
-
 :root[data-theme='dark'] .douala__code {
   color: #f4edda;
 }
 
 :root[data-theme='dark'] .douala__facts dt {
   color: var(--river);
-}
-
-:root[data-theme='dark'] main#main .finale.f-sun {
-  background: var(--sun-glow), var(--sun-night);
-  color: #f4edda;
-}
-
-:root[data-theme='dark'] main#main .finale.f-sun .finale__title,
-:root[data-theme='dark'] main#main .finale.f-sun .finale__title .wv-title__lead,
-:root[data-theme='dark'] main#main .finale.f-sun .finale__social a {
-  color: #f4edda;
-}
-
-:root[data-theme='dark'] main#main .finale.f-sun .finale__title .wv-title__main {
-  color: #f3c857;
-}
-
-:root[data-theme='dark'] main#main .finale.f-sun .finale__social a {
-  border-bottom-color: rgb(244 237 218 / 0.3);
 }
 
 /* Speakers, sponsorship, visitor guide and archive sections. */
