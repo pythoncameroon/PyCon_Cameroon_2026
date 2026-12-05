@@ -3338,6 +3338,12 @@
   box-shadow: 0 28px 60px -38px rgb(25 38 76 / 0.55);
 }
 
+/* the status tag sits on the night card, so it takes the sun instead of the page's ink */
+:where([data-page~='inner']) .cfp__card .tag {
+  border-color: rgb(243 200 87 / 0.55);
+  color: var(--brand-sun);
+}
+
 :where([data-page~='inner']) .cfp__card::after {
   position: absolute;
   top: -150px;

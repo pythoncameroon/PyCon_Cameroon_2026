@@ -2852,7 +2852,7 @@
 :where([data-page~='ubucon']) .ubx-title {
   margin: 0;
   color: var(--ubx-paper);
-  font-size: clamp(60px, 17vw, 84px);
+  font-size: clamp(46px, 14vw, 84px);
   font-variation-settings: 'opsz' 32;
   font-weight: 900;
   letter-spacing: -0.06em;

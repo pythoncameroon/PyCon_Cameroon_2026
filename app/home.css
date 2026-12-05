@@ -375,6 +375,23 @@
     margin-bottom: clamp(48px, 8svh, 104px);
   }
 
+  /* on phones the stage is short: the statue steps left and a smaller date sits low on the right,
+     so neither the statue's head nor the year in the corner is covered */
+  @media (max-width: 600px) {
+    :where([data-page~='home']) .hx__statue {
+      justify-self: start;
+      margin-left: 26%;
+    }
+
+    :where([data-page~='home']) .hx__tag--date {
+      width: 150px;
+      height: 88px;
+      font-size: 19px;
+      padding: 0 0 4px 10px;
+      margin-bottom: clamp(10px, 2.5svh, 36px);
+    }
+  }
+
   /* --fit-w: the column (the frame, at most 760px, less its gutters) over the widest unbreakable word */
   :where([data-page~='home']) .hx__title,
   :root:lang(fr) :where([data-page~='home']) .hx__title {
@@ -385,7 +402,7 @@
     left: auto;
     right: auto;
     margin-top: -0.28em;
-    font-size: min(19vw, 8.6svh, 112px, var(--fit-w));
+    font-size: min(16vw, 8.6svh, 112px, var(--fit-w));
     line-height: 0.87;
   }
 
@@ -454,11 +471,11 @@
    * ("the community." 6.55em, "la communauté." 6.76em) */
   :where([data-page~='home']) .hx__title,
   :root:lang(fr) :where([data-page~='home']) .hx__title {
-    --fit: 6.6;
+    --fit: 7.2; /* with room to spare, so the line also fits while the web font is still loading */
     font-size: min(18vw, 8.2svh, 112px, var(--fit-w));
   }
   :root:lang(fr) :where([data-page~='home']) .hx__title {
-    --fit: 6.8;
+    --fit: 7.4;
     font-size: min(16vw, 7.4svh, 100px, var(--fit-w));
   }
   :where([data-page~='home']) .hx__line--4 {
