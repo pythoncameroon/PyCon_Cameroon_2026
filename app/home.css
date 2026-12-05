@@ -3271,6 +3271,8 @@
 
 :where([data-page~='home']) .expect.is-travelling {
   display: flex;
+  /* the strip is several screens wide: keep it from widening the page itself */
+  overflow-x: clip;
   height: 100svh;
   min-height: 660px;
   align-items: center;
@@ -3824,4 +3826,129 @@
 
 :where([data-page~='home']) .soon a:hover svg {
   transform: translate(3px, -3px);
+}
+
+/*
+ * ——— Phones: Home as an app screen, not a shrunken desktop page ———
+ * Less to read (openings only, see Brief), and the photo sequence as a strip you swipe sideways
+ * instead of four tall blocks.
+ */
+@media (max-width: 600px) {
+  :where([data-page~='home']) .welcome {
+    padding-block: 56px 64px;
+  }
+
+  :where([data-page~='home']) .welcome__intro {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  :where([data-page~='home']) .welcome__body {
+    margin-top: 40px;
+  }
+
+  /* The monument is the hero's subject: on a phone nothing may sit on top of it. The edition sticker
+     shrinks into the top-left corner, beside the globe where the figure is thinnest, and the title
+     starts under the plinth instead of climbing over it. */
+  :where([data-page~='home']) .hx__tag--edition {
+    margin-top: 2px;
+    scale: 0.66;
+    transform-origin: 0 0;
+  }
+
+  :where([data-page~='home']) .hx__tag--sun {
+    scale: 0.86;
+    transform-origin: 100% 100%;
+  }
+
+  :where([data-page~='home']) .hx__title,
+  :root:lang(fr) :where([data-page~='home']) .hx__title {
+    margin-top: 0.04em;
+  }
+
+  /* the line-up list says it already */
+  :where([data-page~='home']) .split-head__text {
+    display: none;
+  }
+
+  /* photo sequence: the heading stays put while the photos are swiped sideways */
+  :where([data-page~='home']) .expect__track {
+    grid-template-columns: repeat(4, 78vw);
+    grid-template-rows: auto auto;
+    gap: 22px 12px;
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  :where([data-page~='home']) .expect__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  :where([data-page~='home']) .expect__intro {
+    position: sticky;
+    left: 0;
+    grid-column: 1 / -1;
+    width: calc(100vw - 2 * var(--gutter));
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  :where([data-page~='home']) .expect__panel,
+  :where([data-page~='home']) .expect__panel:nth-of-type(even) {
+    grid-row: 2;
+    justify-self: stretch;
+    max-width: none;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+
+  :where([data-page~='home']) .expect__photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  :where([data-page~='home']) .expect__word {
+    margin-top: 14px;
+    font-size: 22px;
+  }
+
+  :where([data-page~='home']) .expect__body {
+    display: none;
+  }
+}
+
+/* Phones with motion on: the strip is driven by the page scroll (HomeSections), so it fills one screen,
+   clears the floating bar, and stops being a sideways scroller of its own. */
+@media (max-width: 600px) {
+  :where([data-page~='home']) .expect.is-swiping {
+    display: flex;
+    align-items: center;
+    height: 100svh;
+    min-height: 540px;
+    padding-block: 84px 20px;
+  }
+
+  :where([data-page~='home']) .expect.is-swiping .expect__track {
+    width: 100%;
+    overflow: hidden;
+    scroll-snap-type: none;
+    /* sideways drags are handled in HomeSections; the browser keeps vertical scrolling */
+    touch-action: pan-y;
+    gap: 16px 12px;
+  }
+
+  :where([data-page~='home']) .expect.is-swiping .expect__intro {
+    position: relative;
+    left: auto;
+  }
+
+  :where([data-page~='home']) .expect.is-swiping .expect__photo {
+    aspect-ratio: auto;
+    height: min(86vw, 100svh - 372px);
+    min-height: 200px;
+  }
 }

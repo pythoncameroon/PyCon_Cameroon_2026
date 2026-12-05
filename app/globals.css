@@ -57,22 +57,31 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0d1622;
-  --bg-2: #172230;
-  --surface: #202b3a;
+  /*
+   * Night ink. The light theme's ink (brand night #19264c) becomes the ground, lifted and with most of
+   * its colour taken out so large areas stay calm; the light theme's ground (cream) becomes the text.
+   * Not black: a softer ground keeps cream text from glaring. Each step up is one level of elevation.
+   */
+  --bg: #191e2b;
+  --bg-2: #202635;
+  --surface: #293042;
   --ink: var(--brand-cream);
-  --ink-2: #c4cbd1;
-  --ink-3: #9ba9bb;
-  --rule: rgb(244 237 218 / 0.1);
-  --rule-strong: rgb(244 237 218 / 0.26);
-  --river: #8bb4d8;
-  --river-hover: #b6d4ed;
-  --deep: #08101a;
-  --deep-2: #131d2a;
+  --ink-2: #d0cabb;
+  --ink-3: #a9a497;
+  --rule: rgb(244 237 218 / 0.12);
+  --rule-strong: rgb(244 237 218 / 0.28);
+  --river: #99c2ed;
+  --river-hover: #bddbfb;
+  --deep: #0e121d;
+  --deep-2: #151925;
   --on-deep: var(--brand-cream);
-  --on-deep-2: #aab6c8;
+  --on-deep-2: #c3bdb0;
   --river-on-deep: var(--brand-sun);
-  --rule-on-deep: rgb(244 237 218 / 0.1);
+  --rule-on-deep: rgb(244 237 218 / 0.12);
+  /* the Wouri-blue fields after dark */
+  --field-1: #223e61;
+  --field-2: #19314f;
+  --field-3: #132741;
   --taxi: var(--brand-sun);
   --taxi-hover: #ffdc73;
   --on-taxi: var(--brand-night);
@@ -81,11 +90,11 @@
   --sticker: #f4efe6;
   --mark-globe: var(--brand-sun);
   --shadow: 0 1px 0 rgb(255 255 255 / 0.04), 0 24px 48px -28px rgb(0 0 0 / 0.8);
-  /* sun fields after dark: warm charcoal lit by a low sun, instead of a muddy yellow-brown */
-  --sun-night: #1f1b15;
+  /* sun fields after dark: the same ink, one step raised, with a low sun in the corner. No brown. */
+  --sun-night: #242b3c;
   --sun-glow:
-    radial-gradient(ellipse 70% 80% at 8% 0%, rgb(243 200 87 / 0.1), transparent 70%),
-    radial-gradient(ellipse 50% 60% at 100% 100%, rgb(243 200 87 / 0.05), transparent 70%);
+    radial-gradient(ellipse 60% 90% at 0% 0%, rgb(243 200 87 / 0.11), transparent 70%),
+    radial-gradient(ellipse 45% 70% at 100% 100%, rgb(243 200 87 / 0.05), transparent 70%);
 }
 
 *,
@@ -103,6 +112,13 @@ html {
 html[lang='fr'] [data-l='en'],
 html:not([lang='fr']) [data-l='fr'] {
   display: none !important;
+}
+
+/* phones read the opening of long copy; the rest is for wider screens (components/T.tsx Brief) */
+@media (max-width: 600px) {
+  .wide-only {
+    display: none !important;
+  }
 }
 
 /* a page's style scope (components/ui.tsx PageScope): matched by selectors, invisible to layout */
@@ -401,17 +417,17 @@ button {
 }
 
 :root[data-theme='dark'] .btn--blue {
-  background: #9dc6eb;
+  background: var(--river);
   color: var(--brand-night);
 }
 
 :root[data-theme='dark'] .btn--blue:hover {
-  background: #b7d9f7;
+  background: var(--river-hover);
 }
 
 :root[data-theme='dark'] body {
   background:
-    radial-gradient(1200px 700px at 78% -10%, rgb(47 125 176 / 0.16), transparent 70%),
+    radial-gradient(1200px 700px at 78% -10%, rgb(70 120 190 / 0.1), transparent 70%),
     var(--bg);
 }
 

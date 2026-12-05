@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 import { DICT, LangSwitch, useLang, useTr } from '../lib/i18n';
-import { LINKS, NAV, SITE, SOCIAL } from '../lib/site';
+import { LINKS, NAV, SITE, SOCIAL, UPDATES_SUBJECT } from '../lib/site';
 import Image from 'next/image';
 import { Arrow } from './Mark';
 import { T } from './T';
@@ -109,9 +109,9 @@ export default function Header() {
 
           <div className="bar__end">
             <Prefs className="bar__prefs" />
-            <Link className="btn btn--blue bar__cta" href="/#updates">
+            <a className="btn btn--blue bar__cta" href={LINKS.mail(UPDATES_SUBJECT)}>
               <T en={DICT.en.getUpdates} fr={DICT.fr.getUpdates} /> <Arrow dir="out" />
-            </Link>
+            </a>
             <button
               ref={button}
               type="button"
@@ -149,9 +149,9 @@ export default function Header() {
               ))}
             </ul>
             <div className="menu__foot">
-              <Link className="btn btn--blue" href="/#updates">
+              <a className="btn btn--blue" href={LINKS.mail(UPDATES_SUBJECT)}>
                 <T en={DICT.en.getUpdates} fr={DICT.fr.getUpdates} /> <Arrow dir="out" />
-              </Link>
+              </a>
               <Prefs className="menu__prefs" />
               <p className="eyebrow"><T en={DICT.en.pastEdition} fr={DICT.fr.pastEdition} /></p>
               <a className="link" href={LINKS.past2026} target="_blank" rel="noreferrer">

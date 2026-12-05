@@ -24,3 +24,23 @@ export function T({ en, fr, v }: { en?: ReactNode; fr?: ReactNode; v?: string | 
     </>
   );
 }
+
+/**
+ * Long copy for wide screens, its opening for phones: the first `keep` sentences always show and the
+ * rest is hidden at phone width (`.wide-only` in globals.css). One text, so the two never drift apart.
+ */
+export function Brief({ v, keep = 1 }: { v: L; keep?: number }) {
+  const cut = (text: string) => {
+    const parts = text.split(/(?<=[.!?])\s+/);
+    const head = parts.slice(0, keep).join(' ');
+    const rest = parts.slice(keep).join(' ');
+    return rest ? (
+      <>
+        {head} <span className="wide-only">{rest}</span>
+      </>
+    ) : (
+      head
+    );
+  };
+  return <T en={cut(v.en)} fr={cut(v.fr)} />;
+}

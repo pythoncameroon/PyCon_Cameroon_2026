@@ -2,7 +2,7 @@ import ProgrammeSchedule from '../../components/ProgrammeSchedule';
 import Link from 'next/link';
 import { Arrow } from '../../components/Mark';
 import { EDITION_2026, PHOTOS } from '../../content/edition2026';
-import { SITE, STATUS } from '../../lib/site';
+import { SITE, STATUS, LINKS, UPDATES_SUBJECT } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
 import { Figure, Head, PageIntro, PageScope } from '../../components/ui';
 import './agenda.css';
@@ -103,9 +103,9 @@ function ProgrammeSoon() {
               ))}
             </ol>
             <div className="actions soon-actions">
-              <Link className="btn btn--taxi" href="/#updates">
+              <a className="btn btn--taxi" href={LINKS.mail(UPDATES_SUBJECT)}>
                 <T en="Sign up for updates" fr="Inscris-toi pour être prévenu" /> <Arrow />
-              </Link>
+              </a>
               <Link className="link" href="/speakers#cfp">
                 <T en="How to propose a talk" fr="Comment proposer une conférence" /> <Arrow />
               </Link>

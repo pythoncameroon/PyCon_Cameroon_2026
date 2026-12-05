@@ -178,13 +178,13 @@ export const SPONSORS_2026: Tier[] = [
 ];
 
 export const PARTNERS_2026 = [
-  { name: 'Django Cameroon', url: 'https://djangocameroon.org/' },
-  { name: 'AWS User Group Douala', url: 'https://dla.awscmr.com/' },
-  { name: 'Angular Cameroon', url: 'https://ngcameroon.org/' },
-  { name: 'GDG Yaoundé', url: 'https://gdg.community.dev/gdg-yaounde' },
-  { name: 'Microsoft User Group Cameroon', url: 'https://t.me/+uOFiAi93Sr42Nzhk' },
-  { name: 'Onyani', url: 'https://onyani.com/' },
-  { name: 'Reckot', url: 'https://reckot.com/' },
+  { name: 'Django Cameroon', logo: '/partners/django-cameroon.webp', url: 'https://djangocameroon.org/' },
+  { name: 'AWS User Group Douala', logo: '/partners/aws-user-group-douala.webp', url: 'https://dla.awscmr.com/' },
+  { name: 'Angular Cameroon', logo: '/partners/angular-cameroon.webp', url: 'https://ngcameroon.org/' },
+  { name: 'GDG Yaoundé', logo: '/partners/gdg-yaounde.webp', url: 'https://gdg.community.dev/gdg-yaounde' },
+  { name: 'Microsoft User Group Cameroon', logo: '/partners/microsoft-user-group-cameroon.webp', url: 'https://t.me/+uOFiAi93Sr42Nzhk' },
+  { name: 'Onyani', logo: '/partners/onyani.webp', url: 'https://onyani.com/' },
+  { name: 'Reckot', logo: '/partners/reckot.webp', url: 'https://reckot.com/' },
 ];
 
 // Portraits and titles are from the official PyCon Cameroon 2026 About page.

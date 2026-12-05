@@ -2,17 +2,16 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Arrow } from '../../components/Mark';
 import type { ReactNode } from 'react';
-import { DAYS, duration, type Kind, type Session } from '../../content/schedule2026';
-import { speakerPhoto } from '../../content/speakers2026';
 import { pageMetadata } from '../../lib/seo';
+import { SITE, LINKS, UPDATES_SUBJECT } from '../../lib/site';
 import UbuConHero from './UbuConHero';
 import { PageScope } from '../../components/ui';
 import { T, type L } from '../../components/T';
 import './ubucon.css';
 
 export const metadata = pageMetadata({
-  title: 'UbuCon Cameroon 2026 | PyCon Cameroon',
-  description: 'Discover UbuCon Cameroon 2026, co-organized with PyCon Cameroon: a celebration of Ubuntu, open source, Linux, cloud, packaging and IoT.',
+  title: 'UbuCon Cameroon 2027 | PyCon Cameroon',
+  description: 'UbuCon Cameroon returns in 2027 in Douala, co-organized with PyCon Cameroon: a celebration of Ubuntu and open source. Themes and programme are announced after the call for proposals.',
   path: '/ubucon',
   absoluteTitle: true,
 });
@@ -75,8 +74,6 @@ const stats: { value: string; label: L }[] = [
   { value: '100%', label: { en: 'Open source', fr: 'Open source' } },
 ];
 
-const KIND_FR: Record<Kind, string> = { talk: 'conférence', workshop: 'atelier', keynote: 'keynote', panel: 'panel', lightning: 'lightning talk' };
-
 /**
  * Like T, but the language wrappers are <bdi>, not <span>: rules such as `.ubu-section-head h2 span`
  * (the accent word) and `.ubu-day-banner > div span` would otherwise style the wrappers too.
@@ -88,81 +85,6 @@ function Tb({ en, fr }: { en: ReactNode; fr: ReactNode }) {
       <bdi data-l="fr" lang="fr">{fr}</bdi>
     </>
   );
-}
-
-const ubuntuDay = DAYS.find((day) => day.id === 'day-2');
-
-function Speaker({ name }: { name: string }) {
-  const portrait = speakerPhoto(name);
-  return (
-    <span className="ubu-speaker">
-      {portrait ? (
-        <Image src={portrait} alt="" width={30} height={30} className="ubu-speaker__photo" />
-      ) : (
-        <span className="ubu-speaker__initial" aria-hidden="true">{name.charAt(0)}</span>
-      )}
-      <span>{name}</span>
-    </span>
-  );
-}
-
-function SessionCard({ session }: { session: Session }) {
-  const speakers = session.speakers ?? (session.speaker ? [session.speaker] : []);
-  return (
-    <article className="ubu-session">
-      <div className="ubu-session__head">
-        <span className={`ubu-session__type ubu-session__type--${session.kind}`}><T en={session.kind} fr={KIND_FR[session.kind]} /></span>
-        <span className="ubu-session__time">{session.start}–{session.end}</span>
-      </div>
-      <h3>{session.title}</h3>
-      {session.description && <p className="ubu-session__description"><T en={session.description} fr={session.descriptionFr ?? session.description} /></p>}
-      <div className="ubu-session__foot">
-        {speakers.length > 0 && (
-          <div className="ubu-session__speakers" aria-label={speakers.length > 1 ? 'Speakers' : 'Speaker'}>
-            {speakers.map((name) => <Speaker key={name} name={name} />)}
-          </div>
-        )}
-        <div className="ubu-session__facts">
-          {session.room && <span className="ubu-session__fact"><HallIcon /><T en={`${session.room} Hall`} fr={`Salle ${session.room}`} /></span>}
-          {session.lang && <span className="ubu-session__fact"><LanguageIcon />{session.lang}</span>}
-          {session.start && session.end && <span className="ubu-session__fact"><ClockIcon />{duration(session.start, session.end)}</span>}
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function HallIcon() {
-  return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16.5V8l7-4.5L17 8v8.5M6 16.5v-5h8v5M8.5 8.5h.01M11.5 8.5h.01" /></svg>;
-}
-
-function LanguageIcon() {
-  return <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M3 8.5h11M8.5 3c1.5 1.5 2.1 3.3 2.1 5.5s-.6 4-2.1 5.5M13 13l4 4m0-4-4 4" /></svg>;
-}
-
-function ClockIcon() {
-  return <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6v4l2.7 1.7" /></svg>;
-}
-
-function CoffeeIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h12v5.5A4.5 4.5 0 0 1 12.5 19h-3A4.5 4.5 0 0 1 5 14.5V9Zm12 1h1.5a2.5 2.5 0 0 1 0 5H17M8 5c0-1 1-1 1-2m3 2c0-1 1-1 1-2m3 2c0-1 1-1 1-2" /></svg>;
-}
-
-function BreakIcon({ label }: { label: string }) {
-  const lower = label.toLowerCase();
-  if (lower.includes('lunch')) {
-    return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7m-3-7v4a3 3 0 0 0 6 0V3m-3 7v11m10-18v18m0-18c4 3 4 8 0 10" /></svg>;
-  }
-  if (lower.includes('social') || lower.includes('community games')) {
-    return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0m1-4a4 4 0 0 1 5 4" /></svg>;
-  }
-  if (lower.includes('end of day')) {
-    return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3m1 1h11l-2.5 4L18 12H7" /></svg>;
-  }
-  if (lower.includes('registration')) {
-    return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2" /><path d="M9 8h6m-6 4h6m-6 4h3" /></svg>;
-  }
-  return <CoffeeIcon />;
 }
 
 export default function UbuConPage() {
@@ -232,10 +154,10 @@ export default function UbuConPage() {
           <div className="wrap">
             <header className="ubu-section-head" data-reveal>
               <div>
-                <p className="ubu-eyebrow"><T en="Ideas built in the open" fr="Des idées construites au grand jour" /></p>
-                <h2 id="ubu-topics-title"><Tb en={<>UbuCon <span>topics</span></>} fr={<>Les <span>thèmes</span> UbuCon</>} /></h2>
+                <p className="ubu-eyebrow"><T en="From the first gathering · 2026" fr="Depuis le premier rassemblement · 2026" /></p>
+                <h2 id="ubu-topics-title"><Tb en={<>What we <span>explored</span></>} fr={<>Ce que nous avons <span>exploré</span></>} /></h2>
               </div>
-              <p><T en="What you can expect at the UbuCon community gathering." fr="Ce qui t’attend au rassemblement communautaire UbuCon." /></p>
+              <p><T en="The subjects of the 2026 gathering. The 2027 themes are announced with the call for proposals." fr="Les sujets du rassemblement 2026. Les thèmes 2027 seront annoncés avec l’appel à propositions." /></p>
             </header>
             <div className="ubu-topics__grid" data-stagger>
               {topics.map((topic, index) => (
@@ -277,40 +199,28 @@ export default function UbuConPage() {
           <div className="wrap">
             <header className="ubu-section-head ubu-section-head--schedule" data-reveal>
               <div>
-                <p className="ubu-eyebrow"><T en="Friday · September 18, 2026" fr="vendredi · 18 septembre 2026" /></p>
-                <h2 id="ubu-schedule-title"><Tb en={<>UbuCon <span>schedule</span></>} fr={<>Le <span>programme</span> UbuCon</>} /></h2>
+                <p className="ubu-eyebrow">Douala · {SITE.year}</p>
+                <h2 id="ubu-schedule-title"><Tb en={<>The programme is <span>coming soon</span></>} fr={<>Le programme <span>arrive bientôt</span></>} /></h2>
               </div>
-              <p><T en="One day to build, share, and learn together." fr="Une journée pour construire, partager et apprendre ensemble." /></p>
+              <p>
+                <T
+                  en={`The ${SITE.year} UbuCon themes and sessions are chosen through the call for proposals and published here once they are set.`}
+                  fr={`Les thèmes et les sessions UbuCon ${SITE.year} sont choisis via l’appel à propositions et publiés ici dès qu’ils sont fixés.`}
+                />
+              </p>
             </header>
             <div className="ubu-day-banner" data-reveal>
               <span className="ubu-day-banner__icon"><Image src="/partners/ubucon-cameroon.webp" alt="" width={34} height={34} /></span>
               <div>
-                <strong><Tb en="UbuCon Cameroon Day" fr="Journée UbuCon Cameroon" /></strong>
-                <span><T en="Friday, September 18 · Co-organized with PyCon Cameroon" fr="vendredi 18 septembre · Co-organisé avec PyCon Cameroon" /></span>
+                <strong><Tb en={`UbuCon Cameroon ${SITE.year}`} fr={`UbuCon Cameroon ${SITE.year}`} /></strong>
+                <span><T en="Douala · Co-organized with PyCon Cameroon · Date to be announced" fr="Douala · Co-organisé avec PyCon Cameroon · Date à annoncer" /></span>
               </div>
-              <span className="ubu-day-banner__tag ubu-mono"><T en="DAY 02" fr="JOUR 02" /></span>
+              <span className="ubu-day-banner__tag ubu-mono">{SITE.year}</span>
             </div>
-            <p className="ubu-schedule__note">
-              <T
-                en="Each session shows its start time, end time and duration. A 5-minute transition is scheduled between two presentations."
-                fr="Chaque session indique son heure de début, son heure de fin et sa durée. Une transition de 5 minutes est prévue entre deux présentations."
-              />
+            <p className="ubu-soon-actions">
+              <a className="ubu-join__button" href={LINKS.mail(UPDATES_SUBJECT)}><T en="Tell me when it is published" fr="Me prévenir à la publication" /> <Arrow /></a>
+              <Link className="ubu-world__link ubu-soon-actions__past" href="/report/2026"><T en="See the 2026 UbuCon day" fr="Voir la journée UbuCon 2026" /> <Arrow /></Link>
             </p>
-            <ol className="ubu-schedule__list">
-              {ubuntuDay?.slots.map((slot, index) => slot.type === 'break' ? (
-                <li className="ubu-break" key={`break-${index}`}>
-                  <time>{slot.start}{slot.end ? ` – ${slot.end}` : ''}</time>
-                  <span className="ubu-break__icon"><BreakIcon label={slot.label} /></span>
-                  <span className="ubu-break__label"><T en={slot.label} fr={slot.labelFr ?? slot.label} /></span>
-                  <span className="ubu-break__line" />
-                </li>
-              ) : slot.sessions.map((session) => (
-                <li className="ubu-schedule__row" key={`${session.start}-${session.title}`}>
-                  <time className="ubu-schedule__rail">{session.start}</time>
-                  <SessionCard session={session} />
-                </li>
-              )))}
-            </ol>
           </div>
         </section>
 

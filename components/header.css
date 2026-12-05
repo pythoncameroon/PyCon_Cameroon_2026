@@ -10,14 +10,71 @@
     box-shadow 0.3s var(--ease);
 }
 
-/* once the page scrolls under it, the bar becomes a solid surface with a soft edge */
+/*
+ * Once the page scrolls under it, the bar lets go of the edges and floats: a rounded sheet of the
+ * page's own surface, slightly see-through, with the content blurred behind it. The sheet is drawn
+ * behind the row (::before), so nothing in the row moves sideways when it appears.
+ */
 .bar[data-stuck] {
-  background: var(--surface);
-  box-shadow: 0 1px 0 var(--rule), 0 10px 30px -22px rgb(20 46 59 / 0.35);
+  background: transparent;
 }
 
-:root[data-theme='dark'] .bar[data-stuck] {
-  box-shadow: 0 1px 0 var(--rule), 0 12px 32px -20px rgb(0 0 0 / 0.7);
+.bar__in {
+  position: relative;
+  isolation: isolate;
+}
+
+.bar__in::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 8px max(8px, calc(var(--gutter) - 22px));
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 2px 6px -2px rgb(25 38 76 / 0.12),
+    0 18px 36px -20px rgb(25 38 76 / 0.38);
+  opacity: 0;
+  transform: scale(0.985);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.45s var(--ease);
+  pointer-events: none;
+}
+
+.bar[data-stuck] .bar__in::before {
+  opacity: 1;
+  transform: none;
+}
+
+:root[data-theme='dark'] .bar__in::before {
+  border-color: rgb(244 237 218 / 0.13);
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 2px 6px -2px rgb(0 0 0 / 0.4),
+    0 20px 40px -20px rgb(0 0 0 / 0.75);
+}
+
+/* browsers that cannot blur get a solid sheet, so the links stay readable over photos */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bar__in::before,
+  :root[data-theme='dark'] .bar__in::before {
+    background: var(--surface);
+  }
+}
+
+/* the open phone menu is a full page: the bar goes back to a plain solid strip above it */
+.bar[data-open] {
+  background: var(--bg);
+}
+
+.bar[data-open] .bar__in::before {
+  opacity: 0;
 }
 
 /* the hairline sits inside the frame, as in the design */
@@ -70,8 +127,8 @@
 }
 
 .bar[data-stuck] .brand__mark {
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
 }
 
 .brand:hover .brand__mark {
@@ -126,10 +183,11 @@
   background: color-mix(in srgb, var(--river) 9%, transparent);
 }
 
-/* the current page: Python blue with a short yellow stroke under it */
+/* the current page: full ink on a faint pill, with a short yellow stroke under it */
 .nav a[aria-current='page'] {
-  color: var(--river);
+  color: var(--ink);
   font-weight: 600;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
 
 .nav a::after {
@@ -186,12 +244,50 @@
   gap: 10px;
 }
 
-.bar__cta {
-  min-height: 48px;
-  padding: 0 22px;
+/* The bar's one action is solid ink, like the language thumb beside it: strong, but it leaves the
+   sun yellow to the page's own main button. */
+:root .bar .btn.bar__cta,
+:root .menu__foot .btn.btn--blue {
+  min-height: 46px;
+  padding: 0 20px 0 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
   font-family: var(--font-inter);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
+  box-shadow:
+    0 1px 1px rgb(10 20 40 / 0.14),
+    0 8px 18px -10px rgb(10 20 40 / 0.55);
+}
+
+:root .bar .btn.bar__cta:hover,
+:root .menu__foot .btn.btn--blue:hover {
+  background: color-mix(in srgb, var(--ink) 86%, var(--river));
+  color: var(--bg);
+}
+
+:root .bar .btn.bar__cta:active {
+  transform: scale(0.97);
+}
+
+.bar[data-stuck] .prefs {
+  --prefs-in: 36px;
+  height: 44px;
+}
+
+:root .bar[data-stuck] .btn.bar__cta {
+  min-height: 44px;
+}
+
+.bar[data-stuck] .menu-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+}
+
+.bar[data-stuck] .menu-btn__lines {
+  top: 20px;
 }
 
 .menu-btn {
@@ -337,8 +433,10 @@
   color: var(--ink-2);
 }
 
-:root.menu-open,
-:root.menu-open body {
+/* Lock the page behind the open menu on the root only. Locking <body> as well turns it into its own
+   scroll box, which un-sticks the bar: after any scrolling it jumped back to the top of the document,
+   out of view, and took the menu with it. */
+:root.menu-open {
   overflow: hidden;
 }
 
@@ -375,10 +473,14 @@
   .brand {
     gap: 10px;
   }
-  .brand__mark,
-  .bar[data-stuck] .brand__mark {
+  .brand__mark {
     width: 46px;
     height: 46px;
+  }
+
+  .bar[data-stuck] .brand__mark {
+    width: 40px;
+    height: 40px;
   }
   .brand__name {
     font-size: 20px;
@@ -579,5 +681,62 @@
   .theme__rays {
     transition-duration: 0ms;
     transition-delay: 0ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar__in::before {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ——— arrival ———
+ * The bar drops in once when the site loads. The phone menu unfolds from the bar: the sheet settles,
+ * then its links rise one after another. Closing is immediate, so going back to the page never waits.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    animation: bar-in 620ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .menu:not([hidden]) {
+    animation: menu-in 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .menu:not([hidden]) .menu__list > li,
+  .menu:not([hidden]) .menu__foot {
+    animation: menu-item-in 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .menu__list > li:nth-child(1) { animation-delay: 40ms; }
+  .menu__list > li:nth-child(2) { animation-delay: 75ms; }
+  .menu__list > li:nth-child(3) { animation-delay: 110ms; }
+  .menu__list > li:nth-child(4) { animation-delay: 145ms; }
+  .menu__list > li:nth-child(5) { animation-delay: 180ms; }
+  .menu__list > li:nth-child(6) { animation-delay: 215ms; }
+  .menu__list > li:nth-child(7) { animation-delay: 250ms; }
+  .menu__list > li:nth-child(8) { animation-delay: 285ms; }
+  .menu:not([hidden]) .menu__foot { animation-delay: 320ms; }
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
 }

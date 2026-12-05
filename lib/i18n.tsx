@@ -1,6 +1,8 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 /**
  * English / French for the shared chrome (header, menu) and the home hero.
@@ -78,16 +80,57 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     if (ready) document.documentElement.lang = lang;
   }, [lang, ready]);
 
+  const current = useRef<Lang>(lang);
+  current.current = lang;
+
   const setLang = useCallback((l: Lang) => {
-    setLangState(l);
+    if (l === current.current) return;
     try {
       localStorage.setItem('pycon:lang', l);
     } catch {
       // the switch still works for this visit
     }
+    // French runs longer than English, so every section changes height. Without care the visitor lands
+    // in another part of the page and the pinned sections keep their old measurements.
+    const apply = () => {
+      const restore = holdPlace();
+      flushSync(() => setLangState(l));
+      document.documentElement.lang = l;
+      ScrollTrigger.refresh();
+      restore();
+      window.dispatchEvent(new Event('pycon:lang'));
+    };
+    const doc = document as Document & { startViewTransition?: (update: () => void) => unknown };
+    if (doc.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) doc.startViewTransition(apply);
+    else apply();
   }, []);
 
   return <LangContext.Provider value={{ lang, setLang, t: DICT[lang] }}>{children}</LangContext.Provider>;
+}
+
+/**
+ * Remembers the first piece of content in view and where it sits. The returned function scrolls the
+ * page so that same piece is back in the same spot once the text has changed length.
+ */
+function holdPlace(): () => void {
+  if (window.scrollY < 8) return () => {};
+  const line = 96; // just under the fixed header
+  let el: Element | null = null;
+  let top = 0;
+  for (const c of document.querySelectorAll('main :is(h1, h2, h3, h4, p, li, dt, summary, figure, img)')) {
+    const r = c.getBoundingClientRect();
+    if (r.height > 0 && r.bottom > line) {
+      // a pinned section does not move with the scroll; its spacer does
+      el = c.closest('.pin-spacer') ?? c;
+      top = el.getBoundingClientRect().top;
+      break;
+    }
+  }
+  return () => {
+    if (!el || !el.isConnected) return;
+    const shift = el.getBoundingClientRect().top - top;
+    if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' });
+  };
 }
 
 export const useLang = () => useContext(LangContext);

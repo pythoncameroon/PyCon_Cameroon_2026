@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Arrow } from '../../components/Mark';
 import { Figure, Head, PageIntro, PageScope } from '../../components/ui';
 import { PHOTOS } from '../../content/edition2026';
-import { LINKS, SITE, STATUS } from '../../lib/site';
+import { LINKS, SITE, STATUS, UPDATES_SUBJECT } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
 import '../pages.css';
 import { T } from '../../components/T';
@@ -81,9 +81,9 @@ export default function SpeakersPage() {
               <a className="btn btn--taxi" href={LINKS.mail('Tell me when the PyCon Cameroon 2027 CFP opens')}>
                 <T en="Tell me when it opens" fr="Préviens-moi à l’ouverture" /> <Arrow />
               </a>
-              <Link className="link" href="/#updates">
+              <a className="link" href={LINKS.mail(UPDATES_SUBJECT)}>
                 <T en="Follow the community channels" fr="Suis les canaux de la communauté" /> <Arrow />
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -108,9 +108,9 @@ export default function SpeakersPage() {
             />
           </p>
           <div className="actions soon-actions">
-            <Link className="btn btn--taxi" href="/#updates">
+            <a className="btn btn--taxi" href={LINKS.mail(UPDATES_SUBJECT)}>
               <T en="Sign up for updates" fr="Inscris-toi pour être prévenu" /> <Arrow />
-            </Link>
+            </a>
           </div>
           <aside className="sp-cfp-cta" aria-labelledby="sp-cfp-cta-title" data-reveal>
             <div className="sp-cfp-cta__copy">

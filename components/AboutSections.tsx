@@ -170,11 +170,17 @@ export default function AboutSections() {
               A community to <span>grow with.</span>
             </h2>
             <h2 data-l="fr" lang="fr">
-              Un lieu pour <span>apprendre.</span>
+              Un lieu pour
               <br />
-              Une raison de <span>construire.</span>
+              <span>apprendre.</span>
               <br />
-              Une communauté avec qui <span>grandir.</span>
+              Une raison de
+              <br />
+              <span>construire.</span>
+              <br />
+              Une communauté
+              <br />
+              <span>où grandir.</span>
             </h2>
             <svg className={styles.missionThread} viewBox="0 0 600 72" fill="none" aria-hidden="true">
               <path d="M2 36h111c35 0 35-28 70-28s35 56 70 56 35-56 70-56 35 56 70 56 35-28 70-28h135" />

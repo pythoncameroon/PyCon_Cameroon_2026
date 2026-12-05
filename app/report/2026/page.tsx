@@ -5,7 +5,8 @@ import { ReportBars } from '../../../components/ReportBars';
 import { Figure, Head, PageIntro, PageScope } from '../../../components/ui';
 import { EDITION_2026, FORMATS_2026, KEYNOTES_2026, LANGUAGES_2026, PARTNERS_2026, PHOTOS, RECAP_DAYS, RECAP_MOMENTS, SPONSORS_2026, STATS_2026 } from '../../../content/edition2026';
 import { DAYS, dateFr, type Kind, type Session } from '../../../content/schedule2026';
-import { SPEAKERS, TOPICS, TOPIC_LABELS, speakerPhoto } from '../../../content/speakers2026';
+import { SPEAKERS, TOPICS, TOPIC_LABELS, nameKey, speakerPhoto } from '../../../content/speakers2026';
+import SpeakerWall, { type SpeakerEntry } from '../../../components/SpeakerWall';
 import { LINKS } from '../../../lib/site';
 import { pageMetadata } from '../../../lib/seo';
 import '../../pages.css';
@@ -55,6 +56,37 @@ const TOPIC_COUNTS = TOPICS.map((topic) => ({ label: TOPIC_LABELS[topic], value:
 
 /** Text cut short in the source ends in '…': the page only prints what is complete. */
 const whole = (text: string) => (text.trim().endsWith('…') ? '' : text);
+
+/** Each speaker with every session they gave, found in the schedule by name, for the detail sheet. */
+const SPEAKER_ENTRIES: SpeakerEntry[] = SPEAKERS.map((speaker) => {
+  const key = nameKey(speaker.name);
+  const mine = (s: Session) =>
+    [s.speaker, ...(s.speakers ?? [])].some((n) => {
+      const k = n ? nameKey(n) : '';
+      return k !== '' && (k === key || k.startsWith(key) || key.startsWith(k));
+    });
+  const sessions = DAYS.flatMap((day) =>
+    sessionsOf(day.id)
+      .filter(mine)
+      .map((s) => ({
+        title: s.title,
+        kind: KIND[s.kind].one,
+        day: { en: `${day.label} · ${day.date.replace(/, \d{4}$/, '')}`, fr: `${day.labelFr ?? day.label} · ${dateFr(day.date).replace(/ \d{4}$/, '')}` },
+        time: [s.start, s.end].filter(Boolean).join(' – '),
+        room: s.room,
+        lang: s.lang,
+        description: s.description ? { en: s.description, fr: s.descriptionFr ?? s.description } : undefined,
+      })),
+  );
+  return {
+    name: speaker.name,
+    photo: speakerPhoto(speaker.name),
+    role: whole(speaker.role),
+    talk: whole(speaker.talk) || sessions[0]?.title || '',
+    topics: speaker.topics.map((t) => TOPIC_LABELS[t]),
+    sessions,
+  };
+});
 
 const SUPPORTERS = SPONSORS_2026.flatMap((tier) => tier.sponsors).length;
 
@@ -209,26 +241,7 @@ export default function Report2026Page() {
               </a>
             }
           />
-          <ul className="report-speakers__list">
-            {SPEAKERS.map((speaker) => {
-              const photo = speakerPhoto(speaker.name);
-              const talk = whole(speaker.talk);
-              return (
-                <li key={speaker.name}>
-                  {photo ? (
-                    <Image src={photo} alt="" width={144} height={144} sizes="72px" />
-                  ) : (
-                    <span className="report-speakers__blank" aria-hidden="true">{speaker.name.charAt(0)}</span>
-                  )}
-                  <div>
-                    <h3 className="report-speakers__name">{speaker.name}</h3>
-                    {talk && <p className="report-speakers__talk">{talk}</p>}
-                    <p className="report-speakers__topic"><T v={TOPIC_LABELS[speaker.topics[0]]} /></p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <SpeakerWall speakers={SPEAKER_ENTRIES} />
         </div>
       </section>
 
@@ -283,36 +296,43 @@ export default function Report2026Page() {
               </Link>
             }
           />
-          <div className="report-backers__columns">
-            <div>
-              <h3 className="h3"><T en={`${SUPPORTERS} sponsors`} fr={`${SUPPORTERS} sponsors`} /></h3>
-              <dl className="report-backers__tiers">
-                {SPONSORS_2026.map((tier) => (
-                  <div key={tier.tier.en}>
-                    <dt><T v={tier.tier} /></dt>
-                    <dd>
-                      {tier.sponsors.map((sponsor) => (
-                        <a key={sponsor.name} href={sponsor.url} target="_blank" rel="noreferrer">{sponsor.name}</a>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div>
-              <h3 className="h3"><T en={`${PARTNERS_2026.length} community partners`} fr={`${PARTNERS_2026.length} partenaires communautaires`} /></h3>
-              <ul className="report-backers__partners">
-                {PARTNERS_2026.map((partner) => (
-                  <li key={partner.name}><a href={partner.url} target="_blank" rel="noreferrer">{partner.name}</a></li>
-                ))}
-              </ul>
-              <p className="muted report-backers__team">
-                <T
-                  en={<>Organised by volunteers from Python Cameroon. <Link className="link" href="/about#team">Meet the team</Link></>}
-                  fr={<>Organisé par des bénévoles de Python Cameroon. <Link className="link" href="/about#team">Découvre l’équipe</Link></>}
-                />
-              </p>
-            </div>
+          <div className="backers">
+            <h3 className="backers__count"><T en={`${SUPPORTERS} sponsors`} fr={`${SUPPORTERS} sponsors`} /></h3>
+            {SPONSORS_2026.map((tier, i) => (
+              <div className={`backers__tier${i === 0 ? ' backers__tier--lead' : ''}`} key={tier.tier.en}>
+                <p className="backers__label mono"><T v={tier.tier} /></p>
+                <ul className="backers__logos">
+                  {tier.sponsors.map((sponsor) => (
+                    <li key={sponsor.name}>
+                      <a className={`backer${sponsor.lockup ? ' backer--lockup' : ''}`} href={sponsor.url} target="_blank" rel="noreferrer" aria-label={sponsor.name}>
+                        {sponsor.logo && <Image src={sponsor.logo} alt="" width={sponsor.lockup ? 300 : 88} height={sponsor.lockup ? 90 : 88} unoptimized />}
+                        {!sponsor.lockup && <span>{sponsor.name}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            <h3 className="backers__count backers__count--partners">
+              <T en={`${PARTNERS_2026.length} community partners`} fr={`${PARTNERS_2026.length} partenaires communautaires`} />
+            </h3>
+            <ul className="backers__partners">
+              {PARTNERS_2026.map((partner) => (
+                <li key={partner.name}>
+                  <a className="backer backer--partner" href={partner.url} target="_blank" rel="noreferrer">
+                    <Image src={partner.logo} alt="" width={88} height={88} />
+                    <span>{partner.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="muted report-backers__team">
+              <T
+                en={<>Organised by volunteers from Python Cameroon. <Link className="link" href="/about#team">Meet the team</Link></>}
+                fr={<>Organisé par des bénévoles de Python Cameroon. <Link className="link" href="/about#team">Découvre l’équipe</Link></>}
+              />
+            </p>
           </div>
         </div>
       </section>
