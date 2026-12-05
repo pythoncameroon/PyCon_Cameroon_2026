@@ -3440,13 +3440,11 @@
   position: relative;
   padding: clamp(24px, 3.6vw, 44px);
   border: 1px solid var(--rule);
-  border-left: 4px solid var(--brand-sun);
   background: color-mix(in srgb, var(--bg) 78%, transparent);
 }
 
 :where([data-page~='inner']) .guide__sec--tickets {
   border: 0;
-  border-left: 6px solid var(--brand-sun);
   background: var(--brand-night);
   color: var(--brand-cream);
   --ink: var(--brand-cream);

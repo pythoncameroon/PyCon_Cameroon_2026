@@ -3460,6 +3460,16 @@
     scroll-snap-align: start;
   }
 
+  /* with motion on, the row is moved by the page scroll (HomeSections), not swiped */
+  :where([data-page~='home']) .keynotes.is-travelling {
+    overflow-x: clip;
+  }
+
+  :where([data-page~='home']) .keynotes.is-travelling .kps {
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
   :where([data-page~='home']) .kp:nth-child(2),
   :where([data-page~='home']) .kp:nth-child(3) {
     margin-top: 0;

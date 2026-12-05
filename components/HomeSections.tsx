@@ -173,6 +173,21 @@ export default function HomeSections() {
           section.classList.remove('is-swiping');
         };
       });
+
+      // On phones, the keynote row holds still and slides left as the page scrolls, so all three show.
+      mm.add('(max-width: 959px)', () => {
+        const section = q('.keynotes')[0] as HTMLElement | undefined;
+        const row = q('.kps')[0] as HTMLElement | undefined;
+        if (!section || !row) return;
+        section.classList.add('is-travelling');
+        const dist = () => Math.max(0, row.scrollWidth - row.clientWidth);
+        gsap.to(row, {
+          x: () => -dist(),
+          ease: 'none',
+          scrollTrigger: { trigger: row, start: 'center 55%', end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
+        });
+        return () => section.classList.remove('is-travelling');
+      });
     },
     { scope: root },
   );

@@ -80,7 +80,8 @@ export default function Header() {
 
   return (
     <>
-      <header className="bar" data-open={open || undefined} data-stuck={stuck || undefined}>
+      {/* data-lenis-prevent while open: the wheel over the bar no longer scrolls the locked page behind the menu */}
+      <header className="bar" data-open={open || undefined} data-stuck={stuck || undefined} data-lenis-prevent={open || undefined}>
         <div className="wrap bar__in">
           <Link href="/" className="brand" aria-label={tr(`${SITE.name} ${SITE.year}, home`, `${SITE.name} ${SITE.year}, accueil`)}>
             <Image src="/hero/badge.webp" alt="" width={60} height={60} className="brand__mark" priority />

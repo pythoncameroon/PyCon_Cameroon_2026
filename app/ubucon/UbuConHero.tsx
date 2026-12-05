@@ -2,23 +2,19 @@
 
 import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import { useRef } from 'react';
-import type { ReactNode } from 'react';
 import { Arrow } from '../../components/Mark';
+import { T } from '../../components/T';
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-/* Both languages, CSS shows one (components/T.tsx). <bdi>, not <span>: `.ub-hero__secondary span` styles the arrow. */
-function Tb({ en, fr }: { en: ReactNode; fr: ReactNode }) {
-  return (
-    <>
-      <bdi data-l="en" lang="en">{en}</bdi>
-      <bdi data-l="fr" lang="fr">{fr}</bdi>
-    </>
-  );
-}
-
+/*
+ * UbuCon hero: the two-tone title and the facts on the left; on the right the woven statue rises from the
+ * bottom edge in front of one thin ring (Ubuntu's circle of friends), with the UbuCon emblem as a paper sticker.
+ * One opening sequence, then the statue drifts gently with the scroll. Everything is visible without JS.
+ */
 export default function UbuConHero() {
   const root = useRef<HTMLElement>(null);
 
@@ -26,54 +22,79 @@ export default function UbuConHero() {
     () => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const q = gsap.utils.selector(root);
-      const timeline = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.06 });
+      gsap
+        .timeline({ defaults: { ease: 'expo.out' }, delay: 0.05 })
+        .from(q('.ubx-line'), { yPercent: 105, duration: 1.1, stagger: 0.1 }, 0)
+        .fromTo(q('.ubx-ring__circle'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, ease: 'power3.inOut' }, 0.1)
+        .from(q('.ubx-statue'), { yPercent: 8, autoAlpha: 0, duration: 1.5 }, 0.15)
+        .from(q('.ubx-ring__node'), { scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(2)' }, 1.2)
+        .from(q('.ubx-lede, .ubx-meta, .ubx-actions'), { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.45)
+        .from(q('.ubx-emblem'), { y: -36, rotate: 8, autoAlpha: 0, duration: 1, ease: 'back.out(1.5)' }, 0.75);
 
-      timeline
-        .from(q('.ub-hero__statue'), { yPercent: 5, autoAlpha: 0, duration: 1.4 }, 0)
-        .from(q('.ub-hero__title-line'), { yPercent: 110, autoAlpha: 0, duration: 0.95, stagger: 0.12 }, 0.12)
-        .from(q('.ub-hero__lede, .ub-hero__actions'), { y: 18, autoAlpha: 0, duration: 0.72, stagger: 0.09 }, 0.48)
-        .from(q('.ub-hero__seal'), { scale: 0.82, rotate: -8, autoAlpha: 0, duration: 0.95, ease: 'back.out(1.15)' }, 0.34)
-        .from(q('.ub-hero__date-stamp'), { y: -14, rotate: 6, autoAlpha: 0, duration: 0.65 }, 0.72);
+      gsap.to(q('.ubx-statue'), {
+        yPercent: 6,
+        ease: 'none',
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+      });
     },
     { scope: root },
   );
 
   return (
-    <section ref={root} className="ub-hero" aria-labelledby="ubu-title">
-      <div className="ub-hero__frame">
-        <div className="ub-hero__copy">
-          <h1 id="ubu-title" className="ub-hero__title">
-            <span className="ub-hero__title-mask"><span className="ub-hero__title-line">UbuCon</span></span>
-            <span className="ub-hero__title-mask ub-hero__title-mask--second"><span className="ub-hero__title-line">Cameroon<span className="ub-hero__period">.</span></span></span>
+    <section ref={root} className="ubx" aria-labelledby="ubu-title">
+      <div className="ubx__in">
+        <div className="ubx__copy">
+          <h1 id="ubu-title" className="ubx-title">
+            <span className="ubx-mask">
+              <span className="ubx-line">UbuCon</span>
+            </span>
+            <span className="ubx-mask ubx-mask--sun">
+              <span className="ubx-line">
+                Cameroon<span className="ubx-period">.</span>
+              </span>
+            </span>
           </h1>
-          <p className="ub-hero__lede">
-            <Tb
+          <p className="ubx-lede">
+            <T
               en="A celebration of Ubuntu and open source, back in 2027 with PyCon Cameroon in Douala."
               fr="Une célébration d’Ubuntu et de l’open source, de retour en 2027 avec PyCon Cameroon à Douala."
             />
           </p>
-          <div className="ub-hero__actions">
-            <a className="ub-hero__primary" href="#ubu-schedule"><Tb en="2027 programme" fr="Programme 2027" /> <Arrow /></a>
-            <a className="ub-hero__secondary" href="#ubu-about-title"><Tb en="What is UbuCon?" fr="Qu’est-ce qu’UbuCon ?" /> <span aria-hidden="true">↓</span></a>
+          <p className="ubx-meta">
+            Douala
+            <span className="ubx-meta__dot" aria-hidden="true" />
+            2027
+          </p>
+          <div className="ubx-actions">
+            <a className="ubx-btn" href="#ubu-schedule">
+              <T en="2027 programme" fr="Programme 2027" /> <Arrow />
+            </a>
+            <a className="ubx-link" href="#ubu-about-title">
+              <T en="What is UbuCon?" fr="Qu’est-ce qu’UbuCon ?" />
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
           </div>
         </div>
 
-        <div className="ub-hero__stage" aria-hidden="true">
+        <div className="ubx__stage" aria-hidden="true">
+          <svg className="ubx-ring" viewBox="0 0 400 400">
+            <circle className="ubx-ring__circle" cx="200" cy="200" r="190" pathLength={1} />
+            <circle className="ubx-ring__node" cx="365" cy="105" r="9" />
+          </svg>
           <Image
-            className="ub-hero__statue"
+            className="ubx-statue"
             src="/hero/statue-woven.webp"
             alt=""
             width={632}
             height={1514}
             priority
-            sizes="(min-width: 900px) 42vw, 62vw"
+            sizes="(min-width: 960px) 26vw, 46vw"
           />
-          <div className="ub-hero__seal">
-            <span className="ub-hero__seal-frame">
-              <Image src="/partners/ubucon-cameroon.webp" alt="UbuCon Cameroon Ubuntu and Cameroon emblem" width={200} height={201} priority />
-            </span>
-          </div>
-          <span className="ub-hero__date-stamp ubu-mono">DOUALA · 2027</span>
+          <span className="ubx-emblem">
+            <Image src="/partners/ubucon-cameroon.webp" alt="" width={200} height={201} priority />
+          </span>
         </div>
       </div>
     </section>

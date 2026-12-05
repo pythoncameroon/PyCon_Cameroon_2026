@@ -1502,6 +1502,9 @@
 /* Douala: a three-part composition that reuses the statue and the hero's paper stamp. */
 
 :where([data-page~='inner']) .finale {
+  /* the torn bottom edge (::after) is absolutely placed; without this it measured from the page's
+   * first screen and floated over whatever sat there */
+  position: relative;
   margin: 0;
   padding-block: clamp(84px, 10vw, 144px);
   background: #f3c857;
