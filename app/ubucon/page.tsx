@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Arrow } from '../../components/Mark';
 import type { ReactNode } from 'react';
 import { pageMetadata } from '../../lib/seo';
-import { SITE, LINKS, UPDATES_SUBJECT } from '../../lib/site';
+import { SITE, LINKS, UPDATES_SUBJECT, UBUNTU_CM_SOCIAL } from '../../lib/site';
 import UbuConHero from './UbuConHero';
 import { PageScope } from '../../components/ui';
 import { T, type L } from '../../components/T';
@@ -185,6 +185,15 @@ export default function UbuConPage() {
               <a className="ubu-world__link" href="https://ubuntu.com/community" target="_blank" rel="noreferrer">
                 <T en="Explore the Ubuntu community" fr="Explore la communauté Ubuntu" /> <Arrow />
               </a>
+              <p className="ubu-world__local">
+                <T en="Ubuntu Cameroon:" fr="Ubuntu Cameroun :" />{' '}
+                {UBUNTU_CM_SOCIAL.map((link, index) => (
+                  <span key={link.href}>
+                    {index > 0 && ' · '}
+                    <a href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+                  </span>
+                ))}
+              </p>
             </div>
             <div className="ubu-world__word" aria-hidden="true" data-reveal>
               <span>UBUNTU</span>
@@ -213,13 +222,17 @@ export default function UbuConPage() {
               <span className="ubu-day-banner__icon"><Image src="/partners/ubucon-cameroon.webp" alt="" width={34} height={34} /></span>
               <div>
                 <strong><Tb en={`UbuCon Cameroon ${SITE.year}`} fr={`UbuCon Cameroon ${SITE.year}`} /></strong>
-                <span><T en="Douala · Co-organized with PyCon Cameroon · Date to be announced" fr="Douala · Co-organisé avec PyCon Cameroon · Date à annoncer" /></span>
+                <span>
+                  {SITE.dates
+                    ? <T en={`Douala · Co-organized with PyCon Cameroon · ${SITE.dates.label.en}`} fr={`Douala · Co-organisé avec PyCon Cameroon · ${SITE.dates.label.fr}`} />
+                    : <T en="Douala · Co-organized with PyCon Cameroon · Date to be announced" fr="Douala · Co-organisé avec PyCon Cameroon · Date à annoncer" />}
+                </span>
               </div>
               <span className="ubu-day-banner__tag ubu-mono">{SITE.year}</span>
             </div>
             <p className="ubu-soon-actions">
               <a className="ubu-join__button" href={LINKS.mail(UPDATES_SUBJECT)}><T en="Tell me when it is published" fr="Me prévenir à la publication" /> <Arrow /></a>
-              <a className="ubu-world__link ubu-soon-actions__past" href={LINKS.past2026} target="_blank" rel="noreferrer"><T en="See the 2026 edition site" fr="Voir le site de l’édition 2026" /> <Arrow /></a>
+              <a className="ubu-world__link ubu-soon-actions__past" href={LINKS.ubucon2026} target="_blank" rel="noreferrer"><T en="See the UbuCon Cameroon 2026 site" fr="Voir le site d’UbuCon Cameroon 2026" /> <Arrow /></a>
             </p>
           </div>
         </section>
@@ -234,7 +247,7 @@ export default function UbuConPage() {
                 fr="Que tu sois un pro d’Ubuntu ou que tu débutes tout juste avec Linux, il y a une place pour toi dans la communauté."
               />
             </p>
-            <a className="ubu-join__button" href={LINKS.past2026} target="_blank" rel="noreferrer"><T en="See the 2026 edition site" fr="Voir le site de l’édition 2026" /> <Arrow /></a>
+            <a className="ubu-join__button" href={LINKS.ubucon2026} target="_blank" rel="noreferrer"><T en="See the UbuCon Cameroon 2026 site" fr="Voir le site d’UbuCon Cameroon 2026" /> <Arrow /></a>
           </div>
         </section>
       </div>

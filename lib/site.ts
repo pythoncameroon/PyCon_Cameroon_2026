@@ -28,6 +28,8 @@ export const STATUS = {
 
 export const LINKS = {
   past2026: 'https://cm.pycon.org/2026/en/',
+  /** UbuCon Cameroon's own site for the 2026 edition (temporary Vercel host until ubuntu-cm.org DNS is live). */
+  ubucon2026: 'https://ubucon-cameroon-2026.vercel.app/en/',
   report2026: 'https://cm.pycon.org/2026/en/report',
   reportPdfEn: 'https://cm.pycon.org/reports/pycon-cameroon-2026-report-en.pdf',
   reportPdfFr: 'https://cm.pycon.org/reports/pycon-cameroon-2026-report-fr.pdf',
@@ -37,6 +39,14 @@ export const LINKS = {
   psf: 'https://www.python.org/psf-landing/',
   mail: (subject: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`,
 };
+
+/** Ubuntu Cameroon's own channels, shown on the UbuCon page. */
+export const UBUNTU_CM_SOCIAL = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/ubuntu-cameroon/' },
+  { label: 'WhatsApp', href: 'https://chat.whatsapp.com/CUhD5QepU3WCj5RjbxbhiM' },
+  { label: 'Ubuntu Discourse', href: 'https://discourse.ubuntu.com/c/community/circles/ubuntu-cm/424' },
+  { label: 'GitHub', href: 'https://github.com/Ubuntu-Cameroon' },
+];
 
 export const SOCIAL = [
   { label: 'WhatsApp community', short: 'WhatsApp', href: 'https://chat.whatsapp.com/Ckc80ophGEH0NJFmZAzDMr' },
