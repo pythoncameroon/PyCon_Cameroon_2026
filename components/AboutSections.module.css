@@ -389,7 +389,7 @@
 
 .teamList {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: clamp(28px, 4vw, 56px) clamp(18px, 2.6vw, 36px);
   margin-top: clamp(54px, 7vw, 92px);
@@ -399,8 +399,7 @@
   min-width: 0;
 }
 
-.member:nth-child(4n + 2),
-.member:nth-child(4n + 4) {
+.member:nth-child(3n + 2) {
   margin-top: clamp(22px, 3.6vw, 50px);
 }
 
@@ -1089,7 +1088,7 @@
   }
 
   .teamList {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(28px, 4vw, 56px) clamp(18px, 2.6vw, 36px);
   }
 
@@ -1097,8 +1096,7 @@
     margin-top: 0;
   }
 
-  .member:nth-child(4n + 2),
-  .member:nth-child(4n + 4) {
+  .member:nth-child(3n + 2) {
     margin-top: clamp(22px, 3.6vw, 50px);
   }
 

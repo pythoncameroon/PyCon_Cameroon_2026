@@ -192,9 +192,4 @@ export const TEAM = [
   { name: 'Steve Yonkeu', role: { en: 'Lead Python Cameroon', fr: 'Responsable de Python Cameroon' } as L, image: '/about/team-2026/steve-yonkeu.webp', linkedin: 'https://www.linkedin.com/in/yokwejuste' },
   { name: 'Edmond Makolle', role: { en: 'Co-lead · Mentorship and learning', fr: 'Co-responsable · Mentorat et apprentissage' } as L, image: '/about/team-2026/edmond-makolle.webp', linkedin: 'https://www.linkedin.com/in/edmondmakolle' },
   { name: 'Ange Demanou', role: { en: 'Social media manager', fr: 'Responsable des réseaux sociaux' } as L, image: '/about/team-2026/ange-demanou.webp', linkedin: 'https://www.linkedin.com/in/ange-demanou-367466340' },
-  { name: 'Djoko Christian', role: { en: 'Open source coordinator', fr: 'Coordinateur open source' } as L, image: '/about/team-2026/djoko-christian.webp', linkedin: 'https://www.linkedin.com/in/djoko-christian' },
-  { name: 'Abuambou Evodia', role: { en: 'Project coordinator', fr: 'Coordinatrice de projet' } as L, image: '/about/team-2026/abuambou-evodia.webp', linkedin: 'https://www.linkedin.com/in/abuambou-evodia-ruth-6b1b51270' },
-  { name: 'Essi Junior', role: { en: 'UI/UX and graphic designer', fr: 'Designer UI/UX et graphiste' } as L, image: '/about/team-2026/essi-junior.webp', linkedin: 'https://www.linkedin.com/in/essijunior/' },
-  { name: 'Patrick Muluh', role: { en: 'Lead of Canonical User Group Cameroon', fr: 'Responsable du Canonical User Group Cameroon' } as L, image: '/about/team-2026/patrick-muluh.webp', linkedin: 'https://www.linkedin.com/in/imajin14' },
-  { name: 'Emy Njong', role: { en: 'Organizer', fr: 'Organisatrice' } as L, image: '/about/team-2026/emy-njong.webp', linkedin: 'https://www.linkedin.com/in/njong-emy' },
 ];
