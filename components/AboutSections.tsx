@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { UbuntuMark } from './UbuntuMark';
@@ -55,24 +56,12 @@ const VALUES: { title: L; body: L }[] = [
 
 const TOP_FORMATS = FORMATS_2026.slice(0, 3);
 
-const PARTNER_LOGOS: Record<string, string> = {
-  'Django Cameroon': '/partners/django-cameroon.webp',
-  'Angular Cameroon': '/partners/angular-cameroon.webp',
-  'AWS User Group Douala': '/partners/aws-user-group-douala.webp',
-  'GDG Yaoundé': '/partners/gdg-yaounde.webp',
-  'Microsoft User Group Cameroon': '/partners/microsoft-user-group-cameroon.webp',
-  Onyani: '/partners/onyani.webp',
-  Reckot: '/partners/reckot.webp',
-};
-
-const COMMUNITY_PARTNERS = [
-  { name: 'UbuCon Cameroon', href: '/ubucon', logo: '/ubuntu-cameroon/symbol-orange.svg', ubuntu: true },
-  ...PARTNERS_2026.map((partner) => ({
-    name: partner.name,
-    href: partner.url,
-    logo: PARTNER_LOGOS[partner.name],
-  })),
-];
+const COMMUNITY_PARTNERS = PARTNERS_2026.map((partner) => ({
+  name: partner.name,
+  href: partner.url,
+  logo: partner.logo,
+  ubuntu: partner.ubuntu ?? false,
+}));
 
 export default function AboutSections() {
   return (
@@ -180,7 +169,7 @@ export default function AboutSections() {
             </p>
           </header>
 
-          <ul className={styles.teamList} data-stagger>
+          <ul className={styles.teamList} data-stagger style={{ '--team-cols': TEAM.length <= 5 ? TEAM.length : 4 } as CSSProperties}>
             {TEAM.map((person, index) => (
               <li className={styles.member} key={person.name}>
                 <figure>
@@ -248,7 +237,7 @@ export default function AboutSections() {
                   rel={partner.href.startsWith('http') ? 'noreferrer' : undefined}
                 >
                   <span className={styles.partnerNumber}>{String(index + 1).padStart(2, '0')}</span>
-                  {'ubuntu' in partner ? (
+                  {partner.ubuntu ? (
                     <UbuntuMark size={56} className={styles.partnerLogo} />
                   ) : (
                     <Image className={styles.partnerLogo} src={partner.logo} alt="" width={56} height={56} />

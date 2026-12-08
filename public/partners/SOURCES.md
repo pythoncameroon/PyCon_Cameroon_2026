@@ -11,6 +11,7 @@ These WebP logos are sourced from the PyCon Cameroon 2026 About page supplied as
 | `gdg-yaounde.webp` | `https://cm.pycon.org/images/partners/gdg-yde.webp` |
 | `microsoft-user-group-cameroon.webp` | `https://cm.pycon.org/images/partners/msf-ug-cm.webp` |
 | `onyani.webp` | `https://cm.pycon.org/images/partners/onyani.webp` |
+| `python-cameroon.webp` | `https://avatars.githubusercontent.com/u/183940610` (avatar of `https://github.com/PythonCameroon`) |
 | `reckot.webp` | `https://cm.pycon.org/images/partners/reckot.webp` |
 
 ## Ubuntu Cameroon
