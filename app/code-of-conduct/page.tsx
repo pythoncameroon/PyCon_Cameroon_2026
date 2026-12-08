@@ -1,6 +1,5 @@
-import { GuideList, GuidePage, type Chapter } from '../../components/GuidePage';
+import { GuideCallout, GuideCards, GuideChecks, GuidePage, GuideTimeline, type Chapter, type GuideItem } from '../../components/GuidePage';
 import { T, type L } from '../../components/T';
-import { PHOTOS } from '../../content/edition2026';
 import { LINKS, SITE } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
 
@@ -14,13 +13,13 @@ export const metadata = pageMetadata({
 
 const REPORT_SUBJECT = 'PyCon Cameroon code of conduct report';
 
-const EXPECTED: L[] = [
-  { en: 'Be considerate, respectful and collaborative.', fr: 'Faire preuve de considération, de respect et d’esprit de collaboration.' },
-  { en: 'Use welcoming and inclusive language, in English or in French.', fr: 'Utiliser un langage accueillant et inclusif, en anglais comme en français.' },
-  { en: 'Respect different points of view and experiences, and accept constructive criticism gracefully.', fr: 'Respecter les points de vue et les expériences de chacun, et accepter les critiques constructives avec bienveillance.' },
-  { en: 'Be mindful of your surroundings and of the people around you.', fr: 'Être attentif à ton environnement et aux personnes autour de toi.' },
-  { en: 'Alert an organiser if you notice a dangerous situation, someone in distress or a breach of this code.', fr: 'Prévenir un membre de l’organisation si tu remarques une situation dangereuse, une personne en difficulté ou une violation de ce code.' },
-  { en: 'Take part in an authentic and active way. That is how PyCon Cameroon becomes yours.', fr: 'Participer de façon authentique et active. C’est ainsi que PyCon Cameroon devient la tienne.' },
+const EXPECTED: GuideItem[] = [
+  { icon: 'heart', text: { en: 'Be considerate, respectful and collaborative.', fr: 'Faire preuve de considération, de respect et d’esprit de collaboration.' } },
+  { icon: 'chat', text: { en: 'Use welcoming and inclusive language, in English or in French.', fr: 'Utiliser un langage accueillant et inclusif, en anglais comme en français.' } },
+  { icon: 'users', text: { en: 'Respect different points of view and experiences, and accept constructive criticism gracefully.', fr: 'Respecter les points de vue et les expériences de chacun, et accepter les critiques constructives avec bienveillance.' } },
+  { icon: 'eye', text: { en: 'Be mindful of your surroundings and of the people around you.', fr: 'Être attentif à ton environnement et aux personnes autour de toi.' } },
+  { icon: 'megaphone', text: { en: 'Alert an organiser if you notice a dangerous situation, someone in distress or a breach of this code.', fr: 'Prévenir un membre de l’organisation si tu remarques une situation dangereuse, une personne en difficulté ou une violation de ce code.' } },
+  { icon: 'sparkle', text: { en: 'Take part in an authentic and active way. That is how PyCon Cameroon becomes yours.', fr: 'Participer de façon authentique et active. C’est ainsi que PyCon Cameroon devient la tienne.' } },
 ];
 
 const UNACCEPTABLE: L[] = [
@@ -36,15 +35,27 @@ const UNACCEPTABLE: L[] = [
   { en: 'Encouraging any of the behaviour above.', fr: 'Encourager l’un des comportements ci-dessus.' },
 ];
 
-const REPORT_STEPS: L[] = [
-  { en: 'At the conference, tell any member of the organising team. They wear organiser badges.', fr: 'Pendant la conférence, préviens n’importe quel membre de l’équipe d’organisation. Ils portent un badge d’organisateur.' },
-  { en: `At any time, write to ${SITE.email}. Say what happened, when and where, who was involved and who saw it, as far as you know.`, fr: `À tout moment, écris à ${SITE.email}. Dis ce qui s’est passé, quand et où, qui était impliqué et qui l’a vu, dans la mesure de ce que tu sais.` },
-  { en: 'You can report something that happened to you or to someone else.', fr: 'Tu peux signaler ce qui t’est arrivé ou ce qui est arrivé à quelqu’un d’autre.' },
+const WHERE: GuideItem[] = [
+  { icon: 'users', title: { en: 'Everyone', fr: 'Tout le monde' }, text: { en: 'Attendees, speakers, sponsors and exhibitors, volunteers, organisers and venue staff.', fr: 'Participants, intervenants, sponsors et exposants, bénévoles, organisateurs et personnel du lieu.' } },
+  { icon: 'building', title: { en: 'In person', fr: 'Sur place' }, text: { en: 'PyCon Cameroon and UbuCon Cameroon, the venue and the social events.', fr: 'PyCon Cameroon et UbuCon Cameroon, le lieu et les événements sociaux.' } },
+  { icon: 'globe', title: { en: 'Online', fr: 'En ligne' }, text: { en: 'Our online channels, such as WhatsApp, Discord and social media.', fr: 'Nos canaux en ligne, comme WhatsApp, Discord et les réseaux sociaux.' } },
+];
+
+const CONSEQUENCES: GuideItem[] = [
+  { icon: 'hand', title: { en: 'Stop at once', fr: 'Arrêter tout de suite' }, text: { en: 'Anyone asked to stop unacceptable behaviour is expected to stop immediately.', fr: 'Toute personne à qui l’on demande de cesser un comportement inacceptable doit s’arrêter immédiatement.' } },
+  { icon: 'scale', title: { en: 'Any fitting action', fr: 'Toute mesure appropriée' }, text: { en: 'From a warning to removal from the event without a refund.', fr: 'De l’avertissement à l’exclusion de l’événement sans remboursement.' } },
+  { icon: 'shield', title: { en: 'Security or authorities', fr: 'Sécurité ou autorités' }, text: { en: 'The organisers may involve the venue’s security or the local authorities.', fr: 'Les organisateurs peuvent faire appel à la sécurité du lieu ou aux autorités locales.' } },
+];
+
+const REPORT_WAYS: GuideItem[] = [
+  { icon: 'users', title: { en: 'At the conference', fr: 'Pendant la conférence' }, text: { en: 'Tell any member of the organising team. They wear organiser badges.', fr: 'Préviens n’importe quel membre de l’équipe d’organisation. Ils portent un badge d’organisateur.' } },
+  { icon: 'mail', title: { en: 'At any time', fr: 'À tout moment' }, text: { en: `Write to ${SITE.email}. Say what happened, when and where, who was involved and who saw it, as far as you know.`, fr: `Écris à ${SITE.email}. Dis ce qui s’est passé, quand et où, qui était impliqué et qui l’a vu, dans la mesure de ce que tu sais.` } },
 ];
 
 const chapters: Chapter[] = [
   {
     id: 'commitment',
+    icon: 'shield',
     title: { en: 'Our commitment', fr: 'Notre engagement' },
     note: <T en="For everyone" fr="Pour tout le monde" />,
     body: (
@@ -58,60 +69,47 @@ const chapters: Chapter[] = [
             fr="Cela vaut quels que soient ton genre, ton identité et ton expression de genre, ton âge, ton orientation sexuelle, ton handicap, ton apparence physique, ta corpulence, ton origine, ton ethnie, ta nationalité, ta religion ou ton absence de religion, ton niveau d’expérience ou tes choix technologiques."
           />
         </p>
-        <p>
-          <T
-            en="This code applies to everyone: attendees, speakers, sponsors and exhibitors, volunteers, organisers and venue staff. It covers PyCon Cameroon and UbuCon Cameroon, the venue, the social events, and our online channels such as WhatsApp, Discord and social media."
-            fr="Ce code s’applique à tout le monde : participants, intervenants, sponsors et exposants, bénévoles, organisateurs et personnel du lieu. Il couvre PyCon Cameroon et UbuCon Cameroon, le lieu, les événements sociaux, et nos canaux en ligne comme WhatsApp, Discord et les réseaux sociaux."
-          />
-        </p>
+        <p><T en="This code applies to:" fr="Ce code s’applique à :" /></p>
+        <GuideCards items={WHERE} />
       </>
     ),
   },
   {
     id: 'expected',
+    icon: 'check',
     title: { en: 'Expected behaviour', fr: 'Comportements attendus' },
     note: <T en="What we ask" fr="Ce que nous demandons" />,
-    body: <GuideList items={EXPECTED} />,
+    body: <GuideCards items={EXPECTED} />,
   },
   {
     id: 'unacceptable',
+    icon: 'cross',
     title: { en: 'Unacceptable behaviour', fr: 'Comportements inacceptables' },
     note: <T en="Including, but not limited to" fr="Notamment, et sans s’y limiter" />,
     body: (
       <>
-        <GuideList items={UNACCEPTABLE} />
-        <p>
-          <T
-            en="Sponsors are held to the same rules: no sexualised materials, activities or content, at their stands or anywhere else."
-            fr="Les sponsors sont soumis aux mêmes règles : aucun support, aucune activité ni aucun contenu à caractère sexuel, sur leur stand comme ailleurs."
-          />
-        </p>
+        <GuideChecks items={UNACCEPTABLE} tone="dont" />
+        <GuideCallout icon="building" tone="warn">
+          <p>
+            <T
+              en="Sponsors are held to the same rules: no sexualised materials, activities or content, at their stands or anywhere else."
+              fr="Les sponsors sont soumis aux mêmes règles : aucun support, aucune activité ni aucun contenu à caractère sexuel, sur leur stand comme ailleurs."
+            />
+          </p>
+        </GuideCallout>
       </>
     ),
   },
   {
     id: 'consequences',
+    icon: 'scale',
     title: { en: 'Consequences', fr: 'Conséquences' },
     note: <T en="Whoever it is" fr="Qui que ce soit" />,
-    body: (
-      <>
-        <p>
-          <T
-            en="Anyone asked to stop unacceptable behaviour is expected to stop immediately."
-            fr="Toute personne à qui l’on demande de cesser un comportement inacceptable doit s’arrêter immédiatement."
-          />
-        </p>
-        <p>
-          <T
-            en="The organisers may take any action they find appropriate, from a warning to removal from the event without a refund, and may involve the venue’s security or the local authorities."
-            fr="Les organisateurs peuvent prendre toute mesure qu’ils jugent appropriée, de l’avertissement à l’exclusion de l’événement sans remboursement, et peuvent faire appel à la sécurité du lieu ou aux autorités locales."
-          />
-        </p>
-      </>
-    ),
+    body: <GuideTimeline steps={CONSEQUENCES} />,
   },
   {
     id: 'report',
+    icon: 'flag',
     title: { en: 'Report an incident', fr: 'Signaler un incident' },
     note: <T en="In confidence" fr="En toute confidentialité" />,
     body: (
@@ -119,13 +117,20 @@ const chapters: Chapter[] = [
         <p className="attend-chapter__lead">
           <T en="If something happens, tell us as soon as you can." fr="S’il se passe quelque chose, dis-le-nous dès que possible." />
         </p>
-        <GuideList items={REPORT_STEPS} />
-        <p>
-          <T
-            en="Reports are handled with care and in confidence. The team can help you contact venue security or the police, walk with you, or do whatever else helps you feel safe for the rest of the conference."
-            fr="Les signalements sont traités avec soin et en toute confidentialité. L’équipe peut t’aider à contacter la sécurité du lieu ou la police, t’accompagner, ou faire tout ce qui t’aide à te sentir en sécurité pour le reste de la conférence."
-          />
-        </p>
+        <GuideCards items={REPORT_WAYS} />
+        <GuideCallout icon="heart" tone="sun">
+          <p>
+            <T en="You can report something that happened to you or to someone else." fr="Tu peux signaler ce qui t’est arrivé ou ce qui est arrivé à quelqu’un d’autre." />
+          </p>
+        </GuideCallout>
+        <GuideCallout icon="lock">
+          <p>
+            <T
+              en="Reports are handled with care and in confidence. The team can help you contact venue security or the police, walk with you, or do whatever else helps you feel safe for the rest of the conference."
+              fr="Les signalements sont traités avec soin et en toute confidentialité. L’équipe peut t’aider à contacter la sécurité du lieu ou la police, t’accompagner, ou faire tout ce qui t’aide à te sentir en sécurité pour le reste de la conférence."
+            />
+          </p>
+        </GuideCallout>
         <a className="btn btn--taxi attend-chapter__action" href={LINKS.mail(REPORT_SUBJECT)}>
           <T en="Write to the organisers" fr="Écrire aux organisateurs" />
         </a>
@@ -148,7 +153,6 @@ export default function CodeOfConductPage() {
         fr: 'Comment nous prenons soin les uns des autres à PyCon Cameroon et UbuCon Cameroon : ce que nous attendons, ce qui n’est pas acceptable, et comment nous prévenir quand quelque chose ne va pas.',
       }}
       action={{ href: '#report', label: { en: 'How to report an incident', fr: 'Comment signaler un incident' } }}
-      photo={PHOTOS.friends}
       chapters={chapters}
     />
   );

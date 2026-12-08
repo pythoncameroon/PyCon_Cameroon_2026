@@ -125,7 +125,7 @@ Some rules for content:
 - Keep 2026 prices and aid details labelled as the previous edition.
 - For visa, entry and health information, link to the official sources (for example the [Cameroon eVisa portal](https://www.evisacam.cm)) and don't present the site as a replacement for them.
 
-Image credits for partner logos are listed in [`public/partners/SOURCES.md`](public/partners/SOURCES.md). Photo credits are shown next to the photos on the site.
+Image credits for partner logos are listed in [`public/partners/SOURCES.md`](public/partners/SOURCES.md). The three ticket images in `public/tickets/` (Early bird, Normal rate, On site) are the team's own ticket designs, exported one per file from the Frame 2 artwork; replace them with new exports when the design changes. Photo credits are shown next to the photos on the site.
 
 ## Community
 

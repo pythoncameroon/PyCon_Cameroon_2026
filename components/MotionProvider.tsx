@@ -14,7 +14,9 @@ gsap.registerPlugin(ScrollTrigger);
  * ask for reduced motion.
  *   data-hero / data-hero-line   the opening of a page, played once on load
  *   data-reveal                  rises in when scrolled into view
- *   data-stagger                 its direct children rise in one after another
+ *   data-stagger                 its direct children rise in one after another (a child with its own
+ *                                data-stagger or data-pop is left to that)
+ *   data-pop                     a small badge that springs in when scrolled into view
  *   data-parallax                its <img> drifts slightly against the scroll
  */
 export default function MotionProvider() {
@@ -75,13 +77,28 @@ export default function MotionProvider() {
       });
 
       gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach((el) => {
-        gsap.from(el.children, {
+        // a child that has its own motion (a nested list, a badge) is left to it
+        const parts = [...el.children].filter((child) => !child.matches('[data-stagger], [data-pop]'));
+        if (!parts.length) return;
+        gsap.from(parts, {
           autoAlpha: 0,
           y: 24,
           duration: 0.9,
           ease,
           stagger: 0.07,
           scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>('[data-pop]').forEach((el) => {
+        gsap.from(el, {
+          autoAlpha: 0,
+          scale: 0.6,
+          rotation: -18,
+          duration: 0.8,
+          ease: 'back.out(2)',
+          clearProps: 'transform',
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
         });
       });
 

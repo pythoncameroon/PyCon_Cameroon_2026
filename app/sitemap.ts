@@ -48,9 +48,7 @@ const IMAGES_BY_ROUTE: Record<string, string[]> = {
     '/venue/wouri-bridge.webp',
   ],
   '/akana': ['/akana-profile.webp'],
-  '/tickets': ['/2026/day1-03.webp'],
-  '/financial-aid': ['/2026/day1-08.webp'],
-  '/code-of-conduct': [PHOTOS.friends.src],
+  '/tickets': ['/tickets/early-bird.webp', '/tickets/normal-rate.webp', '/tickets/on-site.webp'],
   '/sponsors': sponsorLogos,
   '/ubucon': [
     '/ubuntu-cameroon/ubucon.svg',
