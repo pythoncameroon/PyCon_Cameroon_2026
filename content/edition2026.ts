@@ -199,7 +199,7 @@ export const TEAM = [
   { name: 'Edmond Makolle', role: { en: 'Co-lead, Python Cameroon', fr: 'Co-responsable de Python Cameroon' } as L, image: '/about/team-2026/edmond-makolle.webp', linkedin: 'https://www.linkedin.com/in/edmondmakolle' },
   { name: 'Patrick Muluh', role: { en: 'Lead, Canonical User Group Cameroon', fr: 'Responsable du Canonical User Group Cameroon' } as L, image: '/about/team-2026/patrick-muluh.webp', linkedin: 'https://www.linkedin.com/in/imajin14' },
   { name: 'Emy Njong', role: { en: 'Co-lead, Canonical User Group Cameroon', fr: 'Co-responsable du Canonical User Group Cameroon' } as L, image: '/about/team-2026/emy-njong.webp', linkedin: 'https://www.linkedin.com/in/njong-emy' },
-  { name: 'Ange Demanou', role: { en: 'Organiser, Python Cameroon', fr: 'Organisation, Python Cameroon' } as L, image: '/about/team-2026/ange-demanou.webp', linkedin: 'https://www.linkedin.com/in/ange-demanou-367466340' },
+  { name: 'Ange Demanou', role: { en: 'Organiser', fr: 'Organiser' } as L, image: '/about/team-2026/ange-demanou.webp', linkedin: 'https://www.linkedin.com/in/ange-demanou-367466340' },
   // Not shown for now; more organisers will be added with time.
   // { name: 'Djoko Christian', role: { en: 'Open source coordinator', fr: 'Coordinateur open source' } as L, image: '/about/team-2026/djoko-christian.webp', linkedin: 'https://www.linkedin.com/in/djoko-christian' },
   // { name: 'Abuambou Evodia', role: { en: 'Project coordinator', fr: 'Coordinatrice de projet' } as L, image: '/about/team-2026/abuambou-evodia.webp', linkedin: 'https://www.linkedin.com/in/abuambou-evodia-ruth-6b1b51270' },
