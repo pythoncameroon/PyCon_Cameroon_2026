@@ -1,0 +1,112 @@
+/* Scoped to the guide pages (Tickets, Financial aid, Code of conduct): every rule starts with
+ * :where([data-page~='guide']). They also carry 'attend' and 'inner', so they reuse attend.css and pages.css;
+ * this file only adds what those pages need beyond the Attend page. */
+
+/* Each page prints its cover photo with its own border colour and tilt. */
+:where([data-page~='tickets']) .attend-cover__frame {
+  --photo-border: var(--taxi);
+  --photo-tilt: 2deg;
+}
+
+:where([data-page~='aid']) .attend-cover__frame {
+  --photo-border: #fff9e9;
+  --photo-tilt: -2.4deg;
+}
+
+:where([data-page~='coc']) .attend-cover__frame {
+  --photo-border: #a9c7e8;
+  --photo-tilt: 1.6deg;
+}
+
+/* The cover title: two lines that never break inside, sized to the column they sit in.
+ * --title-chars is the longest line in either language (GuidePage). */
+:where([data-page~='guide']) .attend-cover__intro {
+  container-type: inline-size;
+}
+
+:where([data-page~='guide']) .attend-cover__title.guide-title {
+  font-size: min(136px, calc(100cqi / (var(--title-chars, 10) * 0.46)));
+  white-space: nowrap;
+}
+
+:where([data-page~='guide']) .guide-title__line {
+  display: block;
+}
+
+/* The index has as many columns as the page has chapters, not the Attend page's six. */
+@media (min-width: 900px) {
+  :where([data-page~='guide']) .attend-index ol {
+    grid-template-columns: repeat(var(--guide-cols, 6), minmax(0, 1fr));
+  }
+}
+
+:where([data-page~='guide']) .guide-list,
+:where([data-page~='guide']) .guide-steps {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  padding-left: 1.25em;
+  color: var(--ink-2);
+}
+
+:where([data-page~='guide']) .guide-list {
+  list-style: disc;
+}
+
+:where([data-page~='guide']) .guide-steps {
+  list-style: decimal;
+}
+
+:where([data-page~='guide']) .guide-list li::marker,
+:where([data-page~='guide']) .guide-steps li::marker {
+  color: var(--river);
+  font-weight: 800;
+}
+
+:where([data-page~='guide']) .guide-list li,
+:where([data-page~='guide']) .guide-steps li {
+  padding-left: 4px;
+}
+
+/* What a grant or a ticket covers: a term and one line, in the Attend page's local-facts style. */
+:where([data-page~='guide']) .guide-covers {
+  display: grid;
+  width: 100%;
+  border-top: 1px solid var(--rule-strong);
+}
+
+:where([data-page~='guide']) .guide-covers > div {
+  display: grid;
+  gap: 4px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+:where([data-page~='guide']) .guide-covers dt {
+  color: var(--ink);
+  font-family: var(--font-inter);
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+:where([data-page~='guide']) .guide-covers dd {
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+:where([data-page~='guide']) .guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+@media (min-width: 900px) {
+  :where([data-page~='guide']) .guide-covers > div {
+    grid-template-columns: minmax(150px, 0.4fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: baseline;
+  }
+}

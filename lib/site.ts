@@ -32,7 +32,7 @@ export const LINKS = {
   reportPdfEn: 'https://cm.pycon.org/reports/pycon-cameroon-2026-report-en.pdf',
   reportPdfFr: 'https://cm.pycon.org/reports/pycon-cameroon-2026-report-fr.pdf',
   agenda2026: 'https://cm.pycon.org/2026/en/agenda',
-  codeOfConduct: 'https://cm.pycon.org/2026/en/code-of-conduct',
+  codeOfConduct: '/code-of-conduct',
   evisa: 'https://www.evisacam.cm',
   psf: 'https://www.python.org/psf-landing/',
   mail: (subject: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`,

@@ -40,8 +40,8 @@ Open http://localhost:3000.
 ```
 app/                 One folder per page (App Router)
   page.tsx           Home
-  about/ agenda/ akana/ attend/ report/2026/
-  speakers/ sponsors/ ubucon/ venue/
+  about/ agenda/ akana/ attend/ code-of-conduct/
+  financial-aid/ speakers/ sponsors/ tickets/ ubucon/ venue/
   not-found.tsx      The 404 page
   layout.tsx         Root layout: header, footer, fonts, theme, metadata
   globals.css        Design tokens and base styles shared by every page
@@ -99,6 +99,7 @@ To prevent this, each page is wrapped in `<PageScope name="…">` (from [`compon
 | `app/agenda/agenda.css` | `agenda` |
 | `app/akana/akana.css` | `akana` |
 | `app/ubucon/ubucon.css` | `ubucon` |
+| `app/guide.css` | `guide` (Tickets, Financial aid, Code of conduct; they also reuse `attend` and `inner`) |
 | `app/not-found.css` | `not-found` |
 
 There are two exceptions:

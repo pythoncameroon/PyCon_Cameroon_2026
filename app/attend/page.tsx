@@ -159,6 +159,9 @@ export default function AttendPage() {
             <a className="btn btn--taxi attend-chapter__action" href={LINKS.mail(UPDATES_SUBJECT)}>
               <T en="Tell me when tickets open" fr="Préviens-moi quand la billetterie ouvre" /> <Arrow />
             </a>
+            <Link className="attend-text-link" href="/tickets">
+              <T en="Everything about tickets" fr="Tout sur les billets" /> <Arrow />
+            </Link>
           </div>
         </section>
 
@@ -180,6 +183,9 @@ export default function AttendPage() {
                 fr="Pour 2027, les modalités de candidature seront annoncées avec la mise en vente des billets."
               />
             </p>
+            <Link className="attend-text-link" href="/financial-aid">
+              <T en="Financial aid and grants" fr="Aide financière et bourses" /> <Arrow />
+            </Link>
           </div>
         </section>
 

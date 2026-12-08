@@ -1,12 +1,12 @@
 import Image from 'next/image';
-import { FORMATS_2026, PARTNERS_2026, PHOTOS, TEAM } from '../content/edition2026';
-import { LINKS, SITE, SOCIAL } from '../lib/site';
+import Link from 'next/link';
+import { UbuntuMark } from './UbuntuMark';
+import { FORMATS_2026, PARTNERS_2026, TEAM } from '../content/edition2026';
+import { LINKS, SITE } from '../lib/site';
 import { Out } from './Weave';
 import styles from './AboutSections.module.css';
 import { T, type L } from './T';
 
-const WHATSAPP = SOCIAL.find((item) => item.short === 'WhatsApp')?.href ?? '#';
-const DISCORD = SOCIAL.find((item) => item.short === 'Discord')?.href ?? '#';
 
 const VALUES: { title: L; body: L }[] = [
   {
@@ -66,7 +66,7 @@ const PARTNER_LOGOS: Record<string, string> = {
 };
 
 const COMMUNITY_PARTNERS = [
-  { name: 'UbuCon Cameroon', href: '/ubucon', logo: '/partners/ubucon-cameroon.webp' },
+  { name: 'UbuCon Cameroon', href: '/ubucon', logo: '/ubuntu-cameroon/symbol-orange.svg', ubuntu: true },
   ...PARTNERS_2026.map((partner) => ({
     name: partner.name,
     href: partner.url,
@@ -77,68 +77,6 @@ const COMMUNITY_PARTNERS = [
 export default function AboutSections() {
   return (
     <div className={styles.page}>
-      <section id="what" className={`${styles.community} f-paper`} aria-labelledby="what-title">
-        <div className="wrap">
-          <header className={styles.communityHeading} data-reveal>
-            <h2 className={styles.sectionTitle} id="what-title">
-              <span data-l="en" lang="en">What is</span>
-              <span data-l="fr" lang="fr">Qu’est-ce que</span>
-              <strong data-l="en" lang="en">PyCon Cameroon?</strong>
-              <strong data-l="fr" lang="fr">PyCon Cameroon&nbsp;?</strong>
-            </h2>
-            <p className={styles.communityLead}>
-              <T
-                en="The annual Python conference of Cameroon, organised by volunteers from the Python Cameroon community."
-                fr="La conférence annuelle de Python au Cameroun, organisée par des bénévoles de la communauté Python Cameroon."
-              />
-            </p>
-          </header>
-
-          <div className={styles.communityStory}>
-            <figure className={styles.communityPhoto} data-reveal>
-              <div className={styles.photoFrame}>
-                <Image
-                  src={PHOTOS.attendees.src}
-                  alt={PHOTOS.attendees.alt}
-                  fill
-                  sizes="(min-width: 960px) 48vw, 92vw"
-                />
-              </div>
-            </figure>
-
-            <div className={styles.communityCopy} data-reveal>
-              <p>
-                <T
-                  en={<>PyCon Cameroon brings developers, data scientists, students, teachers and tech enthusiasts together for talks, hands-on workshops and the people who build with Python. The {SITE.year} edition, the second, takes place in {SITE.city} on 26–28 August {SITE.year}, after a first edition in Yaoundé in 2026.</>}
-                  fr={<>PyCon Cameroon réunit développeurs, data scientists, étudiants, enseignants et passionnés de tech autour de conférences, d’ateliers pratiques et des personnes qui construisent avec Python. L’édition {SITE.year}, la deuxième, aura lieu à {SITE.city} du 26 au 28 août {SITE.year}, après une première édition à Yaoundé en 2026.</>}
-                />
-              </p>
-              <p>
-                <T
-                  en="It is organised by the Python Cameroon user group, a community that meets all year round: speaker sessions, coding workshops, hackathons and mentoring, from web development with Django and Flask to data, machine learning, automation and DevOps."
-                  fr="Elle est organisée par le groupe d’utilisateurs Python Cameroon, une communauté qui se retrouve toute l’année : sessions avec des intervenants, ateliers de code, hackathons et mentorat, du développement web avec Django et Flask à la data, au machine learning, à l’automatisation et au DevOps."
-                />
-              </p>
-              <p>
-                <T
-                  en="The conference brings that work into one room, with people from across Cameroon and the continent."
-                  fr="La conférence réunit tout ce travail dans une même salle, avec des gens venus de tout le Cameroun et du continent."
-                />
-              </p>
-
-              <div className={styles.communityActions}>
-                <a className="wv-btn wv-btn--sun" href={WHATSAPP} target="_blank" rel="noreferrer">
-                  <T en="Join the community" fr="Rejoins la communauté" /> <Out />
-                </a>
-                <a className={styles.textLink} href={DISCORD} target="_blank" rel="noreferrer">
-                  <T en="Find us on Discord" fr="Retrouve-nous sur Discord" /> <Out />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section id="mission" className={`${styles.mission} f-night`} aria-labelledby="mission-title">
         <div className={`wrap ${styles.missionInner}`}>
           <div className={styles.missionStatement} data-reveal>
@@ -310,7 +248,11 @@ export default function AboutSections() {
                   rel={partner.href.startsWith('http') ? 'noreferrer' : undefined}
                 >
                   <span className={styles.partnerNumber}>{String(index + 1).padStart(2, '0')}</span>
-                  <Image className={styles.partnerLogo} src={partner.logo} alt="" width={56} height={56} />
+                  {'ubuntu' in partner ? (
+                    <UbuntuMark size={56} className={styles.partnerLogo} />
+                  ) : (
+                    <Image className={styles.partnerLogo} src={partner.logo} alt="" width={56} height={56} />
+                  )}
                   <span className={styles.partnerName}>{partner.name}</span>
                   <Out />
                 </a>
@@ -359,9 +301,9 @@ export default function AboutSections() {
                 }
               />
             </p>
-            <a className="wv-btn wv-btn--sun" href={LINKS.codeOfConduct} target="_blank" rel="noreferrer">
+            <Link className="wv-btn wv-btn--sun" href="/code-of-conduct">
               <T en="Read the full code of conduct" fr="Lis le code de conduite complet" /> <Out />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

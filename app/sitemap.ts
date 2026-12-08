@@ -3,13 +3,13 @@ import { KEYNOTES_2026, PHOTOS, SPONSORS_2026, TEAM } from '../content/edition20
 import { SPEAKER_PHOTOS_2026 } from '../content/speakers2026';
 
 const BASE = 'https://cm.pycon.org';
-const ROUTES = ['', '/about', '/ubucon', '/speakers', '/sponsors', '/attend', '/venue', '/akana'];
+const ROUTES = ['', '/about', '/ubucon', '/speakers', '/sponsors', '/attend', '/tickets', '/financial-aid', '/code-of-conduct', '/venue', '/akana'];
 
 const keynotePhotos = KEYNOTES_2026.map((keynote) => keynote.photo.src);
 const speakerPhotos = Object.values(SPEAKER_PHOTOS_2026);
 const sponsorLogos = SPONSORS_2026.flatMap((tier) => tier.sponsors.flatMap((sponsor) => sponsor.logo ? [sponsor.logo] : []));
 const partnerLogos = [
-  '/partners/ubucon-cameroon.webp',
+  '/ubuntu-cameroon/symbol-orange.svg',
   '/partners/django-cameroon.webp',
   '/partners/angular-cameroon.webp',
   '/partners/aws-user-group-douala.webp',
@@ -36,7 +36,6 @@ const IMAGES_BY_ROUTE: Record<string, string[]> = {
     PHOTOS.hands.src,
     PHOTOS.notes.src,
     PHOTOS.lunch.src,
-    PHOTOS.attendees.src,
     ...TEAM.map((person) => person.image),
     ...partnerLogos,
   ],
@@ -49,8 +48,12 @@ const IMAGES_BY_ROUTE: Record<string, string[]> = {
     '/venue/wouri-bridge.webp',
   ],
   '/akana': ['/akana-profile.webp'],
+  '/tickets': ['/2026/day1-03.webp'],
+  '/financial-aid': ['/2026/day1-08.webp'],
+  '/code-of-conduct': [PHOTOS.friends.src],
+  '/sponsors': sponsorLogos,
   '/ubucon': [
-    '/partners/ubucon-cameroon.webp',
+    '/ubuntu-cameroon/ubucon.svg',
     PHOTOS.adonis.src,
     SPEAKER_PHOTOS_2026['Muluh Azinwi Success Ndahi’li'],
     SPEAKER_PHOTOS_2026['Edmond Makolle'],

@@ -7,6 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { PHOTOS } from '../content/edition2026';
+import SponsorsThanks from './SponsorsThanks';
 import { LINKS, SITE, STATUS, UPDATES_SUBJECT } from '../lib/site';
 import { Out, Title, Weave } from './Weave';
 import { T, type L } from './T';
@@ -239,6 +240,9 @@ export default function HomeSections() {
           ))}
         </div>
       </section>
+
+      {/* ——— the 2026 sponsors by tier, as on the Sponsors page ——— */}
+      <SponsorsThanks />
 
       {/* ——— themes ——— */}
       <section className="sec themes f-paper" aria-labelledby="th-title">

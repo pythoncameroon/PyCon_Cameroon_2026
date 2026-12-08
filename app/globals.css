@@ -874,3 +874,13 @@ html.lenis body {
   animation-duration: 360ms;
   animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* Ubuntu Cameroon symbol (components/UbuntuMark.tsx): orange on light grounds, white in the dark theme. */
+.ubu-mark--dark,
+:root[data-theme='dark'] .ubu-mark--light {
+  display: none !important;
+}
+
+:root[data-theme='dark'] .ubu-mark--dark {
+  display: block !important;
+}

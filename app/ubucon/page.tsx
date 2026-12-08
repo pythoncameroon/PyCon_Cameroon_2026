@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { pageMetadata } from '../../lib/seo';
 import { SITE, LINKS, UPDATES_SUBJECT } from '../../lib/site';
 import UbuConHero from './UbuConHero';
+import { UbuntuMark } from '../../components/UbuntuMark';
 import { PageScope } from '../../components/ui';
 import { T, type L } from '../../components/T';
 import './ubucon.css';
@@ -210,7 +211,7 @@ export default function UbuConPage() {
               </p>
             </header>
             <div className="ubu-day-banner" data-reveal>
-              <span className="ubu-day-banner__icon"><Image src="/partners/ubucon-cameroon.webp" alt="" width={34} height={34} /></span>
+              <span className="ubu-day-banner__icon"><UbuntuMark size={52} /></span>
               <div>
                 <strong><Tb en={`UbuCon Cameroon ${SITE.year}`} fr={`UbuCon Cameroon ${SITE.year}`} /></strong>
                 <span><T en="Douala · Co-organized with PyCon Cameroon · Date to be announced" fr="Douala · Co-organisé avec PyCon Cameroon · Date à annoncer" /></span>

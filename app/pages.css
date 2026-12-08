@@ -3266,7 +3266,7 @@
 }
 
 :where([data-page~='inner']) .sponsor-cover .h1 {
-  max-width: 10ch;
+  max-width: 13ch;
   color: var(--brand-night);
   font-family: var(--font-inter);
   font-size: clamp(72px, 11vw, 160px);
@@ -3811,7 +3811,7 @@
   }
 
   :where([data-page~='inner']) .sponsor-cover .h1 {
-    font-size: clamp(58px, 15vw, 98px);
+    font-size: clamp(46px, 12.5vw, 98px);
   }
 
   :where([data-page~='inner']) .city-intro__weave {

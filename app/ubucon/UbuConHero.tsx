@@ -93,7 +93,7 @@ export default function UbuConHero() {
             sizes="(min-width: 960px) 26vw, 46vw"
           />
           <span className="ubx-emblem">
-            <Image src="/partners/ubucon-cameroon.webp" alt="" width={200} height={201} priority />
+            <Image src="/ubuntu-cameroon/ubucon.svg" alt="" width={200} height={200} priority />
           </span>
         </div>
       </div>
