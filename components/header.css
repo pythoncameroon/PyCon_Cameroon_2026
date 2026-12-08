@@ -222,11 +222,10 @@
 }
 
 .nav__ubucon img {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   flex: none;
-  border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 :root[data-theme='dark'] .nav a.nav__ubucon,
@@ -404,11 +403,10 @@
 }
 
 .menu__ubucon img {
-  width: 30px;
-  height: 30px;
+  width: 38px;
+  height: 38px;
   flex: none;
-  border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .menu__foot {

@@ -1,23 +1,14 @@
 import type { MetadataRoute } from 'next';
-import { KEYNOTES_2026, PHOTOS, SPONSORS_2026, TEAM } from '../content/edition2026';
+import { KEYNOTES_2026, PARTNERS_2026, PHOTOS, SPONSORS_2026, TEAM } from '../content/edition2026';
 import { SPEAKER_PHOTOS_2026 } from '../content/speakers2026';
 
 const BASE = 'https://cm.pycon.org';
-const ROUTES = ['', '/about', '/ubucon', '/speakers', '/sponsors', '/attend', '/venue', '/akana'];
+const ROUTES = ['', '/about', '/ubucon', '/speakers', '/sponsors', '/attend', '/tickets', '/financial-aid', '/code-of-conduct', '/venue', '/akana'];
 
 const keynotePhotos = KEYNOTES_2026.map((keynote) => keynote.photo.src);
 const speakerPhotos = Object.values(SPEAKER_PHOTOS_2026);
 const sponsorLogos = SPONSORS_2026.flatMap((tier) => tier.sponsors.flatMap((sponsor) => sponsor.logo ? [sponsor.logo] : []));
-const partnerLogos = [
-  '/partners/ubucon-cameroon.webp',
-  '/partners/django-cameroon.webp',
-  '/partners/angular-cameroon.webp',
-  '/partners/aws-user-group-douala.webp',
-  '/partners/gdg-yaounde.webp',
-  '/partners/microsoft-user-group-cameroon.webp',
-  '/partners/onyani.webp',
-  '/partners/reckot.webp',
-];
+const partnerLogos = PARTNERS_2026.map((partner) => partner.logo);
 
 const IMAGES_BY_ROUTE: Record<string, string[]> = {
   '': [
@@ -36,7 +27,6 @@ const IMAGES_BY_ROUTE: Record<string, string[]> = {
     PHOTOS.hands.src,
     PHOTOS.notes.src,
     PHOTOS.lunch.src,
-    PHOTOS.attendees.src,
     ...TEAM.map((person) => person.image),
     ...partnerLogos,
   ],
@@ -49,8 +39,10 @@ const IMAGES_BY_ROUTE: Record<string, string[]> = {
     '/venue/wouri-bridge.webp',
   ],
   '/akana': ['/akana-profile.webp'],
+  '/tickets': ['/tickets/early-bird.webp', '/tickets/normal-rate.webp', '/tickets/on-site.webp'],
+  '/sponsors': sponsorLogos,
   '/ubucon': [
-    '/partners/ubucon-cameroon.webp',
+    '/ubuntu-cameroon/ubucon.svg',
     PHOTOS.adonis.src,
     SPEAKER_PHOTOS_2026['Muluh Azinwi Success Ndahi’li'],
     SPEAKER_PHOTOS_2026['Edmond Makolle'],

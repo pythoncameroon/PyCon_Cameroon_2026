@@ -1265,8 +1265,8 @@
 
 :where([data-page~='ubucon']) .ubu-day-banner__icon {
   display: grid;
-  width: 46px;
-  height: 46px;
+  width: 56px;
+  height: 56px;
   flex: none;
   place-items: center;
   overflow: hidden;
@@ -1276,7 +1276,8 @@
 :where([data-page~='ubucon']) .ubu-day-banner__icon img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  padding: 2px;
+  object-fit: contain;
 }
 
 :where([data-page~='ubucon']) .ubu-day-banner > div {
@@ -1895,8 +1896,8 @@
   }
 
   :where([data-page~='ubucon']) .ubu-day-banner__icon {
-    width: 38px;
-    height: 38px;
+    width: 46px;
+    height: 46px;
   }
 
   :where([data-page~='ubucon']) .ubu-day-banner strong {
@@ -3031,12 +3032,12 @@
   top: 34%;
   left: 2%;
   display: block;
-  width: clamp(96px, 28vw, 168px);
+  width: clamp(124px, 34vw, 212px);
   aspect-ratio: 1;
   overflow: hidden;
   border: 6px solid var(--ubx-paper);
   border-radius: 6px;
-  background: var(--ubx-orange);
+  background: var(--ubx-paper);
   transform: rotate(-7deg);
   box-shadow:
     0 2px 4px rgb(5 10 25 / 0.25),
@@ -3047,7 +3048,8 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  padding: 5%;
+  object-fit: contain;
 }
 
 @media (min-width: 601px) {

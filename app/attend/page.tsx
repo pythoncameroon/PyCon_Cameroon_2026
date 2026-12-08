@@ -10,6 +10,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Icon, type IconName } from '../../components/GuideIcons';
+import { GuideCallout, GuideCards, GuideFacts, type GuideItem } from '../../components/GuidePage';
 import { Arrow } from '../../components/Mark';
 import { LINKS, SITE, STATUS, UPDATES_SUBJECT } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
@@ -17,6 +19,7 @@ import { PageScope } from '../../components/ui';
 import { T, type L } from '../../components/T';
 import '../pages.css';
 import './attend.css';
+import '../guide.css';
 
 export const metadata = pageMetadata({
   title: 'Attend',
@@ -24,13 +27,46 @@ export const metadata = pageMetadata({
   path: '/attend',
 });
 
-const INDEX: { id: string; label: L }[] = [
-  { id: 'tickets', label: { en: 'Tickets', fr: 'Billets' } },
-  { id: 'financial-aid', label: { en: 'Financial aid', fr: 'Aide financière' } },
-  { id: 'visas', label: { en: 'Visas and letters', fr: 'Visas et lettres' } },
-  { id: 'health', label: { en: 'Health', fr: 'Santé' } },
-  { id: 'money', label: { en: 'Money and phones', fr: 'Argent et téléphone' } },
-  { id: 'faq', label: { en: 'Questions', fr: 'Questions' } },
+const INDEX: { id: string; icon: IconName; label: L }[] = [
+  { id: 'tickets', icon: 'ticket', label: { en: 'Tickets', fr: 'Billets' } },
+  { id: 'financial-aid', icon: 'heart', label: { en: 'Financial aid', fr: 'Aide financière' } },
+  { id: 'visas', icon: 'passport', label: { en: 'Visas and letters', fr: 'Visas et lettres' } },
+  { id: 'health', icon: 'medkit', label: { en: 'Health', fr: 'Santé' } },
+  { id: 'money', icon: 'money', label: { en: 'Money and phones', fr: 'Argent et téléphone' } },
+  { id: 'faq', icon: 'question', label: { en: 'Questions', fr: 'Questions' } },
+];
+
+/** The badge above a chapter heading, with the same icon as the chapter's line in the index. */
+function Badge({ id }: { id: string }) {
+  const item = INDEX.find((entry) => entry.id === id);
+  return item ? <span className="guide-badge" data-pop><Icon name={item.icon} /></span> : null;
+}
+
+const HEALTH: GuideItem[] = [
+  {
+    icon: 'form',
+    title: { en: 'Yellow fever', fr: 'Fièvre jaune' },
+    text: {
+      en: 'Cameroon requires a vaccination certificate for travellers aged one year and older. Keep the original with your travel documents.',
+      fr: 'Le Cameroun exige un certificat de vaccination pour les voyageurs âgés d’un an et plus. Garde l’original avec tes documents de voyage.',
+    },
+  },
+  {
+    icon: 'alert',
+    title: { en: 'Malaria', fr: 'Paludisme' },
+    text: {
+      en: 'Risk is present throughout the year. Ask a clinician about prevention before you travel, and bring repellent.',
+      fr: 'Le risque est présent toute l’année. Demande conseil à un professionnel de santé sur la prévention avant de partir, et emporte un répulsif.',
+    },
+  },
+  {
+    icon: 'drop',
+    title: { en: 'Water', fr: 'Eau' },
+    text: {
+      en: 'Drink bottled or filtered water. Douala is hot and humid; carry water during the day.',
+      fr: 'Bois de l’eau en bouteille ou filtrée. Douala est chaude et humide ; garde de l’eau sur toi pendant la journée.',
+    },
+  },
 ];
 
 
@@ -99,7 +135,7 @@ function Bi({ en, fr }: { en: ReactNode; fr: ReactNode }) {
 
 export default function AttendPage() {
   return (
-    <PageScope name="inner attend">
+    <PageScope name="inner attend guide">
       <section className="attend-cover deep" aria-labelledby="attend-title">
         <div className="wrap attend-cover__in">
           <div className="attend-cover__intro">
@@ -136,10 +172,11 @@ export default function AttendPage() {
 
       <nav className="attend-index wrap" aria-label="On this page">
         <p className="attend-index__title"><T en="In this guide" fr="Dans ce guide" /></p>
-        <ol>
+        <ol data-stagger>
           {INDEX.map((item) => (
             <li key={item.id}>
               <a href={`#${item.id}`}>
+                <Icon name={item.icon} className="guide-index__icon" />
                 <span><T v={item.label} /></span>
                 <Arrow />
               </a>
@@ -150,24 +187,29 @@ export default function AttendPage() {
 
       <div className="wrap attend-guide">
         <section id="tickets" aria-labelledby="tickets-title" className="attend-chapter">
-          <div className="attend-chapter__heading">
+          <div className="attend-chapter__heading" data-stagger>
+            <Badge id="tickets" />
             <h2 className="attend-chapter__title" id="tickets-title"><T en="Tickets" fr="Billets" /></h2>
             <p className="attend-chapter__note">{SITE.year} · <T v={ticketStatus} /></p>
           </div>
-          <div className="attend-chapter__body">
+          <div className="attend-chapter__body" data-stagger>
             <p className="attend-chapter__lead"><T en="Ticket prices are announced when sales open." fr="Les prix des billets seront annoncés à l’ouverture de la billetterie." /></p>
             <a className="btn btn--taxi attend-chapter__action" href={LINKS.mail(UPDATES_SUBJECT)}>
               <T en="Tell me when tickets open" fr="Préviens-moi quand la billetterie ouvre" /> <Arrow />
             </a>
+            <Link className="attend-text-link" href="/tickets">
+              <T en="Everything about tickets" fr="Tout sur les billets" /> <Arrow />
+            </Link>
           </div>
         </section>
 
         <section id="financial-aid" aria-labelledby="aid-title" className="attend-chapter">
-          <div className="attend-chapter__heading">
+          <div className="attend-chapter__heading" data-stagger>
+            <Badge id="financial-aid" />
             <h2 className="attend-chapter__title" id="aid-title"><T en="Financial aid" fr="Aide financière" /></h2>
             <p className="attend-chapter__note">{SITE.year} · <T v={aidStatus} /></p>
           </div>
-          <div className="attend-chapter__body">
+          <div className="attend-chapter__body" data-stagger>
             <p className="attend-chapter__lead">
               <T
                 en="Money should not be the reason you miss PyCon Cameroon."
@@ -180,15 +222,19 @@ export default function AttendPage() {
                 fr="Pour 2027, les modalités de candidature seront annoncées avec la mise en vente des billets."
               />
             </p>
+            <Link className="attend-text-link" href="/financial-aid">
+              <T en="Financial aid and grants" fr="Aide financière et bourses" /> <Arrow />
+            </Link>
           </div>
         </section>
 
         <section id="visas" aria-labelledby="visas-title" className="attend-chapter">
-          <div className="attend-chapter__heading">
+          <div className="attend-chapter__heading" data-stagger>
+            <Badge id="visas" />
             <h2 className="attend-chapter__title" id="visas-title"><T en="Visas and invitation letters" fr="Visas et lettres d’invitation" /></h2>
             <p className="attend-chapter__note"><T en="Before you travel" fr="Avant de partir" /></p>
           </div>
-          <div className="attend-chapter__body">
+          <div className="attend-chapter__body" data-stagger>
             <p>
               <T
                 en={<>Visa requirements vary by nationality and passport type. Check your current requirements on the official
@@ -197,12 +243,22 @@ export default function AttendPage() {
                 fr={<>Les conditions de visa varient selon la nationalité et le type de passeport. Vérifie les conditions en vigueur sur le portail officiel eVisa du Cameroun avant de réserver. Fais ta demande tôt et suis les indications de traitement qui y figurent ; évite les sites imitateurs en vérifiant que l’adresse se termine par <strong>.cm</strong>.</>}
               />
             </p>
-            <p>
-              <T
-                en="We send invitation letters to registered attendees and speakers. Ask early: embassies can be slow."
-                fr="Nous envoyons des lettres d’invitation aux participants inscrits et aux intervenants. Demande-la tôt : les ambassades peuvent être lentes."
-              />
-            </p>
+            <GuideCallout icon="alert" tone="warn">
+              <p>
+                <T
+                  en={<>Only use the official portal: its address ends in <strong>.cm</strong>.</>}
+                  fr={<>N’utilise que le portail officiel : son adresse se termine par <strong>.cm</strong>.</>}
+                />
+              </p>
+            </GuideCallout>
+            <GuideCallout icon="mail" tone="sun">
+              <p>
+                <T
+                  en="We send invitation letters to registered attendees and speakers. Ask early: embassies can be slow."
+                  fr="Nous envoyons des lettres d’invitation aux participants inscrits et aux intervenants. Demande-la tôt : les ambassades peuvent être lentes."
+                />
+              </p>
+            </GuideCallout>
             <a className="attend-text-link" href={LINKS.evisa} target="_blank" rel="noreferrer">
               <T en="Open the official eVisa portal" fr="Ouvrir le portail officiel eVisa" /> <Arrow dir="out" />
             </a>
@@ -213,29 +269,13 @@ export default function AttendPage() {
         </section>
 
         <section id="health" aria-labelledby="health-title" className="attend-chapter">
-          <div className="attend-chapter__heading">
+          <div className="attend-chapter__heading" data-stagger>
+            <Badge id="health" />
             <h2 className="attend-chapter__title" id="health-title"><T en="Health" fr="Santé" /></h2>
             <p className="attend-chapter__note"><T en="Before you travel" fr="Avant de partir" /></p>
           </div>
-          <div className="attend-chapter__body attend-chapter__body--health">
-            <p>
-              <T
-                en={<><strong>Yellow fever:</strong> Cameroon requires a vaccination certificate for travellers aged one year and older. Keep the original with your travel documents.</>}
-                fr={<><strong>Fièvre jaune :</strong> le Cameroun exige un certificat de vaccination pour les voyageurs âgés d’un an et plus. Garde l’original avec tes documents de voyage.</>}
-              />
-            </p>
-            <p>
-              <T
-                en={<><strong>Malaria:</strong> risk is present throughout the year. Ask a clinician about prevention before you travel, and bring repellent.</>}
-                fr={<><strong>Paludisme :</strong> le risque est présent toute l’année. Demande conseil à un professionnel de santé sur la prévention avant de partir, et emporte un répulsif.</>}
-              />
-            </p>
-            <p>
-              <T
-                en="Drink bottled or filtered water. Douala is hot and humid; carry water during the day."
-                fr="Bois de l’eau en bouteille ou filtrée. Douala est chaude et humide ; garde de l’eau sur toi pendant la journée."
-              />
-            </p>
+          <div className="attend-chapter__body" data-stagger>
+            <GuideCards items={HEALTH} />
             <a className="attend-text-link" href="https://www.who.int/travel-advice" target="_blank" rel="noreferrer">
               <T en="Check WHO travel advice" fr="Consulter les conseils aux voyageurs de l’OMS" /> <Arrow dir="out" />
             </a>
@@ -243,11 +283,12 @@ export default function AttendPage() {
         </section>
 
         <section id="money" aria-labelledby="money-title" className="attend-chapter">
-          <div className="attend-chapter__heading">
+          <div className="attend-chapter__heading" data-stagger>
+            <Badge id="money" />
             <h2 className="attend-chapter__title" id="money-title"><T en="Money and phones" fr="Argent et téléphone" /></h2>
             <p className="attend-chapter__note"><T en="In Douala" fr="À Douala" /></p>
           </div>
-          <div className="attend-chapter__body">
+          <div className="attend-chapter__body" data-stagger>
             <p>
               <T
                 en={<>The currency is the Central African CFA franc (XAF). Cash is still king in taxis and markets; cards work in
@@ -262,19 +303,24 @@ export default function AttendPage() {
                 fr="Le mobile money (MTN MoMo, Orange Money) est le moyen le plus courant de se payer entre particuliers. Une carte SIM locale coûte peu et ton passeport est nécessaire pour l’enregistrer."
               />
             </p>
-            <dl className="attend-local-facts">
-              <div><dt><T en="Airport" fr="Aéroport" /></dt><dd><T en="Douala International · DLA" fr="Aéroport international de Douala · DLA" /></dd></div>
-              <div><dt><T en="Currency" fr="Monnaie" /></dt><dd><T en="CFA franc · XAF" fr="Franc CFA · XAF" /></dd></div>
-            </dl>
+            <GuideFacts
+              items={[
+                { icon: 'plane', label: { en: 'Airport', fr: 'Aéroport' }, value: <T en="Douala International · DLA" fr="Aéroport international de Douala · DLA" /> },
+                { icon: 'money', label: { en: 'Currency', fr: 'Monnaie' }, value: <T en="CFA franc · XAF" fr="Franc CFA · XAF" /> },
+                { icon: 'phone', label: { en: 'Mobile money', fr: 'Mobile money' }, value: 'MTN MoMo · Orange Money' },
+                { icon: 'pin', label: { en: 'ATMs', fr: 'Distributeurs' }, value: <T en="Common in Akwa and Bonanjo" fr="Nombreux à Akwa et Bonanjo" /> },
+              ]}
+            />
           </div>
         </section>
 
         <section id="faq" aria-labelledby="faq-title" className="attend-chapter attend-chapter--faq">
-          <div className="attend-chapter__heading">
+          <div className="attend-chapter__heading" data-stagger>
+            <Badge id="faq" />
             <h2 className="attend-chapter__title" id="faq-title"><T en="Questions" fr="Questions" /></h2>
             <p className="attend-chapter__note"><T en="A few useful answers" fr="Quelques réponses utiles" /></p>
           </div>
-          <div className="attend-chapter__body">
+          <div className="attend-chapter__body" data-stagger>
             <div className="attend-faq">
               {FAQ.map((item) => (
                 <details key={item.q.en}>

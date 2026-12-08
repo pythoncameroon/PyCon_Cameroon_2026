@@ -64,22 +64,15 @@
 }
 
 :where([data-page~='attend']) .attend-cover__frame {
+  /* A printed photo, like the About hero: square corners, a paper border, a slight tilt.
+   * Each guide page sets its own --photo-border and --photo-tilt (guide.css). */
   position: relative;
   aspect-ratio: 4 / 3.5;
   overflow: hidden;
-  border-radius: 26px;
-  background: var(--deep-2);
-  box-shadow:
-    0 0 0 1px rgb(244 237 218 / 0.14),
-    0 40px 70px -34px rgb(0 0 0 / 0.75);
-}
-
-:where([data-page~='attend']) .attend-cover__frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgb(14 20 40 / 0.6), transparent 46%);
-  pointer-events: none;
+  border: clamp(6px, 0.7vw, 9px) solid var(--photo-border, var(--brand-cream));
+  background: var(--photo-border, var(--brand-cream));
+  transform: rotate(var(--photo-tilt, -1.8deg));
+  box-shadow: 0 34px 56px -32px rgb(0 0 0 / 0.8);
 }
 
 :where([data-page~='attend']) .attend-cover__frame img {
@@ -88,18 +81,12 @@
 }
 
 :where([data-page~='attend']) .attend-cover__photo figcaption {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgb(14 20 40 / 0.55);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  color: #f4edda;
-  font-size: 12px;
+  margin-top: 18px;
+  color: var(--on-deep-2);
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.3;
+  text-align: right;
 }
 
 
@@ -130,7 +117,6 @@
     aspect-ratio: 4 / 4.6;
     max-height: min(70svh, 640px);
     width: 100%;
-    border-radius: 32px;
   }
 
 }

@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { DICT, LangSwitch, useLang, useTr } from '../lib/i18n';
 import { LINKS, NAV, SITE, SOCIAL, UPDATES_SUBJECT } from '../lib/site';
 import Image from 'next/image';
+import { UbuntuMark } from './UbuntuMark';
 import { Arrow } from './Mark';
 import { T } from './T';
 import './header.css';
@@ -100,7 +101,7 @@ export default function Header() {
                     aria-current={isCurrent(n.href) ? 'page' : undefined}
                     className={n.href === '/ubucon' ? 'nav__ubucon' : undefined}
                   >
-                    {n.href === '/ubucon' && <Image src="/partners/ubucon-cameroon.webp" alt="" width={18} height={18} />}
+                    {n.href === '/ubucon' && <UbuntuMark size={24} />}
                     {label(n.href, n.label)}
                   </Link>
                 </li>
@@ -143,7 +144,7 @@ export default function Header() {
                     aria-current={isCurrent(n.href) ? 'page' : undefined}
                     className={n.href === '/ubucon' ? 'menu__ubucon' : undefined}
                   >
-                    {n.href === '/ubucon' && <Image src="/partners/ubucon-cameroon.webp" alt="" width={30} height={30} />}
+                    {n.href === '/ubucon' && <UbuntuMark size={38} />}
                     {label(n.href, n.label)}
                   </Link>
                 </li>

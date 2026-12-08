@@ -11,14 +11,14 @@ const COLUMNS: { title: L; links: { label: L; href: string }[] }[] = [
     links: [
       { label: { en: 'About PyCon Cameroon', fr: 'À propos de PyCon Cameroon' }, href: '/about' },
       { label: { en: 'Speakers', fr: 'Intervenants' }, href: '/speakers' },
-      { label: { en: 'Code of conduct', fr: 'Code de conduite' }, href: '/about#code-of-conduct' },
+      { label: { en: 'Code of conduct', fr: 'Code de conduite' }, href: '/code-of-conduct' },
     ],
   },
   {
     title: { en: 'Attend', fr: 'Participer' },
     links: [
-      { label: { en: 'Tickets', fr: 'Billets' }, href: '/attend#tickets' },
-      { label: { en: 'Financial aid', fr: 'Aide financière' }, href: '/attend#financial-aid' },
+      { label: { en: 'Tickets', fr: 'Billets' }, href: '/tickets' },
+      { label: { en: 'Financial aid and grants', fr: 'Aide financière et bourses' }, href: '/financial-aid' },
       { label: { en: 'Visas and invitation letters', fr: 'Visas et lettres d’invitation' }, href: '/attend#visas' },
       { label: { en: 'Douala city guide', fr: 'Guide de Douala' }, href: '/venue' },
     ],

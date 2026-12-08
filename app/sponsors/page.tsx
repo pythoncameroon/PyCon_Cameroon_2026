@@ -1,5 +1,6 @@
 import { Arrow } from '../../components/Mark';
 import { PageScope } from '../../components/ui';
+import SponsorsThanks from '../../components/SponsorsThanks';
 import { Title as WeaveTitle, Weave } from '../../components/Weave';
 import { LINKS, SITE } from '../../lib/site';
 import { pageMetadata } from '../../lib/seo';
@@ -25,7 +26,10 @@ export default function SponsorsPage() {
               <span data-hero-line><T en="Put your name" fr="Votre nom" /></span>
             </span>
             <span className="line-mask">
-              <span data-hero-line><T en="on Douala 2027" fr="sur Douala 2027" /></span>
+              <span data-hero-line><T en="on PyCon" fr="sur PyCon" /></span>
+            </span>
+            <span className="line-mask">
+              <span data-hero-line>Cameroon {SITE.year}</span>
             </span>
           </h1>
           <div className="sponsor-cover__foot" data-hero>
@@ -43,6 +47,8 @@ export default function SponsorsPage() {
           </div>
         </div>
       </section>
+
+      <SponsorsThanks />
 
       <section className="finale sponsor-final-cta f-river" aria-labelledby="sponsor-final-title">
         <div className="wrap finale__in sponsor-final-cta__in">

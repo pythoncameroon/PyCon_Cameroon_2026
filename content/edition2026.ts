@@ -177,19 +177,31 @@ export const SPONSORS_2026: Tier[] = [
   { tier: { en: 'Hosting', fr: 'Hébergement' }, sponsors: [{ name: 'PythonAnywhere', url: 'https://www.pythonanywhere.com/', logo: '/sponsors/pythonanywhere.svg' }] },
 ];
 
-export const PARTNERS_2026 = [
-  { name: 'Django Cameroon', logo: '/partners/django-cameroon.webp', url: 'https://djangocameroon.org/' },
-  { name: 'AWS User Group Douala', logo: '/partners/aws-user-group-douala.webp', url: 'https://dla.awscmr.com/' },
-  { name: 'Angular Cameroon', logo: '/partners/angular-cameroon.webp', url: 'https://ngcameroon.org/' },
-  { name: 'GDG Yaoundé', logo: '/partners/gdg-yaounde.webp', url: 'https://gdg.community.dev/gdg-yaounde' },
-  { name: 'Microsoft User Group Cameroon', logo: '/partners/microsoft-user-group-cameroon.webp', url: 'https://t.me/+uOFiAi93Sr42Nzhk' },
-  { name: 'Onyani', logo: '/partners/onyani.webp', url: 'https://onyani.com/' },
+/** The community partners shown on the About page, in this order. `ubuntu` draws the Ubuntu Cameroon mark
+ * (components/UbuntuMark), which follows the light and dark themes. */
+export const PARTNERS_2026: { name: string; logo: string; url: string; ubuntu?: boolean }[] = [
+  { name: 'Python Cameroon', logo: '/partners/python-cameroon.webp', url: 'https://pythoncameroon.org/' },
+  { name: 'Ubuntu Cameroon', logo: '/ubuntu-cameroon/symbol-orange.svg', url: 'https://github.com/Ubuntu-Cameroon', ubuntu: true },
   { name: 'Reckot', logo: '/partners/reckot.webp', url: 'https://reckot.com/' },
+  { name: 'Onyani', logo: '/partners/onyani.webp', url: 'https://onyani.com/' },
+  // Hidden for now: the team will decide whether these return. Their logos stay in public/partners/.
+  // { name: 'Django Cameroon', logo: '/partners/django-cameroon.webp', url: 'https://djangocameroon.org/' },
+  // { name: 'AWS User Group Douala', logo: '/partners/aws-user-group-douala.webp', url: 'https://dla.awscmr.com/' },
+  // { name: 'Angular Cameroon', logo: '/partners/angular-cameroon.webp', url: 'https://ngcameroon.org/' },
+  // { name: 'GDG Yaoundé', logo: '/partners/gdg-yaounde.webp', url: 'https://gdg.community.dev/gdg-yaounde' },
+  // { name: 'Microsoft User Group Cameroon', logo: '/partners/microsoft-user-group-cameroon.webp', url: 'https://t.me/+uOFiAi93Sr42Nzhk' },
 ];
 
-// Portraits and titles are from the official PyCon Cameroon 2026 About page.
+// The organisers shown on the About page. Portraits are from the official PyCon Cameroon 2026 About page.
+// More people are added as they join.
 export const TEAM = [
-  { name: 'Steve Yonkeu', role: { en: 'Lead Python Cameroon', fr: 'Responsable de Python Cameroon' } as L, image: '/about/team-2026/steve-yonkeu.webp', linkedin: 'https://www.linkedin.com/in/yokwejuste' },
-  { name: 'Edmond Makolle', role: { en: 'Co-lead · Mentorship and learning', fr: 'Co-responsable · Mentorat et apprentissage' } as L, image: '/about/team-2026/edmond-makolle.webp', linkedin: 'https://www.linkedin.com/in/edmondmakolle' },
-  { name: 'Ange Demanou', role: { en: 'Social media manager', fr: 'Responsable des réseaux sociaux' } as L, image: '/about/team-2026/ange-demanou.webp', linkedin: 'https://www.linkedin.com/in/ange-demanou-367466340' },
+  { name: 'Steve Yonkeu', role: { en: 'Lead, Python Cameroon', fr: 'Responsable de Python Cameroon' } as L, image: '/about/team-2026/steve-yonkeu.webp', linkedin: 'https://www.linkedin.com/in/yokwejuste' },
+  { name: 'Edmond Makolle', role: { en: 'Co-lead, Python Cameroon', fr: 'Co-responsable de Python Cameroon' } as L, image: '/about/team-2026/edmond-makolle.webp', linkedin: 'https://www.linkedin.com/in/edmondmakolle' },
+  { name: 'Ange Demanou', role: { en: 'Organiser, Python Cameroon', fr: 'Organiser, Python Cameroon' } as L, image: '/about/team-2026/ange-demanou.webp', linkedin: 'https://www.linkedin.com/in/ange-demanou-367466340' },
+  { name: 'Patrick Muluh', role: { en: 'Lead, Canonical User Group Cameroon', fr: 'Responsable du Canonical User Group Cameroon' } as L, image: '/about/team-2026/patrick-muluh.webp', linkedin: 'https://www.linkedin.com/in/imajin14' },
+  { name: 'Emy Njong', role: { en: 'Co-lead, Canonical User Group Cameroon', fr: 'Co-responsable du Canonical User Group Cameroon' } as L, image: '/about/team-2026/emy-njong.webp', linkedin: 'https://www.linkedin.com/in/njong-emy' },
+  // Not shown for now; more organisers will be added with time.
+  // { name: 'Djoko Christian', role: { en: 'Open source coordinator', fr: 'Coordinateur open source' } as L, image: '/about/team-2026/djoko-christian.webp', linkedin: 'https://www.linkedin.com/in/djoko-christian' },
+  // { name: 'Abuambou Evodia', role: { en: 'Project coordinator', fr: 'Coordinatrice de projet' } as L, image: '/about/team-2026/abuambou-evodia.webp', linkedin: 'https://www.linkedin.com/in/abuambou-evodia-ruth-6b1b51270' },
+  // { name: 'Essi Junior', role: { en: 'UI/UX and graphic designer', fr: 'Designer UI/UX et graphiste' } as L, image: '/about/team-2026/essi-junior.webp', linkedin: 'https://www.linkedin.com/in/essijunior/' },
 ];

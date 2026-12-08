@@ -1,0 +1,727 @@
+/* Scoped to the guide pages (Tickets, Financial aid, Code of conduct): every rule starts with
+ * :where([data-page~='guide']). They also carry 'attend' and 'inner', so they reuse attend.css and pages.css;
+ * this file only adds what those pages need beyond the Attend page. */
+
+/* Each page prints its cover photo with its own border colour and tilt. */
+:where([data-page~='tickets']) .attend-cover__frame {
+  --photo-border: var(--taxi);
+  --photo-tilt: 2deg;
+}
+
+:where([data-page~='aid']) .attend-cover__frame {
+  --photo-border: #fff9e9;
+  --photo-tilt: -2.4deg;
+}
+
+:where([data-page~='coc']) .attend-cover__frame {
+  --photo-border: #a9c7e8;
+  --photo-tilt: 1.6deg;
+}
+
+/* The Tickets cover: the three ticket designs as a stack in perspective (components/TicketFan.tsx).
+ * Three layers per ticket: the button holds its place in the stack (moved by a transition), the float
+ * drifts at rest, the card makes the entrance and the hover lift. Depth comes from translateZ, not z-index. */
+:where([data-page~='tickets']) .ticket-fan {
+  margin: 0;
+}
+
+:where([data-page~='tickets']) .ticket-fan__stage {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  perspective: 1500px;
+  perspective-origin: 50% 35%;
+}
+
+:where([data-page~='tickets']) .ticket-fan__rig {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+:where([data-page~='tickets']) .ticket-fan__ticket {
+  position: absolute;
+  top: 50%;
+  left: 6%;
+  width: 88%;
+  margin: calc(88% * -130 / 900) 0 0; /* half the ticket's height: percentages of the stage's width */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where([data-page~='tickets']) .ticket-fan__float {
+  position: relative;
+  display: block;
+  transform-style: preserve-3d;
+  animation: ticket-float 5.2s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--deal, 0) * -1.7s) infinite alternate;
+}
+
+/* The ticket's card stock: a darker sheet a few pixels behind it, seen as an edge when the stack leans. */
+:where([data-page~='tickets']) .ticket-fan__float::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.67% / 2.3%;
+  background: #0b1626;
+  content: '';
+  transform: translateZ(-5px);
+}
+
+:where([data-page~='tickets']) .ticket-fan__stage[data-idle='off'] .ticket-fan__float {
+  animation-play-state: paused;
+}
+
+:where([data-page~='tickets']) .ticket-fan__card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 0.67% / 2.3%;
+  box-shadow:
+    0 2px 3px rgb(0 0 0 / 0.25),
+    0 36px 48px -26px rgb(0 0 0 / 0.8);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: ticket-deal 950ms cubic-bezier(0.19, 1, 0.22, 1) calc(260ms + (2 - var(--deal, 0)) * 110ms) backwards;
+}
+
+:where([data-page~='tickets']) .ticket-fan__card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Light on the printed surface, which slides across as the stack leans (--sheen, set by TicketFan). */
+:where([data-page~='tickets']) .ticket-fan__card::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent calc(var(--sheen, 50%) - 22%),
+    rgb(255 255 255 / 0.2) var(--sheen, 50%),
+    transparent calc(var(--sheen, 50%) + 22%)
+  );
+  content: '';
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+:where([data-page~='tickets']) .ticket-fan__ticket:active .ticket-fan__card {
+  transform: translateZ(-14px) scale(0.985);
+  transition-duration: 0ms;
+}
+
+:where([data-page~='tickets']) .ticket-fan__ticket:focus-visible {
+  outline: none;
+}
+
+:where([data-page~='tickets']) .ticket-fan__ticket:focus-visible .ticket-fan__card {
+  outline: 3px solid var(--taxi);
+  outline-offset: 5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where([data-page~='tickets']) .ticket-fan__ticket:hover .ticket-fan__card {
+    transform: translate3d(0, -7%, 26px);
+  }
+}
+
+:where([data-page~='tickets']) .ticket-fan figcaption {
+  margin-top: 6px;
+  color: var(--on-deep-2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: right;
+}
+
+/* On a phone the lean brings the front ticket's left end closer, so the tickets are narrower. */
+@media (max-width: 599px) {
+  :where([data-page~='tickets']) .ticket-fan__ticket {
+    left: 15%;
+    width: 75%;
+    margin-top: calc(75% * -130 / 900);
+  }
+}
+
+@keyframes ticket-float {
+  from { transform: translate3d(0, -2%, 0) rotateZ(-0.4deg); }
+  to { transform: translate3d(0, 2.5%, 10px) rotateZ(0.5deg); }
+}
+
+@keyframes ticket-deal {
+  from {
+    opacity: 0;
+    transform: translate3d(-8%, 40%, -160px) rotateZ(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-page~='tickets']) .ticket-fan__float,
+  :where([data-page~='tickets']) .ticket-fan__card {
+    animation: none;
+  }
+
+  :where([data-page~='tickets']) .ticket-fan__ticket {
+    transition: none;
+  }
+}
+
+/* "When sales open": the three tickets held in one hand, as in Frame 2 (components/TicketHand.tsx).
+ * Every ticket turns around the same grip, a point near its QR code (86% along it). The box's proportions
+ * come from the fan's reach at the Frame 2 angles: the tickets are 59.5% of its width, the grip sits at
+ * 45.8% across and 77% down, and there is room around them for the picked one to lift out. */
+:where([data-page~='tickets']) .ticket-hand {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 440px;
+  margin-top: 28px;
+}
+
+:where([data-page~='tickets']) .ticket-hand__fan {
+  position: relative;
+  aspect-ratio: 1.366;
+}
+
+:where([data-page~='tickets']) .ticket-hand__ticket {
+  position: absolute;
+  top: 65.25%;
+  left: -5.4%;
+  width: 59.5%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.67% / 2.3%;
+  background: none;
+  cursor: pointer;
+  transform: rotate(var(--turn, 0deg));
+  transform-origin: 86% 50%;
+  /* Elevation without an offset, so the shadow stays even whatever the ticket's turn. */
+  box-shadow:
+    0 0 0 1px rgb(16 27 53 / 0.08),
+    0 0 3px rgb(16 27 53 / 0.18),
+    0 0 22px rgb(16 27 53 / 0.22);
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 200ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where([data-page~='tickets']) .ticket-hand__ticket img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+/* A fine light edge, like the cut of printed card. */
+:where([data-page~='tickets']) .ticket-hand__ticket::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  content: '';
+  pointer-events: none;
+}
+
+:where([data-page~='tickets']) .ticket-hand__ticket:not([data-picked]) {
+  filter: saturate(0.88) brightness(0.96);
+}
+
+/* The picked ticket comes to the front and slides out of the hand along its own length. */
+:where([data-page~='tickets']) .ticket-hand__ticket[data-picked] {
+  z-index: 3;
+  transform: rotate(var(--turn, 0deg)) translateX(-7%) scale(1.05);
+  box-shadow:
+    0 0 0 1px rgb(16 27 53 / 0.1),
+    0 0 4px rgb(16 27 53 / 0.25),
+    0 0 46px rgb(16 27 53 / 0.42);
+}
+
+:where([data-page~='tickets']) .ticket-hand__ticket:active {
+  transform: rotate(var(--turn, 0deg)) translateX(-4%) scale(1.02);
+  transition-duration: 0ms;
+}
+
+:where([data-page~='tickets']) .ticket-hand__ticket:focus-visible {
+  outline: 3px solid var(--river);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where([data-page~='tickets']) .ticket-hand__ticket:not([data-picked]):hover {
+    filter: none;
+    transform: rotate(var(--turn, 0deg)) translateX(-3%);
+  }
+}
+
+:where([data-page~='tickets']) .ticket-hand__info {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+:where([data-page~='tickets']) .ticket-hand__text {
+  display: grid;
+  gap: 6px;
+  animation: ticket-info 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:where([data-page~='tickets']) .ticket-hand__name {
+  color: var(--ink);
+  font-family: var(--font-inter);
+  font-size: 26px;
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+:where([data-page~='tickets']) .ticket-hand__about {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+:where([data-page~='tickets']) .ticket-hand__status {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--river);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+:where([data-page~='tickets']) .ticket-hand__status .guide-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+
+@keyframes ticket-info {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-page~='tickets']) .ticket-hand__ticket {
+    transition: none;
+  }
+
+  :where([data-page~='tickets']) .ticket-hand__text {
+    animation: none;
+  }
+}
+
+/* The cover title: two lines that never break inside, sized to the column they sit in.
+ * --title-chars is the longest line in either language (GuidePage). */
+:where([data-page~='guide']) .guide-cover__head {
+  container-type: inline-size;
+}
+
+/* A cover without a picture (Financial aid, Code of conduct): one column on phones; on wide screens the
+ * title holds the left and the lede and action answer it at the bottom right. */
+:where([data-page~='guide']) .guide-cover--plain .attend-cover__in {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 960px) {
+  :where([data-page~='guide']) .guide-cover--plain .attend-cover__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: end;
+  }
+
+  :where([data-page~='guide']) .guide-cover--plain .attend-cover__lede {
+    margin-top: 0;
+  }
+}
+
+:where([data-page~='guide']) .attend-cover__title.guide-title {
+  font-size: min(136px, calc(100cqi / (var(--title-chars, 10) * 0.46)));
+  white-space: nowrap;
+}
+
+:where([data-page~='guide']) .guide-title__line {
+  display: block;
+}
+
+/* The index has as many columns as the page has chapters, not the Attend page's six. */
+@media (min-width: 900px) {
+  :where([data-page~='guide']) .attend-index ol {
+    grid-template-columns: repeat(var(--guide-cols, 6), minmax(0, 1fr));
+  }
+}
+
+:where([data-page~='guide']) .guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+
+/* ---------------------------------------------------------------------------------------------
+ * The guide pages' illustrated parts (components/GuidePage.tsx): chapter badges, icon cards, facts,
+ * timelines, do / don't lists and callouts. Icons come from components/GuideIcons.tsx.
+ * ------------------------------------------------------------------------------------------- */
+:where([data-page~='guide']) {
+  --guide-stop: #b5402a;
+  --guide-stop-soft: rgb(181 64 42 / 0.1);
+  --guide-go: var(--forest);
+  --guide-go-soft: rgb(7 83 55 / 0.1);
+  --guide-tint: rgb(58 93 133 / 0.09);
+}
+
+:root[data-theme='dark'] :where([data-page~='guide']) {
+  --guide-stop: #f08d76;
+  --guide-stop-soft: rgb(240 141 118 / 0.12);
+  --guide-go-soft: rgb(20 148 103 / 0.16);
+  --guide-tint: rgb(153 194 237 / 0.1);
+}
+
+:where([data-page~='guide']) .guide-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The badge above each chapter heading. */
+:where([data-page~='guide']) .guide-badge {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 10px;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--taxi);
+  color: var(--on-taxi);
+  transform: rotate(-4deg);
+}
+
+:where([data-page~='guide']) .guide-badge .guide-icon {
+  width: 28px;
+  height: 28px;
+}
+
+:where([data-page~='guide']) .attend-index a > span {
+  flex: 1;
+}
+
+:where([data-page~='guide']) .attend-index a .guide-index__icon {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-2);
+}
+
+/* The chapter's left column can be the taller one (the ticket hand): keep the body's parts at the top. */
+:where([data-page~='guide']) .attend-chapter__body {
+  align-content: start;
+}
+
+/* Icon cards. */
+:where([data-page~='guide']) .guide-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  list-style: none;
+}
+
+:where([data-page~='guide']) .guide-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:where([data-page~='guide']) .guide-card__icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--guide-tint);
+  color: var(--river);
+}
+
+:where([data-page~='guide']) .guide-card__icon .guide-icon {
+  width: 24px;
+  height: 24px;
+}
+
+:where([data-page~='guide']) .guide-card__title {
+  color: var(--ink);
+  font-family: var(--font-inter);
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+:where([data-page~='guide']) .guide-card__text {
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where([data-page~='guide']) .guide-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Facts with icons. */
+:where([data-page~='guide']) .guide-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+/* Two columns, then three when the items come in threes (--cols, set by GuidePage), so no tile is left alone. */
+@media (min-width: 560px) {
+  :where([data-page~='guide']) .guide-cards,
+  :where([data-page~='guide']) .guide-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  :where([data-page~='guide']) .guide-cards,
+  :where([data-page~='guide']) .guide-facts {
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  }
+}
+
+:where([data-page~='guide']) .guide-facts > div {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: 14px;
+  row-gap: 2px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+:where([data-page~='guide']) .guide-facts__icon {
+  display: grid;
+  grid-row: span 2;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--guide-tint);
+  color: var(--river);
+}
+
+:where([data-page~='guide']) .guide-facts__icon .guide-icon {
+  width: 20px;
+  height: 20px;
+}
+
+:where([data-page~='guide']) .guide-facts dt {
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+:where([data-page~='guide']) .guide-facts dd {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+/* Steps on a line. */
+:where([data-page~='guide']) .guide-timeline {
+  display: grid;
+  width: 100%;
+  list-style: none;
+}
+
+:where([data-page~='guide']) .guide-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 18px;
+  padding-bottom: 26px;
+}
+
+:where([data-page~='guide']) .guide-timeline li:last-child {
+  padding-bottom: 0;
+}
+
+/* The line joining one step's icon to the next. */
+:where([data-page~='guide']) .guide-timeline li:not(:last-child)::before {
+  position: absolute;
+  top: 52px;
+  bottom: 4px;
+  left: 23px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--rule-strong);
+  content: '';
+}
+
+:where([data-page~='guide']) .guide-timeline__icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--river);
+  color: var(--bg);
+}
+
+:where([data-page~='guide']) .guide-timeline__icon .guide-icon {
+  width: 22px;
+  height: 22px;
+}
+
+:where([data-page~='guide']) .guide-timeline li > div {
+  display: grid;
+  gap: 4px;
+  padding-top: 11px;
+  color: var(--ink-2);
+}
+
+:where([data-page~='guide']) .guide-timeline__title {
+  color: var(--ink);
+  font-family: var(--font-inter);
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+/* Do and don't. */
+:where([data-page~='guide']) .guide-checks {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  list-style: none;
+}
+
+:where([data-page~='guide']) .guide-checks li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+:where([data-page~='guide']) .guide-checks__mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+}
+
+:where([data-page~='guide']) .guide-checks__mark .guide-icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.6;
+}
+
+:where([data-page~='guide']) .guide-checks--do .guide-checks__mark {
+  background: var(--guide-go-soft);
+  color: var(--guide-go);
+}
+
+:where([data-page~='guide']) .guide-checks--dont .guide-checks__mark {
+  background: var(--guide-stop-soft);
+  color: var(--guide-stop);
+}
+
+@media (min-width: 1100px) {
+  :where([data-page~='guide']) .guide-checks--dont {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Callouts. */
+:where([data-page~='guide']) .guide-callout {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--guide-tint);
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+:where([data-page~='guide']) .guide-callout__icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--river);
+  color: var(--bg);
+}
+
+:where([data-page~='guide']) .guide-callout__icon .guide-icon {
+  width: 21px;
+  height: 21px;
+}
+
+:where([data-page~='guide']) .guide-callout__body {
+  display: grid;
+  gap: 6px;
+  align-self: center;
+}
+
+:where([data-page~='guide']) .guide-callout--sun {
+  background: rgb(243 200 87 / 0.26);
+}
+
+:where([data-page~='guide']) .guide-callout--sun .guide-callout__icon {
+  background: var(--taxi);
+  color: var(--on-taxi);
+}
+
+:where([data-page~='guide']) .guide-callout--warn {
+  background: var(--guide-stop-soft);
+}
+
+:where([data-page~='guide']) .guide-callout--warn .guide-callout__icon {
+  background: var(--guide-stop);
+  color: #fff;
+}
+
+:root[data-theme='dark'] :where([data-page~='guide']) .guide-callout--warn .guide-callout__icon {
+  color: var(--deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-page~='guide']) .guide-card {
+    transition: none;
+  }
+}
