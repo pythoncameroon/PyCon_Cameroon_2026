@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { useRef } from 'react';
 import { Arrow } from '../../components/Mark';
 import { T } from '../../components/T';
+import { SITE } from '../../lib/site';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -63,7 +64,7 @@ export default function UbuConHero() {
           <p className="ubx-meta">
             Douala
             <span className="ubx-meta__dot" aria-hidden="true" />
-            2027
+            {SITE.dates ? <T v={SITE.dates.label} /> : SITE.year}
           </p>
           <div className="ubx-actions">
             <a className="ubx-btn" href="#ubu-schedule">

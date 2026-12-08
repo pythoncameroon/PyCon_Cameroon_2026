@@ -1177,6 +1177,20 @@
   color: var(--brand-sun);
 }
 
+:where([data-page~='ubucon']) .ubu-world__copy > p.ubu-world__local {
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+:where([data-page~='ubucon']) .ubu-world__local a {
+  color: var(--brand-cream);
+  text-underline-offset: 3px;
+}
+
+:where([data-page~='ubucon']) .ubu-world__local a:hover {
+  color: var(--ubu-orange);
+}
+
 :where([data-page~='ubucon']) .ubu-world__globe {
   position: relative;
   display: grid;

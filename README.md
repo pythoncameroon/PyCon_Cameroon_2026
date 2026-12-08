@@ -6,7 +6,7 @@ The website for **PyCon Cameroon 2027** in Douala, the yearly conference of Came
 - **Previous edition (2026, Yaoundé):** https://cm.pycon.org/2026/en/
 - **Contact:** organizers@pythoncameroon.org
 
-> Dates, venue, tickets and the call for proposals for 2027 are **not confirmed yet**. The site says so wherever they appear. See [Updating event details](#updating-event-details) for how to switch them on.
+> The 2027 dates are confirmed: **26–28 August 2027**. The venue, tickets and the call for proposals are **not confirmed yet**. The site says so wherever they appear. See [Updating event details](#updating-event-details) for how to switch them on.
 
 ## Tech stack
 
@@ -61,9 +61,9 @@ public/              Images: speakers, sponsors, partners, venue and 2026 photos
 
 Everything that changes as the 2027 edition takes shape is in **[`lib/site.ts`](lib/site.ts)**. In most cases this is the only file you need to edit.
 
-- **`SITE.dates`** and **`SITE.venue`** are `null` until confirmed. While they are `null`, the site shows "dates to be announced". Once confirmed, set them like this:
+- **`SITE.dates`** and **`SITE.venue`** are `null` until confirmed. While they are `null`, the site shows "dates to be announced". The dates are set; the venue is still `null`. They look like this:
   ```ts
-  dates: { start: '2027-09-16', end: '2027-09-18', label: '16–18 September 2027' },
+  dates: { start: '2027-08-26', end: '2027-08-28', label: { en: '26–28 August 2027', fr: '26–28 août 2027' }, short: { en: '26–28 Aug.', fr: '26–28 août' } },
   venue: { name: '…', address: '…, Douala', mapsUrl: 'https://maps.google.com/…' },
   ```
 - **`STATUS`** controls each part of the cycle: `cfp`, `tickets`, `financialAid` and `schedule`. Change a value from `'soon'` to `'open'`, `'on-sale'` or `'published'` and the matching buttons and labels on the site update. For example, the home hero only says "Buy tickets" once `tickets` is `'on-sale'`.
