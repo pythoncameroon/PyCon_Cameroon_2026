@@ -1,0 +1,3102 @@
+/* Scoped to its page: every rule starts with :where([data-page~='ubucon']) (PageScope in components/ui.tsx).
+ * Next keeps a page's CSS in the document after client-side navigation, so an unscoped rule here would
+ * restyle other pages. :where() adds no specificity. Start new rules with the same prefix. */
+
+:where([data-page~='ubucon']) .ubu-page {
+  --ubu-orange: #e95420;
+  --ubu-orange-dark: #bd3d16;
+  --ubu-ink: #19264c;
+  --ubu-muted: #637187;
+  --ubu-soft-rule: rgb(25 38 76 / 0.14);
+  overflow: clip;
+}
+
+:where([data-page~='ubucon']) .ubu-mono {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+}
+
+:where([data-page~='ubucon']) .ubu-eyebrow {
+  color: var(--ubu-orange-dark);
+  font-family: var(--font-tag);
+  font-size: 12px;
+  font-stretch: 85%;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* The UbuCon opening borrows the home's woven geometry, then turns the orbit into an Ubuntu seal. */
+:where([data-page~='ubucon']) .ub-hero {
+  --ub-bar: 104px;
+  --ub-paper: #f4edda;
+  --ub-blue: #3a5d85;
+  --ub-deep: #19264c;
+  --ub-sun: #f3c857;
+  --ub-orange: #e95420;
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  min-height: calc(100svh - var(--ub-bar));
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 71% 50%, rgb(58 93 133 / 0.48), transparent 35%),
+    linear-gradient(118deg, #111c39 0%, #19264c 52%, #24365b 100%);
+  color: var(--ub-paper);
+  font-family: var(--font-inter);
+}
+
+:where([data-page~='ubucon']) .ub-hero::before,
+:where([data-page~='ubucon']) .ub-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+}
+
+:where([data-page~='ubucon']) .ub-hero::before {
+  opacity: 0.23;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f4edda' stroke-opacity='.44' stroke-width='1'%3E%3Cpath d='M0 35c17-22 35-22 52 0s35 22 53 0 35-22 53 0M0 105c17-22 35-22 52 0s35 22 53 0 35-22 53 0'/%3E%3Cpath d='M35 0c-22 17-22 35 0 52s22 35 0 53-22 35 0 53M105 0c-22 17-22 35 0 52s22 35 0 53-22 35 0 53'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: linear-gradient(110deg, black, transparent 36%, transparent 70%, black);
+}
+
+:where([data-page~='ubucon']) .ub-hero::after {
+  opacity: 0.4;
+  background: linear-gradient(90deg, transparent calc(50% - 1px), rgb(244 237 218 / 0.11) 50%, transparent calc(50% + 1px));
+}
+
+:where([data-page~='ubucon']) .ub-hero__frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(390px, 0.97fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(100%, 1840px);
+  min-height: inherit;
+  margin-inline: auto;
+  padding: clamp(26px, 4vh, 54px) clamp(24px, 6.2vw, 96px) 18px;
+}
+
+:where([data-page~='ubucon']) .ub-hero__topline {
+  z-index: 2;
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 58px;
+}
+
+:where([data-page~='ubucon']) .ub-hero__kicker,
+:where([data-page~='ubucon']) .ub-hero__year,
+:where([data-page~='ubucon']) .ub-hero__overline,
+:where([data-page~='ubucon']) .ub-hero__stage-index,
+:where([data-page~='ubucon']) .ub-hero__organizer-caption {
+  font-family: var(--font-tag);
+  font-size: 11px;
+  font-stretch: 86%;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+:where([data-page~='ubucon']) .ub-hero__kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d5dfeb;
+}
+
+:where([data-page~='ubucon']) .ub-hero__kicker-mark {
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border: 2px solid var(--ub-orange);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgb(233 84 32 / 0.13);
+}
+
+:where([data-page~='ubucon']) .ub-hero__year {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  color: #aebbd0;
+  text-align: right;
+}
+
+:where([data-page~='ubucon']) .ub-hero__year strong {
+  color: var(--ub-paper);
+  font-family: var(--font-inter);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+:where([data-page~='ubucon']) .ub-hero__year strong span {
+  color: var(--ub-sun);
+}
+
+:where([data-page~='ubucon']) .ub-hero__copy {
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  max-width: 700px;
+  padding: 0 0 clamp(22px, 4vh, 54px);
+}
+
+:where([data-page~='ubucon']) .ub-hero__overline {
+  margin-bottom: clamp(16px, 2.8vh, 29px);
+  color: var(--ub-sun);
+}
+
+:where([data-page~='ubucon']) .ub-hero__title {
+  max-width: 9ch;
+  margin: 0;
+  color: var(--ub-paper);
+  font-size: clamp(88px, 9.45vw, 138px);
+  font-weight: 900;
+  font-variation-settings: 'opsz' 32;
+  letter-spacing: -0.083em;
+  line-height: 0.81;
+  text-shadow: 0 0.055em 0.045em rgb(0 0 0 / 0.35);
+  text-wrap: balance;
+}
+
+:where([data-page~='ubucon']) .ub-hero__title-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0 0 0.08em 0.025em;
+}
+
+:where([data-page~='ubucon']) .ub-hero__title-mask--second {
+  color: var(--ub-sun);
+}
+
+:where([data-page~='ubucon']) .ub-hero__title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+:where([data-page~='ubucon']) .ub-hero__period {
+  color: var(--ub-orange);
+}
+
+:where([data-page~='ubucon']) .ub-hero__lede {
+  max-width: 43ch;
+  margin-top: clamp(22px, 3.2vh, 34px);
+  color: #c9d2df;
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+:where([data-page~='ubucon']) .ub-hero__organizers {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: clamp(22px, 3vh, 32px);
+  padding: 12px 16px 28px 12px;
+  border: 1px solid rgb(244 237 218 / 0.23);
+  background: rgb(8 14 32 / 0.2);
+  backdrop-filter: blur(8px);
+}
+
+:where([data-page~='ubucon']) .ub-hero__organizer-logo {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+:where([data-page~='ubucon']) .ub-hero__organizer-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:where([data-page~='ubucon']) .ub-hero__organizer-name {
+  color: var(--ub-paper);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+:where([data-page~='ubucon']) .ub-hero__organizer-name--pycon {
+  color: #d4deeb;
+}
+
+:where([data-page~='ubucon']) .ub-hero__organizer-cross {
+  color: var(--ub-orange);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+:where([data-page~='ubucon']) .ub-hero__organizer-caption {
+  position: absolute;
+  right: 15px;
+  bottom: 8px;
+  color: #9dacc1;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+:where([data-page~='ubucon']) .ub-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+
+:where([data-page~='ubucon']) .ub-hero__primary,
+:where([data-page~='ubucon']) .ub-hero__secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 49px;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: transform 200ms var(--ease), background 200ms, color 200ms, border-color 200ms;
+}
+
+:where([data-page~='ubucon']) .ub-hero__primary {
+  padding: 0 17px 0 20px;
+  border: 1px solid var(--ub-sun);
+  border-radius: 3px;
+  background: var(--ub-sun);
+  color: var(--ub-deep);
+}
+
+:where([data-page~='ubucon']) .ub-hero__primary:hover {
+  transform: translateY(-2px);
+  background: #ffda76;
+}
+
+:where([data-page~='ubucon']) .ub-hero__secondary {
+  gap: 10px;
+  min-height: 42px;
+  border-bottom: 1px solid rgb(244 237 218 / 0.4);
+  color: #e0e6ec;
+}
+
+:where([data-page~='ubucon']) .ub-hero__secondary span {
+  color: var(--ub-sun);
+  transition: transform 200ms var(--ease);
+}
+
+:where([data-page~='ubucon']) .ub-hero__secondary:hover {
+  border-color: var(--ub-sun);
+  color: var(--ub-sun);
+}
+
+:where([data-page~='ubucon']) .ub-hero__secondary:hover span {
+  transform: translateY(3px);
+}
+
+:where([data-page~='ubucon']) .ub-hero__stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: min(49vw, calc(100svh - var(--ub-bar) - 74px), 690px);
+  aspect-ratio: 1;
+  align-self: center;
+  justify-self: center;
+  place-items: center;
+  margin: -4% -6% 0 0;
+}
+
+:where([data-page~='ubucon']) .ub-hero__stage-wash {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(58 93 133 / 0.72), rgb(58 93 133 / 0.18) 45%, transparent 71%);
+  filter: blur(5px);
+}
+
+:where([data-page~='ubucon']) .ub-hero__orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+:where([data-page~='ubucon']) .ub-hero__orbit-spin {
+  transform-box: view-box;
+  transform-origin: 360px 360px;
+  animation: ubu-orbit-turn 48s linear infinite;
+}
+
+:where([data-page~='ubucon']) .ub-hero__orbit-outer {
+  stroke: rgb(244 237 218 / 0.3);
+  stroke-width: 1;
+}
+
+:where([data-page~='ubucon']) .ub-hero__orbit-dash {
+  stroke: rgb(243 200 87 / 0.45);
+  stroke-dasharray: 2 8;
+  stroke-width: 1.4;
+}
+
+:where([data-page~='ubucon']) .ub-hero__orbit-cross {
+  stroke: rgb(244 237 218 / 0.19);
+  stroke-width: 1;
+}
+
+:where([data-page~='ubucon']) .ub-hero__orbit-copy {
+  fill: #d9dfeb;
+  font-family: var(--font-tag);
+  font-size: 12px;
+  font-stretch: 82%;
+  font-weight: 600;
+  letter-spacing: 2.6px;
+}
+
+:where([data-page~='ubucon']) .ub-hero__orbit-node {
+  fill: var(--ub-orange);
+  stroke: var(--ub-paper);
+  stroke-width: 2;
+}
+
+:where([data-page~='ubucon']) .ub-hero__orbit-node--sun {
+  fill: var(--ub-sun);
+}
+
+:where([data-page~='ubucon']) .ub-hero__year-ghost {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  color: transparent;
+  font-family: var(--font-inter);
+  font-size: clamp(190px, 20vw, 300px);
+  font-weight: 900;
+  letter-spacing: -0.12em;
+  line-height: 0.8;
+  opacity: 0.17;
+  -webkit-text-stroke: 1px var(--ub-paper);
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+
+:where([data-page~='ubucon']) .ub-hero__seal {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: clamp(190px, 22vw, 300px);
+  aspect-ratio: 1;
+  place-items: center;
+  filter: drop-shadow(0 34px 50px rgb(0 0 0 / 0.4));
+}
+
+:where([data-page~='ubucon']) .ub-hero__seal-frame {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 78%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 8px solid var(--ub-paper);
+  border-radius: 50%;
+  background: var(--ub-orange);
+  box-shadow: 0 0 0 1px rgb(244 237 218 / 0.46), 0 0 0 13px rgb(233 84 32 / 0.16);
+  animation: ubu-seal-float 5.2s ease-in-out 1.2s infinite;
+}
+
+:where([data-page~='ubucon']) .ub-hero__seal-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:where([data-page~='ubucon']) .ub-hero__seal-corner {
+  position: absolute;
+  width: 23%;
+  aspect-ratio: 1;
+  border-color: var(--ub-sun);
+  border-style: solid;
+  pointer-events: none;
+}
+
+:where([data-page~='ubucon']) .ub-hero__seal-corner--tl {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+:where([data-page~='ubucon']) .ub-hero__seal-corner--br {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+}
+
+:where([data-page~='ubucon']) .ub-hero__orbit-label {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid rgb(244 237 218 / 0.35);
+  background: #1b2949;
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.18);
+  color: var(--ub-paper);
+  font-size: 9px;
+  transform: rotate(-7deg);
+}
+
+:where([data-page~='ubucon']) .ub-hero__orbit-label--top {
+  top: 17%;
+  right: -1%;
+}
+
+:where([data-page~='ubucon']) .ub-hero__orbit-label--bottom {
+  bottom: 17%;
+  left: 3%;
+  border-color: var(--ub-sun);
+  background: var(--ub-sun);
+  color: var(--ub-deep);
+  transform: rotate(5deg);
+}
+
+:where([data-page~='ubucon']) .ub-hero__stage-index {
+  position: absolute;
+  right: 3%;
+  bottom: 5%;
+  color: #9fadc1;
+  font-size: 8px;
+  writing-mode: vertical-rl;
+}
+
+:where([data-page~='ubucon']) .ub-hero__loom {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+:where([data-page~='ubucon']) .ub-hero__loom-thread {
+  position: absolute;
+  width: 72vw;
+  height: 42vw;
+  border: 1px solid rgb(244 237 218 / 0.12);
+  border-radius: 50%;
+  transform: rotate(-28deg);
+  animation: ubu-thread-drift 26s ease-in-out infinite alternate;
+}
+
+:where([data-page~='ubucon']) .ub-hero__loom-thread--a {
+  top: -47%;
+  left: -30%;
+}
+
+:where([data-page~='ubucon']) .ub-hero__loom-thread--b {
+  right: -44%;
+  bottom: -48%;
+  border-color: rgb(233 84 32 / 0.3);
+  transform: rotate(28deg);
+  animation-delay: -13s;
+}
+
+:where([data-page~='ubucon']) .ub-hero__loom-thread--c {
+  right: -30%;
+  bottom: -51%;
+  width: 63vw;
+  height: 34vw;
+  border-color: rgb(243 200 87 / 0.18);
+  transform: rotate(-15deg);
+  animation-delay: -7s;
+}
+
+:where([data-page~='ubucon']) .ub-hero__loom-knot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--ub-sun);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgb(243 200 87 / 0.12);
+}
+
+:where([data-page~='ubucon']) .ub-hero__loom-knot--a {
+  top: 18%;
+  left: 39%;
+}
+
+:where([data-page~='ubucon']) .ub-hero__loom-knot--b {
+  right: 8%;
+  bottom: 22%;
+  border-color: var(--ub-orange);
+  box-shadow: 0 0 0 6px rgb(233 84 32 / 0.12);
+}
+
+:where([data-page~='ubucon']) .ub-hero__footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 48px;
+  border-top: 1px solid rgb(244 237 218 / 0.22);
+  color: #b8c5d5;
+  font-family: var(--font-tag);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+:where([data-page~='ubucon']) .ub-hero__footer > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ub-paper);
+}
+
+:where([data-page~='ubucon']) .ub-hero__footer i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ub-orange);
+}
+
+:where([data-page~='ubucon']) .ub-hero__footer-center b {
+  padding-inline: 6px;
+  color: var(--ub-sun);
+  font-weight: 600;
+}
+
+:where([data-page~='ubucon']) .ub-hero__footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #d8e0e8;
+  text-decoration: none;
+}
+
+:where([data-page~='ubucon']) .ub-hero__footer a span {
+  color: var(--ub-sun);
+  font-size: 14px;
+  transition: transform 180ms var(--ease);
+}
+
+:where([data-page~='ubucon']) .ub-hero__footer a:hover span {
+  transform: translateY(3px);
+}
+
+@keyframes ubu-orbit-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ubu-seal-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes ubu-thread-drift {
+  from { transform: translate3d(-1.2%, 0, 0) rotate(-28deg); }
+  to { transform: translate3d(1.2%, -1%, 0) rotate(-25deg); }
+}
+
+@media (min-width: 960px) {
+  :where([data-page~='ubucon']) .ub-hero {
+    --ub-bar: max(84px, calc(104 * var(--u, 1px)));
+  }
+}
+
+@media (max-width: 520px) {
+  :where([data-page~='ubucon']) .ub-hero {
+    --ub-bar: 76px;
+  }
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ub-hero {
+  background:
+    radial-gradient(ellipse at 71% 50%, rgb(58 93 133 / 0.34), transparent 35%),
+    linear-gradient(118deg, #08101a 0%, #111a26 54%, #1d293a 100%);
+}
+
+:where([data-page~='ubucon']) .ubu-hero {
+  position: relative;
+  min-height: min(690px, calc(100svh - 84px));
+  padding: clamp(80px, 9vw, 132px) 0 106px;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 88% 80%, rgb(243 200 87 / 0.2), transparent 28%),
+    linear-gradient(126deg, #29486d 0%, #3a5d85 60%, #314d73 100%);
+}
+
+:where([data-page~='ubucon']) .ubu-hero__texture,
+:where([data-page~='ubucon']) .ubu-join__texture {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f4edda' stroke-opacity='.38' stroke-width='1'%3E%3Cpath d='M0 30c15-20 30-20 45 0s30 20 45 0 30-20 45 0M0 90c15-20 30-20 45 0s30 20 45 0 30-20 45 0'/%3E%3Cpath d='M30 0c-20 15-20 30 0 45s20 30 0 45-20 30 0 45M90 0c-20 15-20 30 0 45s20 30 0 45-20 30 0 45'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+}
+
+:where([data-page~='ubucon']) .ubu-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.78fr);
+  align-items: center;
+  gap: clamp(42px, 8vw, 120px);
+}
+
+:where([data-page~='ubucon']) .ubu-hero__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+:where([data-page~='ubucon']) .ubu-kicker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: clamp(24px, 4vw, 44px);
+  color: #e1e6e9;
+  font-family: var(--font-tag);
+  font-size: 12px;
+  font-stretch: 88%;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+:where([data-page~='ubucon']) .ubu-kicker__dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--brand-sun);
+  box-shadow: 0 0 0 5px rgb(243 200 87 / 0.13);
+}
+
+:where([data-page~='ubucon']) .ubu-hero h1 {
+  max-width: 10ch;
+  color: var(--brand-cream);
+  font-family: var(--font-inter);
+  font-size: clamp(64px, 9.2vw, 132px);
+  font-weight: 900;
+  font-variation-settings: 'opsz' 32;
+  letter-spacing: -0.075em;
+  line-height: 0.89;
+  text-wrap: balance;
+}
+
+:where([data-page~='ubucon']) .ubu-hero h1 span {
+  display: block;
+  color: var(--brand-sun);
+}
+
+:where([data-page~='ubucon']) .ubu-hero__lede {
+  max-width: 42ch;
+  margin-top: 28px;
+  color: #e2e6e9;
+  font-size: clamp(19px, 2vw, 25px);
+  line-height: 1.45;
+}
+
+:where([data-page~='ubucon']) .ubu-hero__byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 10px;
+  margin-top: 24px;
+  color: #c7d3df;
+  font-size: 13px;
+}
+
+:where([data-page~='ubucon']) .ubu-hero__byline strong {
+  color: var(--brand-cream);
+  font-weight: 600;
+}
+
+:where([data-page~='ubucon']) .ubu-hero__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgb(244 237 218 / 0.56);
+  color: var(--brand-cream);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: gap 180ms var(--ease), color 180ms;
+}
+
+:where([data-page~='ubucon']) .ubu-hero__jump:hover {
+  gap: 18px;
+  color: var(--brand-sun);
+}
+
+:where([data-page~='ubucon']) .ubu-hero__art {
+  position: relative;
+  display: grid;
+  min-height: 340px;
+  place-items: center;
+}
+
+:where([data-page~='ubucon']) .ubu-hero__orbit {
+  position: absolute;
+  width: min(30vw, 380px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(244 237 218 / 0.2);
+  border-radius: 50%;
+}
+
+:where([data-page~='ubucon']) .ubu-hero__orbit--one {
+  transform: rotate(26deg) scaleY(0.68);
+}
+
+:where([data-page~='ubucon']) .ubu-hero__orbit--two {
+  transform: rotate(-34deg) scaleY(0.68);
+}
+
+:where([data-page~='ubucon']) .ubu-hero__logo-frame {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: clamp(142px, 18vw, 224px);
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 12px;
+  border: 1px solid rgb(244 237 218 / 0.65);
+  border-radius: 30% 30% 30% 8px;
+  background: #f4edda;
+  box-shadow: 0 28px 70px -38px rgb(0 0 0 / 0.8), 10px 10px 0 rgb(243 200 87 / 0.14);
+  transform: rotate(-5deg);
+}
+
+:where([data-page~='ubucon']) .ubu-hero__logo-frame img {
+  width: 100%;
+  height: 100%;
+  border-radius: 24% 24% 24% 5px;
+  object-fit: cover;
+  transform: rotate(5deg);
+}
+
+:where([data-page~='ubucon']) .ubu-hero__art-tag,
+:where([data-page~='ubucon']) .ubu-hero__art-index {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid rgb(244 237 218 / 0.33);
+  background: #243c5d;
+  color: var(--brand-cream);
+}
+
+:where([data-page~='ubucon']) .ubu-hero__art-tag {
+  top: 14%;
+  right: 2%;
+  transform: rotate(4deg);
+}
+
+:where([data-page~='ubucon']) .ubu-hero__art-index {
+  bottom: 12%;
+  left: 3%;
+  color: var(--brand-sun);
+  transform: rotate(-3deg);
+}
+
+:where([data-page~='ubucon']) .ubu-hero__date {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px var(--gutter);
+  border-top: 1px solid rgb(244 237 218 / 0.22);
+  color: #dce4ea;
+  font-size: 13px;
+}
+
+:where([data-page~='ubucon']) .ubu-hero__date span:first-child {
+  color: var(--brand-sun);
+}
+
+:where([data-page~='ubucon']) .ubu-about {
+  padding-block: clamp(90px, 11vw, 158px);
+}
+
+:where([data-page~='ubucon']) .ubu-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
+  align-items: center;
+  gap: clamp(44px, 9vw, 132px);
+}
+
+:where([data-page~='ubucon']) .ubu-about__copy h2,
+:where([data-page~='ubucon']) .ubu-section-head h2,
+:where([data-page~='ubucon']) .ubu-world h2,
+:where([data-page~='ubucon']) .ubu-join h2 {
+  margin-top: 18px;
+  color: var(--brand-night);
+  font-family: var(--font-inter);
+  font-size: clamp(38px, 5.2vw, 70px);
+  font-weight: 900;
+  font-variation-settings: 'opsz' 32;
+  letter-spacing: -0.07em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+:where([data-page~='ubucon']) .ubu-about__copy h2 span,
+:where([data-page~='ubucon']) .ubu-section-head h2 span {
+  color: var(--brand-river);
+}
+
+:where([data-page~='ubucon']) .ubu-about__copy > p:not(.ubu-eyebrow) {
+  max-width: 60ch;
+  margin-top: 22px;
+  color: #495c72;
+  font-size: 16px;
+  line-height: 1.78;
+}
+
+:where([data-page~='ubucon']) .ubu-glance {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid rgb(25 38 76 / 0.14);
+  border-radius: 8px 40px 8px 8px;
+  background: #fff9e9;
+  box-shadow: 0 22px 64px -48px rgb(25 38 76 / 0.4);
+}
+
+:where([data-page~='ubucon']) .ubu-glance::after {
+  position: absolute;
+  top: -95px;
+  right: -70px;
+  width: 210px;
+  height: 210px;
+  border: 1px solid rgb(58 93 133 / 0.13);
+  border-radius: 50%;
+  content: '';
+  box-shadow: 0 0 0 20px rgb(58 93 133 / 0.025), 0 0 0 44px rgb(58 93 133 / 0.025);
+  pointer-events: none;
+}
+
+:where([data-page~='ubucon']) .ubu-glance__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--ubu-soft-rule);
+}
+
+:where([data-page~='ubucon']) .ubu-glance__mark {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 14px 14px 14px 4px;
+  box-shadow: 0 0 0 1px rgb(25 38 76 / 0.1);
+}
+
+:where([data-page~='ubucon']) .ubu-glance__mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:where([data-page~='ubucon']) .ubu-glance__head .ubu-eyebrow {
+  margin-bottom: 7px;
+}
+
+:where([data-page~='ubucon']) .ubu-glance__head h3 {
+  color: var(--brand-night);
+  font-family: var(--font-inter);
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+:where([data-page~='ubucon']) .ubu-glance__stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:where([data-page~='ubucon']) .ubu-stat {
+  padding: 28px 12px 23px;
+  text-align: center;
+}
+
+:where([data-page~='ubucon']) .ubu-stat:nth-child(odd) {
+  border-right: 1px solid var(--ubu-soft-rule);
+}
+
+:where([data-page~='ubucon']) .ubu-stat:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--ubu-soft-rule);
+}
+
+:where([data-page~='ubucon']) .ubu-stat__number {
+  color: var(--brand-river);
+  font-family: var(--font-inter);
+  font-size: clamp(36px, 4.3vw, 54px);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  line-height: 1;
+}
+
+:where([data-page~='ubucon']) .ubu-stat__number--ubuntu {
+  color: var(--ubu-orange);
+}
+
+:where([data-page~='ubucon']) .ubu-stat dd {
+  margin-top: 9px;
+  color: #5f6f82;
+  font-size: 13px;
+}
+
+:where([data-page~='ubucon']) .ubu-glance__foot {
+  margin-top: 8px;
+  color: #8290a0;
+  text-align: center;
+}
+
+:where([data-page~='ubucon']) .ubu-topics {
+  position: relative;
+  padding-block: clamp(88px, 10vw, 146px);
+  border-top: 1px solid var(--ubu-soft-rule);
+  background-image: linear-gradient(90deg, transparent 49.95%, rgb(25 38 76 / 0.04) 50%, transparent 50.05%);
+}
+
+:where([data-page~='ubucon']) .ubu-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-bottom: clamp(40px, 5.5vw, 74px);
+}
+
+:where([data-page~='ubucon']) .ubu-section-head h2 {
+  margin-top: 13px;
+}
+
+:where([data-page~='ubucon']) .ubu-section-head > p {
+  max-width: 31ch;
+  padding-bottom: 5px;
+  color: #637187;
+  font-size: 16px;
+}
+
+:where([data-page~='ubucon']) .ubu-topics__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+:where([data-page~='ubucon']) .ubu-topic {
+  position: relative;
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: 26px clamp(22px, 2.7vw, 34px) 30px;
+  border: 1px solid rgb(25 38 76 / 0.1);
+  border-top: 3px solid var(--brand-river);
+  border-radius: 4px 22px 4px 4px;
+  background: #fff9e9;
+  transition: transform 260ms var(--ease), box-shadow 260ms var(--ease);
+}
+
+:where([data-page~='ubucon']) .ubu-topic:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px -30px rgb(25 38 76 / 0.54);
+}
+
+:where([data-page~='ubucon']) .ubu-topic--1 {
+  border-top-color: var(--ubu-orange);
+}
+
+:where([data-page~='ubucon']) .ubu-topic--2 {
+  border-top-color: #bf9d3b;
+}
+
+:where([data-page~='ubucon']) .ubu-topic__number {
+  color: #8290a0;
+}
+
+:where([data-page~='ubucon']) .ubu-topic__glyph {
+  position: absolute;
+  top: 25px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  border: 1px solid rgb(58 93 133 / 0.23);
+  border-radius: 50%;
+  transform: rotate(-28deg);
+}
+
+:where([data-page~='ubucon']) .ubu-topic__glyph span {
+  width: 5px;
+  height: 18px;
+  border: 1px solid var(--brand-river);
+  border-radius: 50%;
+}
+
+:where([data-page~='ubucon']) .ubu-topic__glyph span:nth-child(2) {
+  height: 26px;
+}
+
+:where([data-page~='ubucon']) .ubu-topic--1 .ubu-topic__glyph {
+  border-color: rgb(233 84 32 / 0.28);
+}
+
+:where([data-page~='ubucon']) .ubu-topic--1 .ubu-topic__glyph span {
+  border-color: var(--ubu-orange);
+}
+
+:where([data-page~='ubucon']) .ubu-topic h3 {
+  max-width: 19ch;
+  margin-top: auto;
+  color: var(--brand-night);
+  font-family: var(--font-inter);
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+:where([data-page~='ubucon']) .ubu-topic p {
+  margin-top: 12px;
+  color: #637187;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+:where([data-page~='ubucon']) .ubu-world {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(88px, 10vw, 142px);
+  background:
+    radial-gradient(ellipse at 85% 46%, rgb(58 93 133 / 0.24), transparent 42%),
+    #19264c;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-world.f-night {
+  background:
+    radial-gradient(ellipse at 85% 46%, rgb(58 93 133 / 0.34), transparent 42%),
+    #08101a;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-hero.f-river {
+  background:
+    radial-gradient(ellipse at 88% 80%, rgb(243 200 87 / 0.12), transparent 28%),
+    linear-gradient(126deg, #0e253b 0%, #1a3652 60%, #112940 100%);
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-join.f-river {
+  background: linear-gradient(118deg, #0e253b, #1a3652 62%, #13293f);
+}
+
+:where([data-page~='ubucon']) .ubu-world__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1fr);
+  align-items: center;
+  gap: clamp(50px, 9vw, 132px);
+}
+
+:where([data-page~='ubucon']) .ubu-world .ubu-eyebrow,
+:where([data-page~='ubucon']) .ubu-join .ubu-eyebrow {
+  color: var(--brand-sun);
+}
+
+:where([data-page~='ubucon']) .ubu-world h2,
+:where([data-page~='ubucon']) .ubu-join h2 {
+  color: var(--brand-cream);
+}
+
+:where([data-page~='ubucon']) .ubu-world h2 span {
+  color: var(--brand-sun);
+}
+
+:where([data-page~='ubucon']) .ubu-world__copy > p:not(.ubu-eyebrow) {
+  max-width: 49ch;
+  margin-top: 24px;
+  color: #c3ccda;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+:where([data-page~='ubucon']) .ubu-world__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid rgb(244 237 218 / 0.5);
+  color: var(--brand-cream);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: gap 180ms var(--ease), color 180ms;
+}
+
+:where([data-page~='ubucon']) .ubu-world__link:hover {
+  gap: 18px;
+  color: var(--brand-sun);
+}
+
+:where([data-page~='ubucon']) .ubu-world__copy > p.ubu-world__local {
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+:where([data-page~='ubucon']) .ubu-world__local a {
+  color: var(--brand-cream);
+  text-underline-offset: 3px;
+}
+
+:where([data-page~='ubucon']) .ubu-world__local a:hover {
+  color: var(--ubu-orange);
+}
+
+:where([data-page~='ubucon']) .ubu-world__globe {
+  position: relative;
+  display: grid;
+  min-height: 370px;
+  place-items: center;
+}
+
+:where([data-page~='ubucon']) .ubu-world__globe > svg {
+  width: min(100%, 420px);
+  overflow: visible;
+  stroke: rgb(244 237 218 / 0.36);
+  stroke-width: 1;
+}
+
+:where([data-page~='ubucon']) .ubu-world__globe > svg .ubu-world__route {
+  stroke: var(--brand-sun);
+  stroke-dasharray: 5 7;
+  stroke-width: 2;
+}
+
+:where([data-page~='ubucon']) .ubu-world__globe > svg .ubu-world__pin {
+  fill: var(--ubu-orange);
+  stroke: var(--brand-cream);
+  stroke-width: 2;
+}
+
+:where([data-page~='ubucon']) .ubu-world__label {
+  position: absolute;
+  right: 1%;
+  bottom: 8%;
+  padding: 10px 12px;
+  border: 1px solid rgb(244 237 218 / 0.25);
+  background: #243765;
+  color: var(--brand-sun);
+}
+
+:where([data-page~='ubucon']) .ubu-world__logo {
+  position: absolute;
+  top: 14%;
+  left: 10%;
+  width: 68px;
+  height: 68px;
+  overflow: hidden;
+  border: 4px solid #f4edda;
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px rgb(244 237 218 / 0.09);
+}
+
+:where([data-page~='ubucon']) .ubu-world__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:where([data-page~='ubucon']) .ubu-schedule {
+  padding-block: clamp(88px, 10vw, 144px);
+}
+
+:where([data-page~='ubucon']) .ubu-section-head--schedule {
+  margin-bottom: 42px;
+}
+
+:where([data-page~='ubucon']) .ubu-day-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 19px 22px;
+  border: 1px solid rgb(25 38 76 / 0.12);
+  border-radius: 4px 18px 4px 4px;
+  background: #fff9e9;
+}
+
+:where([data-page~='ubucon']) .ubu-day-banner__icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 13px 13px 13px 4px;
+}
+
+:where([data-page~='ubucon']) .ubu-day-banner__icon img {
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  object-fit: contain;
+}
+
+:where([data-page~='ubucon']) .ubu-day-banner > div {
+  display: grid;
+  gap: 3px;
+}
+
+:where([data-page~='ubucon']) .ubu-day-banner strong {
+  color: var(--brand-night);
+  font-size: 16px;
+}
+
+:where([data-page~='ubucon']) .ubu-day-banner > div span {
+  color: #637187;
+  font-size: 13px;
+}
+
+:where([data-page~='ubucon']) .ubu-day-banner__tag {
+  margin-left: auto;
+  padding: 7px 9px;
+  border: 1px solid rgb(233 84 32 / 0.28);
+  border-radius: 3px;
+  color: var(--ubu-orange-dark);
+}
+
+:where([data-page~='ubucon']) .ubu-schedule__note {
+  margin: 22px auto 42px;
+  color: #718096;
+  font-size: 13px;
+  text-align: center;
+}
+
+:where([data-page~='ubucon']) .ubu-schedule__list {
+  display: grid;
+  gap: 14px;
+}
+
+:where([data-page~='ubucon']) .ubu-schedule__row {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 17px;
+}
+
+:where([data-page~='ubucon']) .ubu-schedule__rail {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 22px;
+  color: var(--ubu-orange-dark);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+:where([data-page~='ubucon']) .ubu-session {
+  position: relative;
+  padding: clamp(20px, 2.5vw, 29px) clamp(20px, 3vw, 34px);
+  border: 1px solid rgb(25 38 76 / 0.11);
+  border-radius: 5px 20px 5px 5px;
+  background: #fff9e9;
+  box-shadow: 0 10px 28px -27px rgb(25 38 76 / 0.5);
+}
+
+:where([data-page~='ubucon']) .ubu-session__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+:where([data-page~='ubucon']) .ubu-session__type {
+  padding: 5px 9px 4px;
+  border-radius: 3px;
+  background: #dbe7ef;
+  color: #29486d;
+  font-family: var(--font-tag);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:where([data-page~='ubucon']) .ubu-session__type--keynote {
+  background: #f9e2d8;
+  color: #ae3f1d;
+}
+
+:where([data-page~='ubucon']) .ubu-session__type--workshop {
+  background: #e2e9d9;
+  color: #3d633e;
+}
+
+:where([data-page~='ubucon']) .ubu-session__type--panel {
+  background: #eee3c4;
+  color: #70571d;
+}
+
+:where([data-page~='ubucon']) .ubu-session__type--lightning {
+  background: #f8eab9;
+  color: #725c16;
+}
+
+:where([data-page~='ubucon']) .ubu-session__time {
+  color: #718096;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+:where([data-page~='ubucon']) .ubu-session h3 {
+  max-width: 68ch;
+  margin-top: 15px;
+  color: var(--brand-night);
+  font-family: var(--font-inter);
+  font-size: clamp(19px, 2.1vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+}
+
+:where([data-page~='ubucon']) .ubu-session__description {
+  max-width: 74ch;
+  margin-top: 8px;
+  color: #637187;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+:where([data-page~='ubucon']) .ubu-session__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-top: 19px;
+  padding-top: 15px;
+  border-top: 1px solid rgb(25 38 76 / 0.1);
+}
+
+:where([data-page~='ubucon']) .ubu-session__speakers,
+:where([data-page~='ubucon']) .ubu-session__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+:where([data-page~='ubucon']) .ubu-speaker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand-river);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:where([data-page~='ubucon']) .ubu-speaker__photo,
+:where([data-page~='ubucon']) .ubu-speaker__initial {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgb(25 38 76 / 0.14);
+  border-radius: 50%;
+  background: #e6e4d8;
+  color: var(--brand-night);
+  object-fit: cover;
+}
+
+:where([data-page~='ubucon']) .ubu-session__fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #718096;
+  font-size: 12px;
+}
+
+:where([data-page~='ubucon']) .ubu-session__fact svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--ubu-orange-dark);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+:where([data-page~='ubucon']) .ubu-break {
+  display: grid;
+  grid-template-columns: 86px 30px auto minmax(30px, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  color: #637187;
+}
+
+:where([data-page~='ubucon']) .ubu-break time {
+  color: #637187;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+:where([data-page~='ubucon']) .ubu-break__icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgb(233 84 32 / 0.24);
+  border-radius: 50%;
+  color: var(--ubu-orange-dark);
+}
+
+:where([data-page~='ubucon']) .ubu-break__icon svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+:where([data-page~='ubucon']) .ubu-break__label {
+  padding: 0 8px;
+  font-size: 13px;
+}
+
+:where([data-page~='ubucon']) .ubu-break__line {
+  height: 1px;
+  background: rgb(25 38 76 / 0.13);
+}
+
+:where([data-page~='ubucon']) .ubu-join {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(72px, 8vw, 112px);
+  background: linear-gradient(118deg, #29486d, #3a5d85 62%, #293f67);
+  text-align: center;
+}
+
+:where([data-page~='ubucon']) .ubu-join__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+}
+
+:where([data-page~='ubucon']) .ubu-join__mark {
+  display: grid;
+  width: 82px;
+  height: 82px;
+  place-items: center;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 3px solid rgb(244 237 218 / 0.62);
+  border-radius: 23px 23px 23px 6px;
+  box-shadow: 0 0 0 8px rgb(244 237 218 / 0.08);
+  transform: rotate(-4deg);
+}
+
+:where([data-page~='ubucon']) .ubu-join__mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: rotate(4deg) scale(1.1);
+}
+
+:where([data-page~='ubucon']) .ubu-join h2 {
+  margin-top: 13px;
+  font-size: clamp(42px, 6.5vw, 82px);
+}
+
+:where([data-page~='ubucon']) .ubu-join h2 span {
+  color: var(--brand-sun);
+}
+
+:where([data-page~='ubucon']) .ubu-join__inner > p:not(.ubu-eyebrow) {
+  max-width: 75ch;
+  margin-top: 17px;
+  color: #d5dce5;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.6;
+}
+
+:where([data-page~='ubucon']) .ubu-join__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  margin-top: 28px;
+  padding: 0 20px;
+  border: 1px solid var(--brand-sun);
+  border-radius: 4px;
+  background: var(--brand-sun);
+  color: var(--brand-night);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 180ms var(--ease), background 180ms;
+}
+
+:where([data-page~='ubucon']) .ubu-join__button:hover {
+  transform: translateY(-2px);
+  background: #ffda76;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-page {
+  --ubu-muted: #aab6c8;
+  --ubu-soft-rule: rgb(244 237 218 / 0.13);
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-about,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-topics,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-schedule {
+  background: #111a26;
+  color: var(--brand-cream);
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-about__copy h2,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-section-head h2,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-topic h3,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-glance__head h3,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-day-banner strong,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session h3 {
+  color: var(--brand-cream);
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-about__copy h2 span,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-section-head h2 span {
+  color: #a9c8e1;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-about__copy > p:not(.ubu-eyebrow),
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-section-head > p,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-topic p,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-stat dd,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-day-banner > div span,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session__description {
+  color: #c2ccd9;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-glance,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-topic,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-day-banner,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session {
+  border-color: rgb(244 237 218 / 0.12);
+  background: #202b3a;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-topic {
+  border-top-color: #8bb4d8;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-topic--1 {
+  border-top-color: var(--ubu-orange);
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-topic--2 {
+  border-top-color: var(--brand-sun);
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-glance__head,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session__foot,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-stat:nth-child(odd),
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-stat:nth-child(-n + 2) {
+  border-color: rgb(244 237 218 / 0.12);
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-stat__number {
+  color: #a9c8e1;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-stat__number--ubuntu {
+  color: #ff8156;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session__type {
+  background: #2a4661;
+  color: #d7e9f4;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session__type--keynote {
+  background: #5c302c;
+  color: #ffc0a8;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session__type--workshop {
+  background: #264738;
+  color: #bde2ca;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session__type--panel,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session__type--lightning {
+  background: #4a4125;
+  color: #f2dfa2;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-schedule__rail,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session__fact svg,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-break__icon {
+  color: #ff8156;
+  stroke: #ff8156;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-break__line {
+  background: rgb(244 237 218 / 0.14);
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-break,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-break time,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-break__label,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session__time,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-session__fact {
+  color: #bec7d1;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-speaker {
+  color: #a9c8e1;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-eyebrow {
+  color: #ff9a70;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-world .ubu-eyebrow,
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-join .ubu-eyebrow {
+  color: var(--brand-sun);
+}
+
+@media (max-width: 900px) {
+  :where([data-page~='ubucon']) .ubu-hero {
+    min-height: 0;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 0.55fr);
+    gap: 24px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__art {
+    min-height: 275px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__orbit {
+    width: 270px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-about__grid,
+  :where([data-page~='ubucon']) .ubu-world__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.82fr);
+    gap: 40px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-topics__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  :where([data-page~='ubucon']) .ubu-hero {
+    padding-top: 54px;
+    padding-bottom: 84px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-kicker {
+    max-width: 35ch;
+    margin-bottom: 22px;
+    font-size: 10px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero h1 {
+    font-size: clamp(61px, 17vw, 94px);
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__lede {
+    margin-top: 17px;
+    font-size: 18px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__byline {
+    margin-top: 16px;
+    font-size: 12px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__jump {
+    margin-top: 23px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__art {
+    min-height: 230px;
+    margin-top: 6px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__orbit {
+    width: 230px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__logo-frame {
+    width: 132px;
+    border-radius: 27% 27% 27% 8px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__art-tag {
+    top: 13%;
+    right: 14%;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__art-index {
+    bottom: 10%;
+    left: 14%;
+  }
+
+  :where([data-page~='ubucon']) .ubu-hero__date {
+    padding-inline: var(--gutter);
+    font-size: 11px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-about {
+    padding-block: 76px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-about__grid,
+  :where([data-page~='ubucon']) .ubu-world__inner {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-about__copy h2,
+  :where([data-page~='ubucon']) .ubu-section-head h2,
+  :where([data-page~='ubucon']) .ubu-world h2 {
+    font-size: clamp(39px, 12vw, 58px);
+  }
+
+  :where([data-page~='ubucon']) .ubu-about__copy > p:not(.ubu-eyebrow) {
+    margin-top: 17px;
+    font-size: 15px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-glance {
+    padding: 24px 20px;
+    border-top-right-radius: 28px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-stat {
+    padding: 22px 8px 19px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-topics,
+  :where([data-page~='ubucon']) .ubu-schedule,
+  :where([data-page~='ubucon']) .ubu-world {
+    padding-block: 76px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-section-head {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-section-head > p {
+    font-size: 14px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-topics__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-topic {
+    min-height: 228px;
+    padding: 22px 23px 24px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-topic h3 {
+    max-width: 23ch;
+    font-size: 22px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-world__globe {
+    min-height: 300px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-world__globe > svg {
+    width: min(100%, 330px);
+  }
+
+  :where([data-page~='ubucon']) .ubu-world__logo {
+    top: 6%;
+    left: 5%;
+    width: 55px;
+    height: 55px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-world__label {
+    right: 0;
+    bottom: 1%;
+    font-size: 8px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-section-head--schedule {
+    margin-bottom: 27px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-day-banner {
+    gap: 11px;
+    padding: 14px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-day-banner__icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-day-banner strong {
+    font-size: 14px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-day-banner > div span {
+    max-width: 26ch;
+    font-size: 11px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-day-banner__tag {
+    padding: 6px;
+    font-size: 8px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-schedule__note {
+    margin: 18px 0 26px;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  :where([data-page~='ubucon']) .ubu-schedule__list {
+    gap: 11px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-schedule__row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-schedule__rail {
+    justify-content: flex-start;
+    padding: 0 0 0 5px;
+    font-size: 11px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-session {
+    padding: 18px 17px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-session h3 {
+    margin-top: 12px;
+    font-size: 19px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-session__description {
+    font-size: 13px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-session__foot {
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 13px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-session__facts {
+    gap: 8px 11px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-break {
+    grid-template-columns: 1fr auto minmax(20px, 1fr);
+    gap: 10px;
+    min-height: 52px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-break time {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  :where([data-page~='ubucon']) .ubu-break__icon {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  :where([data-page~='ubucon']) .ubu-break__label {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0;
+    font-size: 12px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-break__line {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  :where([data-page~='ubucon']) .ubu-join {
+    padding-block: 68px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-join h2 {
+    font-size: clamp(40px, 12vw, 62px);
+  }
+
+  :where([data-page~='ubucon']) .ubu-join__inner > p:not(.ubu-eyebrow) {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 900px) {
+  :where([data-page~='ubucon']) .ub-hero {
+    min-height: calc(100svh - var(--ub-bar));
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__frame {
+    display: flex;
+    min-height: inherit;
+    flex-direction: column;
+    align-items: stretch;
+    padding: clamp(25px, 4vh, 42px) clamp(24px, 6vw, 58px) 16px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__topline {
+    min-height: 44px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__copy {
+    max-width: 680px;
+    margin-top: clamp(44px, 8svh, 76px);
+    padding-bottom: clamp(22px, 4vh, 44px);
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__title {
+    font-size: clamp(70px, 10vw, 94px);
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__lede {
+    max-width: 38ch;
+    font-size: clamp(16px, 2vw, 19px);
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__stage {
+    position: absolute;
+    top: 8%;
+    right: -8%;
+    width: min(63vw, 470px);
+    margin: 0;
+    opacity: 0.78;
+    pointer-events: none;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__stage-index {
+    right: 11%;
+    bottom: 22%;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__footer-center {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  :where([data-page~='ubucon']) .ub-hero__frame {
+    padding: 20px 22px 12px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__topline {
+    min-height: 38px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__kicker {
+    max-width: 27ch;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__year {
+    font-size: 8px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__year strong {
+    font-size: 16px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__copy {
+    margin-top: clamp(74px, 14svh, 116px);
+    padding-bottom: 28px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__overline {
+    max-width: 32ch;
+    margin-bottom: 16px;
+    font-size: 9px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__title {
+    font-size: clamp(58px, 16.5vw, 86px);
+    line-height: 0.84;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__lede {
+    max-width: 31ch;
+    margin-top: 18px;
+    font-size: 15px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__organizers {
+    gap: 7px 9px;
+    margin-top: 18px;
+    padding: 9px 10px 25px 9px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__organizer-logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__organizer-name {
+    font-size: 12px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__organizer-caption {
+    right: 10px;
+    bottom: 6px;
+    font-size: 7px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__actions {
+    gap: 10px 18px;
+    margin-top: 18px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__primary {
+    min-height: 45px;
+    font-size: 13px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__secondary {
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__stage {
+    top: 7%;
+    right: -19%;
+    width: min(79vw, 350px);
+    opacity: 0.62;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__seal {
+    width: 54%;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__orbit-label {
+    min-height: 27px;
+    padding-inline: 8px;
+    font-size: 7px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__orbit-label--top {
+    top: 13%;
+    right: 6%;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__orbit-label--bottom {
+    bottom: 15%;
+    left: 4%;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__stage-index {
+    display: none;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__footer {
+    min-height: 42px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__footer a {
+    gap: 6px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__loom-thread {
+    width: 120vw;
+    height: 72vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-page~='ubucon']) .ub-hero__orbit-spin,
+  :where([data-page~='ubucon']) .ub-hero__seal-frame,
+  :where([data-page~='ubucon']) .ub-hero__loom-thread {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-page~='ubucon']) .ubu-topic,
+  :where([data-page~='ubucon']) .ubu-hero__jump,
+  :where([data-page~='ubucon']) .ubu-world__link,
+  :where([data-page~='ubucon']) .ubu-join__button {
+    transition: none;
+  }
+}
+
+/* UbuCon hero: home-page Wouri blue, one Cameroon emblem and the woven Douala sculpture. */
+:where([data-page~='ubucon']) .ub-hero {
+  --ub-bar: 104px;
+  --ub-paper: #f4edda;
+  --ub-deep: #19264c;
+  --ub-sun: #f3c857;
+  --ub-orange: #e95420;
+  min-height: calc(100svh - var(--ub-bar));
+  background: #3a5d85;
+}
+
+:where([data-page~='ubucon']) .ub-hero::before,
+:where([data-page~='ubucon']) .ub-hero::after {
+  display: none;
+}
+
+:where([data-page~='ubucon']) .ub-hero__frame {
+  grid-template-columns: minmax(0, 1.03fr) minmax(360px, 0.97fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: inherit;
+  padding: clamp(28px, 5vh, 64px) clamp(24px, 6.2vw, 96px);
+}
+
+:where([data-page~='ubucon']) .ub-hero__copy {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  max-width: 700px;
+  padding: 0;
+}
+
+:where([data-page~='ubucon']) .ub-hero__title {
+  font-size: clamp(88px, 9.45vw, 138px);
+}
+
+:where([data-page~='ubucon']) .ub-hero__lede {
+  max-width: 38ch;
+  margin-top: clamp(22px, 3.2vh, 34px);
+  color: #e1e8ef;
+  font-size: clamp(17px, 1.5vw, 21px);
+}
+
+:where([data-page~='ubucon']) .ub-hero__actions {
+  margin-top: 29px;
+}
+
+:where([data-page~='ubucon']) .ub-hero__stage {
+  grid-column: 2;
+  grid-row: 1;
+  width: min(48vw, calc(100svh - var(--ub-bar) - 56px), 690px);
+  margin: 0 -5% 0 0;
+}
+
+:where([data-page~='ubucon']) .ub-hero__stage-wash,
+:where([data-page~='ubucon']) .ub-hero__orbit,
+:where([data-page~='ubucon']) .ub-hero__year-ghost,
+:where([data-page~='ubucon']) .ub-hero__orbit-label,
+:where([data-page~='ubucon']) .ub-hero__stage-index {
+  display: none;
+}
+
+:where([data-page~='ubucon']) .ub-hero__statue {
+  position: absolute;
+  right: 8%;
+  bottom: -12%;
+  width: auto;
+  max-width: none;
+  height: 112%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 28px rgb(15 30 52 / 0.16));
+}
+
+:where([data-page~='ubucon']) .ub-hero__seal {
+  position: absolute;
+  top: 28%;
+  left: 3%;
+  width: clamp(160px, 18vw, 230px);
+  transform: rotate(-5deg);
+  filter: drop-shadow(0 18px 16px rgb(18 38 62 / 0.24));
+}
+
+:where([data-page~='ubucon']) .ub-hero__seal-frame {
+  width: 100%;
+  border: 9px solid var(--ub-paper);
+  border-radius: 10px 10px 10px 3px;
+  background: var(--ub-paper);
+  box-shadow: 0 0 0 1px rgb(25 38 76 / 0.2), 7px 8px 0 rgb(243 200 87 / 0.92);
+  animation: ubu-seal-float 5.2s ease-in-out 1.2s infinite;
+}
+
+:where([data-page~='ubucon']) .ub-hero__seal-frame img {
+  display: block;
+}
+
+:where([data-page~='ubucon']) .ub-hero__date-stamp {
+  position: absolute;
+  right: 5%;
+  bottom: 16%;
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 0 13px;
+  background: var(--ub-sun);
+  box-shadow: 0 8px 5px rgb(0 0 0 / 0.15);
+  color: var(--ub-deep);
+  font-size: 9px;
+  font-weight: 600;
+  transform: rotate(4deg);
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ub-hero {
+  background: #2a4661;
+}
+
+@media (min-width: 960px) {
+  :where([data-page~='ubucon']) .ub-hero {
+    --ub-bar: max(84px, calc(104 * var(--u, 1px)));
+  }
+}
+
+@media (max-width: 900px) {
+  :where([data-page~='ubucon']) .ub-hero__frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    padding: clamp(24px, 4vh, 42px) clamp(24px, 6vw, 58px);
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__copy {
+    width: 100%;
+    max-width: 690px;
+    padding-right: clamp(160px, 30vw, 260px);
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__title {
+    font-size: clamp(76px, 10vw, 104px);
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__stage {
+    position: absolute;
+    top: 0;
+    right: -5%;
+    width: min(62vw, 480px);
+    margin: 0;
+    opacity: 0.86;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__statue {
+    right: 3%;
+    height: 106%;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__seal {
+    top: 30%;
+    left: 1%;
+    width: clamp(138px, 27vw, 200px);
+  }
+}
+
+@media (max-width: 520px) {
+  :where([data-page~='ubucon']) .ub-hero {
+    --ub-bar: 76px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__frame {
+    display: flex;
+    min-height: inherit;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 20px 22px 32px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__stage {
+    top: 0;
+    right: -8%;
+    width: min(67vw, 300px);
+    opacity: 1;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__statue {
+    right: 3%;
+    height: 100%;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__seal {
+    top: 28%;
+    left: 3%;
+    width: 46%;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__seal-frame {
+    border-width: 6px;
+    box-shadow: 0 0 0 1px rgb(25 38 76 / 0.2), 5px 6px 0 rgb(243 200 87 / 0.92);
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__date-stamp {
+    right: 4%;
+    bottom: 10%;
+    min-height: 31px;
+    padding-inline: 9px;
+    font-size: 8px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__copy {
+    margin-top: calc(min(67vw, 300px) + 8px);
+    padding: 0;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__title {
+    font-size: clamp(58px, 16.5vw, 86px);
+    line-height: 0.84;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__lede {
+    max-width: 34ch;
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__actions {
+    gap: 10px 18px;
+    margin-top: 18px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__primary {
+    min-height: 45px;
+    font-size: 13px;
+  }
+
+  :where([data-page~='ubucon']) .ub-hero__secondary {
+    min-height: 40px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-page~='ubucon']) .ub-hero__seal-frame {
+    animation: none;
+  }
+}
+
+/* Editorial sections: real community photography, open typography, restrained accents. */
+:where([data-page~='ubucon']) .ubu-about {
+  padding-block: clamp(78px, 9vw, 128px);
+}
+
+:where([data-page~='ubucon']) .ubu-about__grid {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(42px, 7vw, 96px);
+}
+
+:where([data-page~='ubucon']) .ubu-about__copy h2,
+:where([data-page~='ubucon']) .ubu-section-head h2,
+:where([data-page~='ubucon']) .ubu-world h2,
+:where([data-page~='ubucon']) .ubu-join h2 {
+  font-size: clamp(40px, 5vw, 68px);
+}
+
+:where([data-page~='ubucon']) .ubu-about__copy > p:not(.ubu-eyebrow) {
+  font-size: 15px;
+}
+
+:where([data-page~='ubucon']) .ubu-about__photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  margin: 0;
+  background: #243765;
+}
+
+:where([data-page~='ubucon']) .ubu-about__photo::after {
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgb(8 14 32 / 0.7));
+  content: '';
+  pointer-events: none;
+}
+
+:where([data-page~='ubucon']) .ubu-about__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transition: transform 900ms var(--ease);
+}
+
+:where([data-page~='ubucon']) .ubu-about__photo:hover img {
+  transform: scale(1.025);
+}
+
+:where([data-page~='ubucon']) .ubu-about__photo figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  bottom: 17px;
+  left: 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:where([data-page~='ubucon']) .ubu-about__photo figcaption .ubu-mono {
+  color: #f3c857;
+  font-size: 9px;
+}
+
+:where([data-page~='ubucon']) .ubu-glance {
+  margin-top: clamp(42px, 6vw, 72px);
+  border: 0;
+  border-top: 1px solid var(--ubu-soft-rule);
+  border-bottom: 1px solid var(--ubu-soft-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:where([data-page~='ubucon']) .ubu-glance::after {
+  display: none;
+}
+
+:where([data-page~='ubucon']) .ubu-glance__stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+:where([data-page~='ubucon']) .ubu-stat {
+  padding: 22px 14px 20px;
+  text-align: left;
+}
+
+:where([data-page~='ubucon']) .ubu-stat + .ubu-stat {
+  border-left: 1px solid var(--ubu-soft-rule);
+}
+
+:where([data-page~='ubucon']) .ubu-stat:nth-child(odd),
+:where([data-page~='ubucon']) .ubu-stat:nth-child(-n + 2) {
+  border-right: 0;
+  border-bottom: 0;
+}
+
+:where([data-page~='ubucon']) .ubu-stat__number {
+  font-size: clamp(35px, 4vw, 52px);
+}
+
+:where([data-page~='ubucon']) .ubu-stat dd {
+  max-width: 15ch;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+:where([data-page~='ubucon']) .ubu-topics {
+  padding-block: clamp(78px, 9vw, 128px);
+  border-top: 0;
+  background-image: none;
+}
+
+:where([data-page~='ubucon']) .ubu-section-head {
+  margin-bottom: clamp(32px, 4vw, 54px);
+}
+
+:where([data-page~='ubucon']) .ubu-topics__grid {
+  gap: 0 32px;
+  border-top: 1px solid var(--ubu-soft-rule);
+}
+
+:where([data-page~='ubucon']) .ubu-topic {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  column-gap: 12px;
+  padding: 24px 0 27px;
+  border: 0;
+  border-bottom: 1px solid var(--ubu-soft-rule);
+  border-radius: 0;
+  background: transparent;
+  transition: none;
+}
+
+:where([data-page~='ubucon']) .ubu-topic:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+:where([data-page~='ubucon']) .ubu-topic__number {
+  grid-row: 1 / span 2;
+  padding-top: 4px;
+  color: var(--ubu-orange-dark);
+  font-size: 11px;
+}
+
+:where([data-page~='ubucon']) .ubu-topic h3 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.15;
+}
+
+:where([data-page~='ubucon']) .ubu-topic p {
+  grid-column: 2;
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+:where([data-page~='ubucon']) .ubu-world {
+  padding-block: clamp(78px, 9vw, 128px);
+  background: #19264c;
+}
+
+:where([data-page~='ubucon']) .ubu-world__inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: clamp(44px, 8vw, 112px);
+}
+
+:where([data-page~='ubucon']) .ubu-world h2 {
+  max-width: 12ch;
+  color: var(--brand-cream);
+}
+
+:where([data-page~='ubucon']) .ubu-world h2 span {
+  color: var(--brand-sun);
+}
+
+:where([data-page~='ubucon']) .ubu-world__word {
+  position: relative;
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 0 28px clamp(20px, 4vw, 52px);
+  border-left: 1px solid rgb(244 237 218 / 0.28);
+}
+
+:where([data-page~='ubucon']) .ubu-world__word > span {
+  color: var(--brand-cream);
+  font-family: var(--font-inter);
+  font-size: clamp(58px, 9vw, 118px);
+  font-weight: 900;
+  letter-spacing: -0.09em;
+  line-height: 0.82;
+}
+
+:where([data-page~='ubucon']) .ubu-world__word > span + span {
+  margin-top: 10px;
+  color: var(--brand-sun);
+}
+
+:where([data-page~='ubucon']) .ubu-world__word i {
+  position: absolute;
+  top: 20px;
+  right: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--ubu-orange);
+}
+
+:where([data-page~='ubucon']) .ubu-world__word small {
+  margin-top: 24px;
+  color: #c3ccda;
+  font-size: 9px;
+}
+
+:where([data-page~='ubucon']) .ubu-join {
+  padding-block: clamp(70px, 8vw, 110px);
+  background: #3a5d85;
+}
+
+:where([data-page~='ubucon']) .ubu-join__inner {
+  max-width: 900px;
+}
+
+:where([data-page~='ubucon']) .ubu-join h2 {
+  max-width: 16ch;
+  margin-top: 14px;
+  font-size: clamp(40px, 5.5vw, 72px);
+}
+
+:where([data-page~='ubucon']) .ubu-join__inner > p:not(.ubu-eyebrow) {
+  max-width: 60ch;
+  font-size: 16px;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-about__photo {
+  background: #1d293a;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-glance {
+  border-color: rgb(244 237 218 / 0.14);
+  background: transparent;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-stat + .ubu-stat {
+  border-left-color: rgb(244 237 218 / 0.14);
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-topic {
+  border-bottom-color: rgb(244 237 218 / 0.14);
+  background: transparent;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-topic__number {
+  color: #ff9a70;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-world {
+  background: #08101a;
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-world__word {
+  border-color: rgb(244 237 218 / 0.2);
+}
+
+:root[data-theme='dark'] :where([data-page~='ubucon']) .ubu-join {
+  background: #2a4661;
+}
+
+@media (max-width: 900px) {
+  :where([data-page~='ubucon']) .ubu-about__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 36px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-world__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 36px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-topic {
+    min-height: 0;
+    padding: 21px 0 23px;
+  }
+}
+
+@media (max-width: 650px) {
+  :where([data-page~='ubucon']) .ubu-about {
+    padding-block: 72px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-about__grid {
+    grid-template-columns: 1fr;
+    gap: 29px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-about__photo {
+    aspect-ratio: 16 / 10;
+  }
+
+  :where([data-page~='ubucon']) .ubu-glance {
+    margin-top: 34px;
+    padding: 0;
+  }
+
+  :where([data-page~='ubucon']) .ubu-glance__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where([data-page~='ubucon']) .ubu-stat {
+    min-height: 100px;
+    padding: 17px 12px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-stat + .ubu-stat {
+    border-left: 0;
+  }
+
+  :where([data-page~='ubucon']) .ubu-stat:nth-child(even) {
+    border-left: 1px solid var(--ubu-soft-rule);
+  }
+
+  :where([data-page~='ubucon']) .ubu-stat:nth-child(n + 3) {
+    border-top: 1px solid var(--ubu-soft-rule);
+  }
+
+  :where([data-page~='ubucon']) .ubu-topics,
+  :where([data-page~='ubucon']) .ubu-world {
+    padding-block: 72px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-topics__grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  :where([data-page~='ubucon']) .ubu-topic {
+    grid-template-columns: 40px minmax(0, 1fr);
+    padding-block: 19px 22px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-world__inner {
+    grid-template-columns: 1fr;
+    gap: 33px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-world__word {
+    min-height: 220px;
+    padding-left: 22px;
+  }
+
+  :where([data-page~='ubucon']) .ubu-world__word > span {
+    font-size: clamp(62px, 18vw, 94px);
+  }
+
+  :where([data-page~='ubucon']) .ubu-join {
+    padding-block: 66px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-page~='ubucon']) .ubu-about__photo img {
+    transition: none;
+  }
+}
+
+/* the programme is not out yet: two ways forward under the banner */
+:where([data-page~='ubucon']) .ubu-soon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 28px;
+}
+
+:where([data-page~='ubucon']) .ubu-soon-actions__past {
+  color: var(--ink);
+}
+
+/* ——— UbuCon hero (UbuConHero.tsx) ———
+ * The title and facts on the left; the statue rises from the bottom edge in front of one thin ring,
+ * with the emblem as a paper sticker. Navy in both themes. */
+
+:where([data-page~='ubucon']) .ubx {
+  --ubx-paper: #f4edda;
+  --ubx-sun: #f3c857;
+  --ubx-orange: #e95420;
+  --ubx-copy: #c9d3df;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(60% 70% at 78% 62%, rgb(58 93 133 / 0.55), transparent 70%),
+    linear-gradient(160deg, #142041 0%, #19264c 55%, #1e2f57 100%);
+  color: var(--ubx-paper);
+  font-family: var(--font-inter);
+}
+
+:where([data-page~='ubucon']) .ubx__in {
+  display: grid;
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding: clamp(40px, 9vw, 64px) var(--gutter, 24px) 0;
+}
+
+:where([data-page~='ubucon']) .ubx__copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+:where([data-page~='ubucon']) .ubx-title {
+  margin: 0;
+  color: var(--ubx-paper);
+  font-size: clamp(46px, 14vw, 84px);
+  font-variation-settings: 'opsz' 32;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.86;
+}
+
+:where([data-page~='ubucon']) .ubx-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.04em 0.07em 0;
+}
+
+:where([data-page~='ubucon']) .ubx-mask--sun {
+  color: var(--ubx-sun);
+}
+
+:where([data-page~='ubucon']) .ubx-line {
+  display: block;
+  white-space: nowrap;
+}
+
+:where([data-page~='ubucon']) .ubx-period {
+  color: var(--ubx-orange);
+}
+
+:where([data-page~='ubucon']) .ubx-lede {
+  max-width: 40ch;
+  margin-top: clamp(20px, 3vw, 30px);
+  color: var(--ubx-copy);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+:where([data-page~='ubucon']) .ubx-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.7em;
+  width: fit-content;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(244 237 218 / 0.2);
+  color: var(--ubx-paper);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+:where([data-page~='ubucon']) .ubx-meta__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ubx-orange);
+}
+
+:where([data-page~='ubucon']) .ubx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 28px;
+}
+
+:where([data-page~='ubucon']) .ubx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 50px;
+  padding: 0 18px 0 22px;
+  border-radius: 4px;
+  background: var(--ubx-sun);
+  color: #19264c;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: 0 12px 24px -14px rgb(0 0 0 / 0.6);
+  transition: transform 220ms var(--ease), background 220ms;
+}
+
+:where([data-page~='ubucon']) .ubx-btn:hover {
+  transform: translateY(-2px);
+  background: #ffda76;
+}
+
+:where([data-page~='ubucon']) .ubx-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ubx-paper);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(244 237 218 / 0.35);
+  text-underline-offset: 6px;
+  transition: color 200ms, text-decoration-color 200ms;
+}
+
+:where([data-page~='ubucon']) .ubx-link svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ubx-sun);
+  transition: transform 220ms var(--ease);
+}
+
+:where([data-page~='ubucon']) .ubx-link:hover {
+  color: var(--ubx-sun);
+  text-decoration-color: var(--ubx-sun);
+}
+
+:where([data-page~='ubucon']) .ubx-link:hover svg {
+  transform: translateY(3px);
+}
+
+:where([data-page~='ubucon']) .ubx-btn:focus-visible,
+:where([data-page~='ubucon']) .ubx-link:focus-visible {
+  outline: 2px solid var(--ubx-sun);
+  outline-offset: 4px;
+}
+
+/* the stage: ring, statue from the bottom edge, emblem sticker */
+:where([data-page~='ubucon']) .ubx__stage {
+  position: relative;
+  height: 380px;
+  margin-top: 28px;
+}
+
+:where([data-page~='ubucon']) .ubx-ring {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: min(86%, 340px);
+  overflow: visible;
+  translate: -38% 0;
+}
+
+:where([data-page~='ubucon']) .ubx-ring__circle {
+  fill: none;
+  stroke: rgb(244 237 218 / 0.22);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+}
+
+:where([data-page~='ubucon']) .ubx-ring__node {
+  fill: var(--ubx-orange);
+}
+
+:where([data-page~='ubucon']) .ubx-statue {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 16%;
+  width: auto;
+  height: 100%;
+  margin-inline: auto;
+  filter: drop-shadow(0 30px 40px rgb(5 10 25 / 0.55));
+}
+
+:where([data-page~='ubucon']) .ubx-emblem {
+  position: absolute;
+  top: 34%;
+  left: 2%;
+  display: block;
+  width: clamp(124px, 34vw, 212px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 6px solid var(--ubx-paper);
+  border-radius: 6px;
+  background: var(--ubx-paper);
+  transform: rotate(-7deg);
+  box-shadow:
+    0 2px 4px rgb(5 10 25 / 0.25),
+    0 26px 40px -18px rgb(5 10 25 / 0.7);
+}
+
+:where([data-page~='ubucon']) .ubx-emblem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 5%;
+  object-fit: contain;
+}
+
+@media (min-width: 601px) {
+  :where([data-page~='ubucon']) .ubx-title {
+    font-size: clamp(84px, 13vw, 116px);
+  }
+
+  :where([data-page~='ubucon']) .ubx__stage {
+    height: 480px;
+  }
+}
+
+@media (min-width: 960px) {
+  :where([data-page~='ubucon']) .ubx__in {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    min-height: min(calc(100svh - 104px), 860px);
+    padding-top: 0;
+  }
+
+  :where([data-page~='ubucon']) .ubx__copy {
+    padding-block: 64px 96px;
+  }
+
+  :where([data-page~='ubucon']) .ubx-title {
+    font-size: clamp(96px, 9.4vw, 140px);
+  }
+
+  :where([data-page~='ubucon']) .ubx__stage {
+    align-self: stretch;
+    height: auto;
+    min-height: 560px;
+    margin-top: 0;
+  }
+
+  :where([data-page~='ubucon']) .ubx-ring {
+    top: 12%;
+    width: min(88%, 520px);
+  }
+
+  :where([data-page~='ubucon']) .ubx-statue {
+    height: 92%;
+  }
+
+  :where([data-page~='ubucon']) .ubx-emblem {
+    top: auto;
+    bottom: 16%;
+    left: 4%;
+  }
+}

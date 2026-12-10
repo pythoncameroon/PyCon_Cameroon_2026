@@ -1,0 +1,741 @@
+/* ——— the bar ——— */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  transition:
+    background 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+/*
+ * Once the page scrolls under it, the bar lets go of the edges and floats: a rounded sheet of the
+ * page's own surface, slightly see-through, with the content blurred behind it. The sheet is drawn
+ * behind the row (::before), so nothing in the row moves sideways when it appears.
+ */
+.bar[data-stuck] {
+  background: transparent;
+}
+
+.bar__in {
+  position: relative;
+  isolation: isolate;
+}
+
+.bar__in::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 8px max(8px, calc(var(--gutter) - 22px));
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 2px 6px -2px rgb(25 38 76 / 0.12),
+    0 18px 36px -20px rgb(25 38 76 / 0.38);
+  opacity: 0;
+  transform: scale(0.985);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.45s var(--ease);
+  pointer-events: none;
+}
+
+.bar[data-stuck] .bar__in::before {
+  opacity: 1;
+  transform: none;
+}
+
+:root[data-theme='dark'] .bar__in::before {
+  border-color: rgb(244 237 218 / 0.13);
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 2px 6px -2px rgb(0 0 0 / 0.4),
+    0 20px 40px -20px rgb(0 0 0 / 0.75);
+}
+
+/* browsers that cannot blur get a solid sheet, so the links stay readable over photos */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bar__in::before,
+  :root[data-theme='dark'] .bar__in::before {
+    background: var(--surface);
+  }
+}
+
+/* the open phone menu is a full page: the bar goes back to a plain solid strip above it */
+.bar[data-open] {
+  background: var(--bg);
+}
+
+.bar[data-open] .bar__in::before {
+  opacity: 0;
+}
+
+/* the hairline sits inside the frame, as in the design */
+.bar__in {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 104px;
+  border-bottom: 1px solid var(--rule);
+  transition: height 0.4s var(--ease);
+}
+
+.bar[data-stuck] .bar__in {
+  height: 76px;
+  border-bottom-color: transparent;
+}
+
+/* --u: one design pixel of the 1440-wide frame, shrunk on shorter or narrower desktop windows.
+ * It sizes the bar, and the home hero reads it to know the bar's height. It is defined here, with the bar,
+ * so the bar is the same height on every page (it used to live in home.css and change once home had loaded). */
+@media (min-width: 960px) {
+  :root {
+    --u: max(0.6px, min(1px, 0.1042svh, 0.0694vw));
+  }
+
+  .bar:not([data-stuck]) .bar__in {
+    height: max(84px, calc(104 * var(--u, 1px)));
+  }
+}
+
+/* ——— brand ——— */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-right: auto;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+.brand__mark {
+  width: 60px;
+  height: 60px;
+  flex: none;
+  transition:
+    transform 0.5s var(--ease),
+    width 0.4s var(--ease),
+    height 0.4s var(--ease);
+}
+
+.bar[data-stuck] .brand__mark {
+  width: 44px;
+  height: 44px;
+}
+
+.brand:hover .brand__mark {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+/* the design's lockup: Space Grotesk "PyCon" over a small tracked caps line */
+.brand__name {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.brand__name > span + span {
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ——— links ——— */
+
+.nav ul {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav a {
+  position: relative;
+  display: block;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink-2);
+  transition:
+    color 0.2s,
+    background 0.25s var(--ease);
+}
+
+.nav a:hover {
+  color: var(--river);
+  background: color-mix(in srgb, var(--river) 9%, transparent);
+}
+
+/* the current page: full ink on a faint pill, with a short yellow stroke under it */
+.nav a[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 18px;
+  height: 3px;
+  margin-left: -9px;
+  border-radius: 3px;
+  background: var(--taxi);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease);
+}
+
+.nav a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.nav a.nav__ubucon {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ubu-nav, #bd3d16);
+}
+
+.nav a.nav__ubucon:hover,
+.nav a.nav__ubucon[aria-current='page'] {
+  background: color-mix(in srgb, #e95420 11%, transparent);
+  color: #bd3d16;
+}
+
+.nav__ubucon img {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  object-fit: contain;
+}
+
+:root[data-theme='dark'] .nav a.nav__ubucon,
+:root[data-theme='dark'] .nav a.nav__ubucon:hover,
+:root[data-theme='dark'] .nav a.nav__ubucon[aria-current='page'],
+:root[data-theme='dark'] .menu__list a.menu__ubucon {
+  color: #ff8156;
+}
+
+/* ——— right side ——— */
+
+.bar__end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* The bar's one action is solid ink, like the language thumb beside it: strong, but it leaves the
+   sun yellow to the page's own main button. */
+:root .bar .btn.bar__cta,
+:root .menu__foot .btn.btn--blue {
+  min-height: 46px;
+  padding: 0 20px 0 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-inter);
+  font-size: 14.5px;
+  font-weight: 600;
+  box-shadow:
+    0 1px 1px rgb(10 20 40 / 0.14),
+    0 8px 18px -10px rgb(10 20 40 / 0.55);
+}
+
+:root .bar .btn.bar__cta:hover,
+:root .menu__foot .btn.btn--blue:hover {
+  background: color-mix(in srgb, var(--ink) 86%, var(--river));
+  color: var(--bg);
+}
+
+:root .bar .btn.bar__cta:active {
+  transform: scale(0.97);
+}
+
+.bar[data-stuck] .prefs {
+  --prefs-in: 36px;
+  height: 44px;
+}
+
+:root .bar[data-stuck] .btn.bar__cta {
+  min-height: 44px;
+}
+
+.bar[data-stuck] .menu-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+}
+
+.bar[data-stuck] .menu-btn__lines {
+  top: 20px;
+}
+
+.menu-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+}
+
+.menu-btn:hover {
+  border-color: var(--river);
+  color: var(--river);
+}
+
+.menu-btn {
+  display: none;
+  position: relative;
+}
+
+.menu-btn__lines,
+.menu-btn__lines::before,
+.menu-btn__lines::after {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.2s;
+}
+
+.menu-btn__lines {
+  top: 22px;
+}
+
+.menu-btn__lines::before,
+.menu-btn__lines::after {
+  content: '';
+  left: 0;
+  right: 0;
+}
+
+.menu-btn__lines::before {
+  transform: translateY(-6px);
+}
+
+.menu-btn__lines::after {
+  transform: translateY(6px);
+}
+
+.bar[data-open] .menu-btn__lines {
+  background: transparent;
+}
+
+.bar[data-open] .menu-btn__lines::before {
+  transform: rotate(45deg);
+}
+
+.bar[data-open] .menu-btn__lines::after {
+  transform: rotate(-45deg);
+}
+
+/* ——— phone menu ——— */
+
+.menu {
+  position: fixed;
+  top: 104px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 0 48px;
+  border-top: 1px solid var(--rule);
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu__list a {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-inter);
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  color: var(--river);
+  text-decoration: none;
+}
+
+.menu__list a[aria-current='page'] {
+  color: var(--ink);
+}
+
+.menu__list a.menu__ubucon {
+  justify-content: flex-start;
+  gap: 12px;
+  color: #bd3d16;
+}
+
+.menu__ubucon img {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  object-fit: contain;
+}
+
+.menu__foot {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.menu__foot .eyebrow {
+  margin-top: 12px;
+}
+
+.menu__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.menu__social a {
+  color: var(--ink-2);
+}
+
+/* Lock the page behind the open menu on the root only. Locking <body> as well turns it into its own
+   scroll box, which un-sticks the bar: after any scrolling it jumped back to the top of the document,
+   out of view, and took the menu with it. */
+:root.menu-open {
+  overflow: hidden;
+}
+
+@media (max-width: 1320px) {
+  .nav {
+    display: none;
+  }
+  .menu-btn {
+    display: grid;
+  }
+}
+
+@media (min-width: 1321px) {
+  .menu {
+    display: none !important;
+  }
+}
+
+.menu__prefs {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+/* phones: just the logo and the menu; language and theme live inside the menu */
+@media (max-width: 520px) {
+  .bar .bar__cta,
+  .bar .bar__prefs {
+    display: none;
+  }
+  .bar__in,
+  .bar[data-stuck] .bar__in {
+    height: 76px;
+  }
+  .brand {
+    gap: 10px;
+  }
+  .brand__mark {
+    width: 46px;
+    height: 46px;
+  }
+
+  .bar[data-stuck] .brand__mark {
+    width: 40px;
+    height: 40px;
+  }
+  .brand__name {
+    font-size: 20px;
+  }
+  .brand__name > span + span {
+    margin-top: 4px;
+    font-size: 9.5px;
+  }
+  .menu-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .menu-btn__lines {
+    top: 20px;
+  }
+}
+
+/* ——— preferences capsule: EN | FR on a sliding thumb, then day / night ——— */
+
+.prefs {
+  --prefs-in: 40px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+  padding: 4px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink) 4%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 11%, transparent);
+}
+
+.lang {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-auto-columns: var(--prefs-in);
+  grid-auto-flow: column;
+  height: 100%;
+}
+
+.lang::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: var(--prefs-in);
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow:
+    0 1px 1px rgb(10 20 40 / 0.14),
+    0 6px 14px -6px rgb(10 20 40 / 0.5);
+  transition: transform 380ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.lang[data-active='fr']::before {
+  transform: translateX(var(--prefs-in));
+}
+
+.lang__btn {
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-3);
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 240ms var(--ease);
+}
+
+.lang__btn[aria-pressed='true'] {
+  color: var(--bg);
+}
+
+.prefs__rule {
+  width: 1px;
+  height: 20px;
+  margin-inline: 2px;
+  background: color-mix(in oklab, var(--ink) 16%, transparent);
+}
+
+.theme {
+  display: grid;
+  place-items: center;
+  width: var(--prefs-in);
+  height: var(--prefs-in);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease),
+    transform 140ms ease-out;
+}
+
+.lang__btn:focus-visible,
+.theme:focus-visible {
+  outline: 2px solid var(--river);
+  outline-offset: 2px;
+}
+
+.theme:active {
+  transform: scale(0.92);
+}
+
+.theme__icon {
+  overflow: visible;
+}
+
+/* day: the sun stands over the water; night: it has set and the moon and a star are up */
+.theme__sun,
+.theme__moon,
+.theme__star {
+  transition:
+    transform 480ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 320ms ease;
+}
+
+.theme__rays {
+  transform-origin: 12px 12px;
+  transition:
+    transform 480ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 260ms ease;
+}
+
+.theme__sun {
+  transition-delay: 120ms;
+}
+
+.theme__moon {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.theme__star {
+  opacity: 0;
+  transform: translateY(4px) scale(0.4);
+  transform-origin: 18.6px 4.5px;
+}
+
+.theme__water {
+  opacity: 0.5;
+}
+
+:root[data-theme='dark'] .theme__sun {
+  transform: translateY(9px);
+  transition-delay: 0ms;
+}
+
+:root[data-theme='dark'] .theme__rays {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+:root[data-theme='dark'] .theme__moon {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+:root[data-theme='dark'] .theme__star {
+  opacity: 1;
+  transform: none;
+  transition-delay: 240ms;
+}
+
+:root[data-theme='dark'] .lang::before {
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.3),
+    0 6px 16px -6px rgb(0 0 0 / 0.7);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang__btn:not([aria-pressed='true']):hover {
+    color: var(--ink);
+  }
+
+  .theme:hover {
+    background: color-mix(in oklab, var(--ink) 8%, transparent);
+  }
+
+  .theme:hover .theme__rays {
+    transform: rotate(22deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang::before,
+  .theme__sun,
+  .theme__moon,
+  .theme__star,
+  .theme__rays {
+    transition-duration: 0ms;
+    transition-delay: 0ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar__in::before {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ——— arrival ———
+ * The bar drops in once when the site loads. The phone menu unfolds from the bar: the sheet settles,
+ * then its links rise one after another. Closing is immediate, so going back to the page never waits.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    animation: bar-in 620ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .menu:not([hidden]) {
+    animation: menu-in 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .menu:not([hidden]) .menu__list > li,
+  .menu:not([hidden]) .menu__foot {
+    animation: menu-item-in 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .menu__list > li:nth-child(1) { animation-delay: 40ms; }
+  .menu__list > li:nth-child(2) { animation-delay: 75ms; }
+  .menu__list > li:nth-child(3) { animation-delay: 110ms; }
+  .menu__list > li:nth-child(4) { animation-delay: 145ms; }
+  .menu__list > li:nth-child(5) { animation-delay: 180ms; }
+  .menu__list > li:nth-child(6) { animation-delay: 215ms; }
+  .menu__list > li:nth-child(7) { animation-delay: 250ms; }
+  .menu__list > li:nth-child(8) { animation-delay: 285ms; }
+  .menu:not([hidden]) .menu__foot { animation-delay: 320ms; }
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

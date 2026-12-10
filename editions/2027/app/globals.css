@@ -1,0 +1,886 @@
+/*
+ * PyCon Cameroon 2027 · Douala.
+ * Woven in Douala palette: Wouri river blue, warm paper, sun yellow and night navy.
+ * The homepage and every inner page share these brand tokens.
+ */
+:root {
+  color-scheme: light;
+  --brand-river: #3a5d85;
+  --brand-paper: #fff0ce;
+  --brand-cream: #f4edda;
+  --brand-sun: #f3c857;
+  --brand-night: #19264c;
+  --brand-ink: #122e39;
+
+  --bg: var(--brand-cream);
+  --bg-2: var(--brand-paper);
+  --surface: #fff9e9;
+  --ink: var(--brand-night);
+  --ink-2: var(--brand-river);
+  --ink-3: #65748a;
+  --rule: rgb(25 38 76 / 0.15);
+  --rule-strong: rgb(25 38 76 / 0.38);
+  --river: var(--brand-river);
+  --river-hover: #29486d;
+  --deep: var(--brand-night);
+  --deep-2: #243765;
+  --on-deep: var(--brand-cream);
+  --on-deep-2: #bec7d1;
+  --river-on-deep: var(--brand-sun);
+  --rule-on-deep: rgb(244 237 218 / 0.18);
+  --taxi: var(--brand-sun);
+  --taxi-hover: #f7d578;
+  --on-taxi: var(--brand-night);
+  --forest: #075337;
+  --forest-hover: #0a6644;
+  --sticker: #fcfcfc;
+  --mark-globe: var(--brand-river);
+  --shadow: 0 1px 0 rgb(20 46 59 / 0.04), 0 18px 40px -24px rgb(20 46 59 / 0.25);
+
+  --font-sans: var(--f-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--f-display), var(--f-sans), ui-rounded, sans-serif;
+  --font-hand: var(--f-hand), 'Comic Sans MS', cursive;
+  --font-serif: var(--f-serif), Georgia, serif;
+  --font-mono: var(--f-mono), ui-monospace, 'SFMono-Regular', monospace;
+  --font-inter: var(--f-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-tag: var(--f-tag), var(--f-sans), sans-serif;
+
+  --gutter: clamp(20px, 5.6vw, 80px);
+  --max: 1280px;
+  --section: clamp(88px, 12vw, 168px);
+  --radius: 7px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* the woven braid (three strands, crossings broken over/under) and its knots, used as masks */
+  --braid-threads: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 680 680' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M-131.4 507.2L-130.3 504L-129.2 500.9L-128.2 497.7L-127.1 494.6L-126 491.4L-124.9 488.3L-123.9 485.1L-122.8 481.9L-121.7 478.8L-120.6 475.7L-119.5 472.6L-118.4 469.5L-117.3 466.5M-106.6 441.1L-105.3 438.6L-104 436.2L-102.7 433.8L-101.3 431.5L-99.9 429.3L-98.5 427.2L-97.1 425.2L-95.6 423.3L-94.1 421.4L-92.6 419.7L-91 418L-89.4 416.4L-87.8 415L-86.1 413.6L-84.4 412.4L-82.7 411.2L-80.9 410.2L-79.1 409.3L-77.3 408.4L-75.4 407.7L-73.5 407.1L-71.6 406.6L-69.6 406.2L-67.6 405.9L-65.6 405.7L-63.5 405.6L-61.4 405.6L-59.2 405.7L-57.1 405.9L-54.9 406.3L-52.6 406.7L-50.3 407.2L-48 407.8L-45.7 408.5L-43.3 409.3L-41 410.2L-38.5 411.1L-36.1 412.2L-33.6 413.3L-31.1 414.5L-28.6 415.8M-5.1 430L-2.4 431.8L0.3 433.6L3 435.5L5.7 437.4L8.5 439.3L11.2 441.2L13.9 443.1L16.6 445.1L19.4 447L22.1 448.9L24.8 450.8L27.5 452.7L30.3 454.6L33 456.5L35.7 458.3L38.4 460.1L41 461.9L43.7 463.6L46.4 465.3L49 467L51.6 468.6L54.2 470.1L56.8 471.6L59.4 473L61.9 474.3L64.4 475.6L66.9 476.8L69.4 477.9L71.8 479L74.2 480L76.6 480.8L79 481.6L81.3 482.3L83.6 482.9L85.9 483.5L88.1 483.9L90.3 484.2L92.5 484.4L94.7 484.5L96.8 484.5L98.8 484.5L100.9 484.3L102.9 484L104.9 483.6L106.8 483.1L108.7 482.4L110.6 481.7L112.4 480.9L114.2 479.9L116 478.9L117.7 477.7L119.4 476.5L121 475.1L122.7 473.7L124.3 472.1L125.8 470.5L127.4 468.7L128.9 466.9L130.3 464.9L131.8 462.9L133.2 460.8L134.6 458.6L136 456.3L137.3 453.9L138.6 451.5L139.9 449L141.1 446.4L142.4 443.8L143.6 441L144.8 438.3L146 435.5L147.2 432.6L148.3 429.7L149.5 426.7L150.6 423.7L151.7 420.6L152.8 417.6L153.9 414.5L155 411.3L156.1 408.2L157.1 405L158.2 401.9L159.3 398.7L160.4 395.5L161.4 392.4L162.5 389.2L163.6 386.1L164.7 383L165.8 379.9L166.9 376.8L168 373.8M178.7 348.4L180 345.9L181.3 343.5L182.6 341.1L184 338.8L185.4 336.6L186.8 334.5L188.3 332.5L189.7 330.5L191.2 328.7L192.8 327L194.3 325.3L195.9 323.7L197.6 322.3L199.2 320.9L200.9 319.7L202.6 318.5L204.4 317.5L206.2 316.5L208 315.7L209.9 315L211.8 314.4L213.7 313.9L215.7 313.5L217.7 313.2L219.8 313L221.8 312.9L223.9 312.9L226.1 313L228.3 313.2L230.5 313.6L232.7 314L235 314.5L237.3 315.1L239.6 315.8L242 316.6L244.4 317.5L246.8 318.4L249.2 319.5L251.7 320.6L254.2 321.8L256.7 323.1M280.2 337.3L282.9 339.1L285.6 340.9L288.3 342.8L291.1 344.7L293.8 346.6L296.5 348.5L299.2 350.4L302 352.4L304.7 354.3L307.4 356.2L310.1 358.1L312.9 360L315.6 361.9L318.3 363.8L321 365.6L323.7 367.4L326.4 369.2L329 370.9L331.7 372.6L334.3 374.3L336.9 375.9L339.5 377.4L342.1 378.9L344.7 380.3L347.2 381.6L349.7 382.9L352.2 384.1L354.7 385.2L357.1 386.3L359.6 387.2L361.9 388.1L364.3 388.9L366.6 389.6L368.9 390.2L371.2 390.7L373.4 391.2L375.7 391.5L377.8 391.7L380 391.8L382.1 391.8L384.2 391.8L386.2 391.6L388.2 391.3L390.2 390.9L392.1 390.3L394 389.7L395.9 389L397.7 388.2L399.5 387.2L401.3 386.2L403 385L404.7 383.8L406.4 382.4L408 381L409.6 379.4L411.2 377.8L412.7 376L414.2 374.2L415.7 372.2L417.1 370.2L418.5 368.1L419.9 365.9L421.3 363.6L422.6 361.2L423.9 358.8L425.2 356.3L426.5 353.7L427.7 351.1L428.9 348.3L430.1 345.6L431.3 342.7L432.5 339.9L433.6 336.9L434.8 334L435.9 331L437 327.9L438.1 324.9L439.2 321.8L440.3 318.6L441.4 315.5L442.5 312.3L443.5 309.2L444.6 306L445.7 302.8L446.8 299.7L447.8 296.5L448.9 293.4L450 290.3L451.1 287.2L452.2 284.1L453.3 281M464 255.7L465.3 253.2L466.6 250.8L468 248.4L469.3 246.1L470.7 243.9L472.1 241.8L473.6 239.8L475 237.8L476.5 236L478.1 234.2L479.6 232.6L481.2 231L482.9 229.6L484.5 228.2L486.2 227L488 225.8L489.7 224.8L491.5 223.8L493.4 223L495.2 222.3L497.1 221.7L499.1 221.2L501 220.8L503 220.5L505.1 220.3L507.2 220.2L509.3 220.2L511.4 220.3L513.6 220.5L515.8 220.8L518 221.3L520.3 221.8L522.6 222.4L524.9 223.1L527.3 223.9L529.7 224.8L532.1 225.7L534.5 226.8L537 227.9L539.5 229.1L542 230.4M565.6 244.6L568.2 246.4L570.9 248.2L573.7 250.1L576.4 252L579.1 253.9L581.8 255.8L584.5 257.7L587.3 259.7L590 261.6L592.7 263.5L595.5 265.4L598.2 267.3L600.9 269.2L603.6 271.1L606.3 272.9L609 274.7L611.7 276.5L614.3 278.2L617 279.9L619.6 281.6L622.2 283.2L624.8 284.7L627.4 286.2L630 287.6L632.5 288.9L635.1 290.2L637.5 291.4L640 292.5L642.5 293.6L644.9 294.5L647.3 295.4L649.6 296.2L652 296.9L654.3 297.5L656.5 298L658.8 298.5L661 298.8L663.1 299L665.3 299.1L667.4 299.1L669.5 299L671.5 298.9L673.5 298.6L675.5 298.2L677.4 297.6L679.3 297L681.2 296.3L683 295.5L684.8 294.5L686.6 293.5L688.3 292.3L690 291.1L691.7 289.7L693.3 288.3L694.9 286.7L696.5 285.1L698 283.3L699.5 281.5L701 279.5L702.4 277.5L703.8 275.4L705.2 273.2L706.6 270.9L707.9 268.5L709.2 266.1L710.5 263.6L711.8 261L713 258.4L714.2 255.6L715.5 252.9L716.6 250L717.8 247.2L719 244.2L720.1 241.3L721.2 238.3L722.3 235.2L723.4 232.1L724.5 229L725.6 225.9L726.7 222.8L727.8 219.6L728.9 216.5L729.9 213.3L731 210.1L732.1 207L733.2 203.8L734.2 200.7L735.3 197.6L736.4 194.5L737.5 191.4L738.6 188.3M749.3 163L750.6 160.5L751.9 158.1L753.3 155.7L754.6 153.4L756 151.2L757.4 149.1L758.9 147.1L760.4 145.1L761.9 143.3L763.4 141.5L765 139.9L766.6 138.3L768.2 136.9L769.9 135.5L771.5 134.3L773.3 133.1L775 132.1L776.8 131.1L778.7 130.3L780.5 129.6L782.4 129L784.4 128.5L786.3 128L788.4 127.7L790.4 127.6L792.5 127.5L794.6 127.5L796.7 127.6'/%3E%3Cpath d='M-154.3 436.6L-152.2 436.8L-150 437.2L-147.7 437.6L-145.4 438.1L-143.1 438.7L-140.8 439.4L-138.5 440.2L-136.1 441.1L-133.6 442L-131.2 443.1L-128.7 444.2L-126.2 445.4L-123.7 446.7L-121.2 448L-118.6 449.5L-116 450.9L-113.4 452.5L-110.8 454.1L-108.2 455.7L-105.5 457.4L-102.9 459.1L-100.2 460.9L-97.5 462.7L-94.8 464.5L-92.1 466.4L-89.4 468.3L-86.6 470.2L-83.9 472.1L-81.2 474L-78.5 476L-75.7 477.9L-73 479.8L-70.3 481.7L-67.6 483.6L-64.8 485.5L-62.1 487.4L-59.4 489.2L-56.7 491M-33.2 505.2L-30.7 506.5L-28.2 507.7L-25.7 508.8L-23.3 509.9L-20.9 510.9L-18.5 511.7L-16.1 512.5L-13.8 513.2L-11.5 513.8L-9.2 514.4L-7 514.8L-4.8 515.1L-2.6 515.3L-0.5 515.4L1.7 515.4L3.7 515.4L5.8 515.2L7.8 514.9L9.7 514.5L11.7 514L13.6 513.3L15.5 512.6L17.3 511.8L19.1 510.8L20.9 509.8L22.6 508.7L24.3 507.4L25.9 506L27.6 504.6L29.2 503L30.7 501.4L32.3 499.6L33.8 497.8L35.2 495.8L36.7 493.8L38.1 491.7L39.5 489.5L40.8 487.2L42.2 484.8L43.5 482.4L44.8 479.9M55.5 454.6L56.6 451.5L57.7 448.5L58.8 445.4L59.9 442.2L61 439.1L62 435.9L63.1 432.8L64.2 429.6L65.3 426.4L66.3 423.3L67.4 420.1L68.5 417L69.6 413.9L70.7 410.8L71.8 407.7L72.9 404.7L74 401.6L75.2 398.7L76.3 395.8L77.5 392.9L78.7 390L79.9 387.3L81.1 384.6L82.3 381.9L83.6 379.3L84.9 376.8L86.2 374.4L87.5 372L88.9 369.7L90.3 367.5L91.7 365.4L93.1 363.4L94.6 361.5L96.1 359.6L97.7 357.9L99.2 356.2L100.8 354.6L102.4 353.2L104.1 351.8L105.8 350.6L107.5 349.4L109.3 348.4L111.1 347.4L112.9 346.6L114.8 345.9L116.7 345.3L118.6 344.8L120.6 344.4L122.6 344.1L124.7 343.9L126.7 343.8L128.8 343.8L131 343.9L133.2 344.1L135.4 344.5L137.6 344.9L139.9 345.4L142.2 346L144.5 346.7L146.9 347.5L149.3 348.4L151.7 349.3L154.1 350.4L156.6 351.5L159.1 352.7L161.6 354L164.1 355.3L166.7 356.8L169.3 358.2L171.9 359.8L174.5 361.4L177.1 363L179.8 364.7L182.5 366.4L185.1 368.2L187.8 370L190.5 371.8L193.2 373.7L195.9 375.6L198.7 377.5L201.4 379.4L204.1 381.3L206.9 383.3L209.6 385.2L212.3 387.1L215 389L217.8 390.9L220.5 392.8L223.2 394.7L225.9 396.5L228.6 398.3M252.1 412.5L254.6 413.8L257.1 415L259.6 416.1L262 417.2L264.5 418.1L266.8 419L269.2 419.8L271.5 420.5L273.8 421.1L276.1 421.7L278.3 422.1L280.6 422.4L282.7 422.6L284.9 422.7L287 422.7L289 422.7L291.1 422.5L293.1 422.2L295.1 421.8L297 421.2L298.9 420.6L300.8 419.9L302.6 419.1L304.4 418.1L306.2 417.1L307.9 415.9L309.6 414.7L311.3 413.3L312.9 411.9L314.5 410.3L316 408.7L317.6 406.9L319.1 405.1L320.6 403.1L322 401.1L323.4 399L324.8 396.8L326.2 394.5L327.5 392.1L328.8 389.7L330.1 387.2M340.8 361.9L341.9 358.8L343 355.8L344.1 352.7L345.2 349.5L346.3 346.4L347.4 343.2L348.4 340.1L349.5 336.9L350.6 333.7L351.7 330.6L352.7 327.4L353.8 324.3L354.9 321.2L356 318.1L357.1 315L358.2 311.9L359.3 308.9L360.5 306L361.6 303L362.8 300.2L364 297.3L365.2 294.6L366.4 291.9L367.7 289.2L368.9 286.6L370.2 284.1L371.5 281.7L372.9 279.3L374.2 277L375.6 274.8L377 272.7L378.5 270.7L379.9 268.7L381.4 266.9L383 265.1L384.5 263.5L386.1 261.9L387.8 260.5L389.4 259.1L391.1 257.9L392.9 256.7L394.6 255.7L396.4 254.7L398.2 253.9L400.1 253.2L402 252.6L404 252.1L405.9 251.7L407.9 251.4L410 251.2L412 251.1L414.2 251.1L416.3 251.2L418.5 251.4L420.7 251.8L422.9 252.2L425.2 252.7L427.5 253.3L429.8 254L432.2 254.8L434.6 255.7L437 256.6L439.4 257.7L441.9 258.8L444.4 260L446.9 261.3L449.5 262.6L452 264.1L454.6 265.5L457.2 267.1L459.8 268.7L462.5 270.3L465.1 272L467.8 273.7L470.4 275.5L473.1 277.3L475.8 279.1L478.5 281L481.3 282.9L484 284.8L486.7 286.7L489.4 288.6L492.2 290.6L494.9 292.5L497.6 294.4L500.4 296.3L503.1 298.2L505.8 300.1L508.5 302L511.2 303.8L513.9 305.6M537.4 319.8L539.9 321.1L542.4 322.3L544.9 323.4L547.4 324.5L549.8 325.4L552.2 326.3L554.5 327.1L556.8 327.8L559.2 328.4L561.4 328.9L563.7 329.4L565.9 329.7L568 329.9L570.2 330L572.3 330L574.4 330L576.4 329.8L578.4 329.5L580.4 329.1L582.3 328.5L584.2 327.9L586.1 327.2L587.9 326.4L589.7 325.4L591.5 324.4L593.2 323.2L594.9 322L596.6 320.6L598.2 319.2L599.8 317.6L601.4 316L602.9 314.2L604.4 312.4L605.9 310.4L607.3 308.4L608.7 306.3L610.1 304.1L611.5 301.8L612.8 299.4L614.1 297L615.4 294.5M626.1 269.2L627.2 266.1L628.3 263.1L629.4 259.9L630.5 256.8L631.6 253.7L632.7 250.5L633.8 247.4L634.8 244.2L635.9 241L637 237.9L638.1 234.7L639.1 231.6L640.2 228.5L641.3 225.4L642.4 222.3L643.5 219.2L644.7 216.2L645.8 213.3L647 210.3L648.1 207.5L649.3 204.6L650.5 201.9L651.7 199.2L653 196.5L654.2 193.9L655.5 191.4L656.8 189L658.2 186.6L659.5 184.3L660.9 182.1L662.3 180L663.8 178L665.3 176L666.8 174.2L668.3 172.4L669.9 170.8L671.5 169.2L673.1 167.8L674.7 166.4L676.4 165.2L678.2 164L679.9 163L681.7 162L683.6 161.2L685.4 160.5L687.3 159.9L689.3 159.4L691.2 158.9L693.2 158.7L695.3 158.5L697.4 158.4L699.5 158.4L701.6 158.5L703.8 158.7L706 159L708.2 159.5L710.5 160L712.8 160.6L715.1 161.3L717.5 162.1L719.9 163L722.3 163.9L724.7 165L727.2 166.1L729.7 167.3L732.2 168.6L734.8 169.9L737.3 171.3L739.9 172.8L742.5 174.4L745.1 175.9L747.8 177.6L750.4 179.3L753.1 181L755.8 182.8L758.5 184.6L761.2 186.4L763.9 188.3L766.6 190.2L769.3 192.1L772 194L774.8 195.9L777.5 197.9L780.2 199.8L782.9 201.7L785.7 203.6L788.4 205.5L791.1 207.4L793.8 209.3L796.5 211.1L799.2 212.9M822.7 227.1L825.3 228.4L827.8 229.6L830.2 230.7'/%3E%3Cpath d='M-120.8 539.7L-118.4 540.8L-116 541.8L-113.6 542.6L-111.2 543.4L-108.9 544.1L-106.6 544.7L-104.3 545.3L-102.1 545.7L-99.9 546L-97.7 546.2L-95.6 546.3L-93.4 546.4L-91.4 546.3L-89.3 546.1L-87.3 545.8L-85.4 545.4L-83.4 544.9L-81.5 544.2L-79.7 543.5L-77.8 542.7L-76 541.7L-74.3 540.7L-72.5 539.6L-70.8 538.3L-69.2 536.9L-67.5 535.5L-65.9 533.9L-64.4 532.3L-62.8 530.5L-61.3 528.7L-59.9 526.7L-58.4 524.7L-57 522.6L-55.6 520.4L-54.3 518.1L-52.9 515.7L-51.6 513.3L-50.3 510.8L-49.1 508.2L-47.8 505.6L-46.6 502.9L-45.4 500.1L-44.2 497.3L-43 494.4L-41.9 491.5L-40.8 488.5L-39.6 485.5L-38.5 482.4L-37.4 479.4L-36.3 476.3L-35.2 473.1L-34.1 470L-33.1 466.8L-32 463.7L-30.9 460.5L-29.8 457.3L-28.8 454.2L-27.7 451L-26.6 447.9L-25.5 444.8L-24.4 441.7L-23.3 438.6L-22.2 435.6L-21.1 432.5L-19.9 429.6L-18.8 426.7L-17.6 423.8L-16.4 421L-15.2 418.2L-14 415.5L-12.8 412.8L-11.5 410.2L-10.2 407.7L-8.9 405.3L-7.6 402.9L-6.2 400.6L-4.8 398.4L-3.4 396.3L-2 394.3L-0.5 392.4L1 390.5L2.6 388.8L4.1 387.1L5.7 385.5L7.3 384.1L9 382.7L10.7 381.5L12.4 380.3L14.2 379.3L16 378.4L17.8 377.5L19.7 376.8L21.6 376.2L23.5 375.7L25.5 375.3L27.5 375L29.5 374.8L31.6 374.7L33.7 374.7L35.9 374.8L38 375L40.3 375.4L42.5 375.8L44.8 376.3L47.1 376.9L49.4 377.6L51.8 378.4L54.1 379.3L56.6 380.2L59 381.3L61.5 382.4L64 383.6L66.5 384.9M90 399.1L92.7 400.9L95.4 402.7L98.1 404.6L100.8 406.5L103.6 408.4L106.3 410.3L109 412.2L111.7 414.2L114.5 416.1L117.2 418L119.9 419.9L122.7 421.8L125.4 423.7L128.1 425.6L130.8 427.4L133.5 429.2M157 443.4L159.5 444.7L162 445.9L164.5 447L166.9 448.1L169.3 449.1L171.7 449.9L174.1 450.7L176.4 451.4L178.7 452L181 452.6L183.2 453L185.4 453.3L187.6 453.5L189.8 453.6L191.9 453.6L193.9 453.6L196 453.4L198 453.1L200 452.7L201.9 452.2L203.8 451.5L205.7 450.8L207.5 450L209.3 449L211.1 448L212.8 446.8L214.5 445.6L216.2 444.2L217.8 442.8L219.4 441.2L220.9 439.6L222.5 437.8L224 436L225.5 434L226.9 432L228.3 429.9L229.7 427.7L231.1 425.4L232.4 423L233.7 420.6L235 418.1L236.3 415.5L237.5 412.9L238.7 410.1L239.9 407.4L241.1 404.6L242.3 401.7L243.4 398.7L244.6 395.8L245.7 392.8L246.8 389.7L247.9 386.7L249 383.6L250.1 380.4L251.2 377.3L252.3 374.1L253.3 371L254.4 367.8L255.5 364.6L256.6 361.5L257.6 358.3L258.7 355.2L259.8 352.1L260.9 349L262 345.9L263.1 342.8L264.2 339.8L265.4 336.9L266.5 333.9L267.7 331.1L268.9 328.2L270.1 325.5L271.3 322.8L272.6 320.1L273.8 317.5L275.1 315L276.4 312.6L277.7 310.2L279.1 307.9L280.5 305.7L281.9 303.6L283.4 301.6L284.8 299.6L286.3 297.8L287.9 296L289.4 294.4L291 292.8L292.7 291.4L294.3 290L296 288.8L297.7 287.6L299.5 286.6L301.3 285.6L303.1 284.8L305 284.1L306.9 283.5L308.8 283L310.8 282.6L312.8 282.3L314.9 282.1L316.9 282L319 282L321.2 282.1L323.4 282.3L325.6 282.7L327.8 283.1L330.1 283.6L332.4 284.2L334.7 284.9L337.1 285.7L339.5 286.6L341.9 287.5L344.3 288.6L346.8 289.7L349.3 290.9L351.8 292.2M375.3 306.4L378 308.2L380.7 310L383.4 311.9L386.2 313.8L388.9 315.7L391.6 317.6L394.3 319.5L397.1 321.5L399.8 323.4L402.5 325.3L405.2 327.2L408 329.1L410.7 331L413.4 332.9L416.1 334.7L418.8 336.5M442.3 350.7L444.8 352L447.3 353.2L449.8 354.3L452.2 355.4L454.7 356.3L457.1 357.2L459.4 358L461.7 358.7L464 359.3L466.3 359.8L468.6 360.3L470.8 360.6L472.9 360.8L475.1 360.9L477.2 360.9L479.3 360.9L481.3 360.7L483.3 360.4L485.3 360L487.2 359.4L489.1 358.8L491 358.1L492.8 357.3L494.6 356.3L496.4 355.3L498.1 354.1L499.8 352.9L501.5 351.5L503.1 350.1L504.7 348.5L506.3 346.9L507.8 345.1L509.3 343.3L510.8 341.3L512.2 339.3L513.6 337.2L515 335L516.4 332.7L517.7 330.3L519 327.9L520.3 325.4L521.6 322.8L522.8 320.2L524 317.4L525.2 314.7L526.4 311.8L527.6 309L528.7 306L529.9 303.1L531 300.1L532.1 297L533.2 294L534.3 290.9L535.4 287.7L536.5 284.6L537.6 281.4L538.6 278.3L539.7 275.1L540.8 271.9L541.9 268.8L542.9 265.6L544 262.5L545.1 259.4L546.2 256.3L547.3 253.2L548.4 250.1L549.6 247.1L550.7 244.2L551.9 241.2L553 238.4L554.2 235.5L555.4 232.8L556.6 230.1L557.9 227.4L559.1 224.8L560.4 222.3L561.7 219.9L563.1 217.5L564.4 215.2L565.8 213L567.2 210.9L568.7 208.9L570.1 206.9L571.7 205.1L573.2 203.3L574.7 201.7L576.3 200.1L578 198.7L579.6 197.3L581.3 196.1L583.1 194.9L584.8 193.9L586.6 192.9L588.5 192.1L590.3 191.4L592.2 190.8L594.2 190.3L596.1 189.9L598.1 189.6L600.2 189.4L602.3 189.3L604.4 189.3L606.5 189.4L608.7 189.6L610.9 189.9L613.1 190.4L615.4 190.9L617.7 191.5L620 192.2L622.4 193L624.8 193.9L627.2 194.8L629.6 195.9L632.1 197L634.6 198.2L637.1 199.5M660.7 213.7L663.3 215.5L666 217.3L668.8 219.2L671.5 221.1L674.2 223L676.9 224.9L679.7 226.8L682.4 228.8L685.1 230.7L687.8 232.6L690.6 234.5L693.3 236.4L696 238.3L698.7 240.2L701.4 242L704.1 243.8M727.6 258L730.2 259.3L732.7 260.5L735.1 261.6L737.6 262.7L740 263.6L742.4 264.5L744.7 265.3L747.1 266L749.4 266.6L751.6 267.1L753.9 267.6L756.1 267.9L758.3 268.1L760.4 268.2L762.5 268.2L764.6 268.1L766.6 268L768.6 267.7L770.6 267.3L772.5 266.7L774.4 266.1L776.3 265.4L778.1 264.6L779.9 263.6L781.7 262.6L783.4 261.4L785.1 260.2L786.8 258.8L788.4 257.4L790 255.8L791.6 254.2L793.1 252.4L794.6 250.6L796.1 248.6L797.5 246.6L798.9 244.5L800.3 242.3L801.7 240L803 237.6L804.3 235.2L805.6 232.7L806.9 230.1L808.1 227.4L809.4 224.7L810.6 222L811.7 219.1L812.9 216.3L814.1 213.3L815.2 210.4L816.3 207.4L817.4 204.3L818.5 201.2L819.6 198.1'/%3E%3C/svg%3E");
+  --braid-knots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 680 680'%3E%3Ccircle cx='50.3' cy='467.8' r='5'/%3E%3Ccircle cx='458.5' cy='267.9' r='5'/%3E%3Ccircle cx='240.5' cy='406' r='5'/%3E%3Ccircle cx='145.4' cy='436.9' r='5'/%3E%3Ccircle cx='553.6' cy='237' r='5'/%3E%3C/svg%3E");
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  /*
+   * Night ink. The light theme's ink (brand night #19264c) becomes the ground, lifted and with most of
+   * its colour taken out so large areas stay calm; the light theme's ground (cream) becomes the text.
+   * Not black: a softer ground keeps cream text from glaring. Each step up is one level of elevation.
+   */
+  --bg: #191e2b;
+  --bg-2: #202635;
+  --surface: #293042;
+  --ink: var(--brand-cream);
+  --ink-2: #d0cabb;
+  --ink-3: #a9a497;
+  --rule: rgb(244 237 218 / 0.12);
+  --rule-strong: rgb(244 237 218 / 0.28);
+  --river: #99c2ed;
+  --river-hover: #bddbfb;
+  --deep: #0e121d;
+  --deep-2: #151925;
+  --on-deep: var(--brand-cream);
+  --on-deep-2: #c3bdb0;
+  --river-on-deep: var(--brand-sun);
+  --rule-on-deep: rgb(244 237 218 / 0.12);
+  /* the Wouri-blue fields after dark */
+  --field-1: #223e61;
+  --field-2: #19314f;
+  --field-3: #132741;
+  --taxi: var(--brand-sun);
+  --taxi-hover: #ffdc73;
+  --on-taxi: var(--brand-night);
+  --forest: #149467;
+  --forest-hover: #19ad79;
+  --sticker: #f4efe6;
+  --mark-globe: var(--brand-sun);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04), 0 24px 48px -28px rgb(0 0 0 / 0.8);
+  /* sun fields after dark: the same ink, one step raised, with a low sun in the corner. No brown. */
+  --sun-night: #242b3c;
+  --sun-glow:
+    radial-gradient(ellipse 60% 90% at 0% 0%, rgb(243 200 87 / 0.11), transparent 70%),
+    radial-gradient(ellipse 45% 70% at 100% 100%, rgb(243 200 87 / 0.05), transparent 70%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* both languages are in the page (components/T.tsx); <html lang> decides which one shows */
+html[lang='fr'] [data-l='en'],
+html:not([lang='fr']) [data-l='fr'] {
+  display: none !important;
+}
+
+/* phones read the opening of long copy; the rest is for wider screens (components/T.tsx Brief) */
+@media (max-width: 600px) {
+  .wide-only {
+    display: none !important;
+  }
+}
+
+/* a page's style scope (components/ui.tsx PageScope): matched by selectors, invisible to layout */
+[data-page] {
+  display: contents;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--taxi);
+  color: var(--on-taxi);
+}
+
+:focus-visible {
+  outline: 2px solid var(--river);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.deep :focus-visible {
+  outline-color: var(--taxi);
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--taxi);
+  color: var(--on-taxi);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ——— layout ——— */
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.section--tight {
+  padding-block: calc(var(--section) * 0.6);
+}
+
+.deep {
+  background: var(--deep);
+  color: var(--on-deep);
+  --ink: var(--on-deep);
+  --ink-2: var(--on-deep-2);
+  --ink-3: var(--on-deep-2);
+  --rule: var(--rule-on-deep);
+  --river: var(--river-on-deep);
+  --river-hover: #b8e7dc;
+  --mark-globe: var(--taxi);
+}
+
+.split {
+  display: grid;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .split--even {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ——— type ——— */
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--river);
+}
+
+.display {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+
+.h1 {
+  font-size: clamp(48px, 8.4vw, 128px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.h2 {
+  font-family: var(--font-inter);
+  font-size: clamp(36px, 5.4vw, 76px);
+  font-weight: 900;
+  font-variation-settings: 'opsz' 32;
+  letter-spacing: -0.065em;
+  line-height: 0.96;
+  text-shadow: 0 0.055em 0.035em rgb(25 38 76 / 0.13);
+}
+
+.h3 {
+  font-family: var(--font-inter);
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.lede {
+  font-family: var(--font-sans);
+  font-size: clamp(20px, 1.9vw, 25px);
+  line-height: 1.42;
+  color: var(--ink);
+  max-width: 34ch;
+}
+
+.prose {
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+/* section heading: label on a rule, then a big left-aligned title */
+.head {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.head__label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.head__label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.head__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 40px;
+}
+
+/* ——— actions ——— */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius);
+  font-size: 15.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.btn svg {
+  transition: transform 0.35s var(--ease);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn--taxi {
+  background: var(--taxi);
+  color: var(--on-taxi);
+}
+
+.btn--taxi:hover {
+  background: var(--taxi-hover);
+}
+
+.btn--line {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.btn--line:hover {
+  border-color: var(--ink);
+}
+
+.btn--blue {
+  background: var(--river);
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn--blue:hover {
+  background: var(--river-hover);
+}
+
+:root[data-theme='dark'] .btn--blue {
+  background: var(--river);
+  color: var(--brand-night);
+}
+
+:root[data-theme='dark'] .btn--blue:hover {
+  background: var(--river-hover);
+}
+
+:root[data-theme='dark'] body {
+  background:
+    radial-gradient(1200px 700px at 78% -10%, rgb(70 120 190 / 0.1), transparent 70%),
+    var(--bg);
+}
+
+.btn--pill {
+  min-height: 57px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  gap: 22px;
+}
+
+.btn--forest {
+  background: var(--forest);
+  color: #fff;
+}
+
+.btn--forest svg {
+  color: #ffd32a;
+}
+
+.btn--forest:hover {
+  background: var(--forest-hover);
+}
+
+.btn--outline {
+  border: 1.5px solid var(--river);
+  color: var(--river);
+}
+
+.btn--outline:hover {
+  background: var(--river);
+  color: #fff;
+}
+
+:root[data-theme='dark'] .btn--outline:hover {
+  color: var(--bg);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn--small {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14.5px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--river);
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition:
+    background-size 0.4s var(--ease),
+    color 0.2s;
+}
+
+.link:hover {
+  color: var(--river-hover);
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+/* ——— small parts ——— */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.tag--soon::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+
+.tag--done::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--river);
+}
+
+.tag--taxi {
+  background: var(--taxi);
+  border-color: var(--taxi);
+  color: var(--on-taxi);
+}
+
+.facts {
+  border-top: 1px solid var(--ink);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15.5px;
+}
+
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-3);
+  padding-top: 2px;
+}
+
+.facts dd {
+  font-weight: 600;
+}
+
+.figure {
+  position: relative;
+}
+
+.figure__frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--rule);
+}
+
+.figure__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.figure figcaption .serif {
+  font-style: italic;
+  font-size: 14.5px;
+}
+
+.tide {
+  display: block;
+  width: 100%;
+  height: 24px;
+  color: var(--rule-strong);
+}
+
+.cards {
+  display: grid;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.cards > * {
+  background: var(--bg);
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.deep .cards > * {
+  background: var(--deep);
+}
+
+.number {
+  font-size: clamp(44px, 6vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ——— motion: hidden states only exist once JS has said it can animate them ——— */
+
+.js [data-hero] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.js [data-hero-line] {
+  transform: translateY(105%);
+}
+
+.js.motion-ready [data-hero],
+.js.motion-ready [data-hero-line] {
+  animation: none;
+}
+
+.js [data-hero],
+.js [data-hero-line] {
+  animation: hero-fallback 0.6s 2.4s var(--ease) forwards;
+}
+
+@keyframes hero-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.line-mask > span {
+  display: block;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-hero],
+  .js [data-hero-line] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .marquee__track > [aria-hidden] {
+    display: none;
+  }
+  .marquee {
+    mask-image: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ——— page intro (inner pages) ——— */
+
+.intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(70px, 9vw, 128px) clamp(78px, 8vw, 112px);
+}
+
+.intro::before,
+.intro::after {
+  position: absolute;
+  z-index: -1;
+  top: -20%;
+  right: -6vw;
+  width: clamp(300px, 40vw, 640px);
+  aspect-ratio: 1;
+  content: '';
+  pointer-events: none;
+  -webkit-mask: var(--intro-weave) center / contain no-repeat;
+  mask: var(--intro-weave) center / contain no-repeat;
+}
+
+/* the header's woven braid: three strands in the header's ink, a few knots in its highlight */
+.intro::before {
+  --intro-weave: var(--braid-threads);
+  background: color-mix(in srgb, var(--intro-ink) 22%, transparent);
+}
+
+.intro::after {
+  --intro-weave: var(--braid-knots);
+  background: color-mix(in srgb, var(--intro-highlight, var(--brand-sun)) 80%, transparent);
+}
+
+.intro__in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(36px, 6vw, 88px);
+  align-items: end;
+}
+
+@media (min-width: 960px) {
+  .intro:not(.intro--single) .intro__in {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+.intro__text {
+  display: grid;
+  justify-items: start;
+  gap: clamp(17px, 2vw, 26px);
+}
+
+.intro__aside {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.intro__weave {
+  position: absolute;
+  z-index: 1;
+  top: 22px;
+  right: var(--gutter);
+  width: clamp(120px, 16vw, 220px);
+  color: var(--intro-ink);
+  opacity: 0.8;
+}
+
+.intro__edition {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 18px;
+  color: var(--intro-ink);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+}
+
+.wv-weave {
+  display: block;
+  overflow: visible;
+}
+
+.wv-weave__dot {
+  fill: var(--brand-sun);
+}
+
+.intro__aside .facts {
+  border-color: color-mix(in srgb, var(--intro-ink) 45%, transparent);
+}
+
+.intro__aside .facts > div {
+  border-color: color-mix(in srgb, var(--intro-ink) 20%, transparent);
+}
+
+.intro__aside .facts dt {
+  color: var(--intro-copy);
+}
+
+.intro__aside .facts dd {
+  color: var(--intro-ink);
+}
+
+/* ——— key dates ——— */
+
+.dates {
+  border-top: 1px solid var(--ink);
+}
+
+.dates__row {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dates__when {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.dates__what {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.dates__row--strong .dates__what {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 750;
+}
+
+@media (max-width: 560px) {
+  .dates__row {
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+  }
+  .dates__when {
+    grid-column: 1 / -1;
+  }
+}
+
+/* EN | FR and the theme switch live in components/header.css (the preferences capsule). */
+
+/* switching theme crossfades the page instead of snapping (Header: ThemeToggle) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Ubuntu Cameroon symbol (components/UbuntuMark.tsx): orange on light grounds, white in the dark theme. */
+.ubu-mark--dark,
+:root[data-theme='dark'] .ubu-mark--light {
+  display: none !important;
+}
+
+:root[data-theme='dark'] .ubu-mark--dark {
+  display: block !important;
+}

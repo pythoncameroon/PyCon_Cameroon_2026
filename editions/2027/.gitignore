@@ -1,0 +1,14 @@
+# dependencies & build output
+node_modules
+.next
+next-env.d.ts
+.taste-skill
+tsconfig.tsbuildinfo
+
+# local tooling
+.agents/
+skills-lock.json
+
+# design-tool working files (impeccable), not part of the site
+.impeccable/
+PRODUCT.md
