@@ -1,76 +1,44 @@
-# PyCon Cameroon 2026
+# PyCon Cameroon website
 
-Welcome to the official repository for the PyCon Cameroon 2026 website. This project has been migrated from a static HTML site to a modern, high-performance React application.
+Every edition of [PyCon Cameroon](https://cm.pycon.org) in one repository, served from one Firebase Hosting site.
 
-## 🚀 Tech Stack
+| Edition | Folder | Stack | URL |
+| --- | --- | --- | --- |
+| 2027, Douala | [`editions/2027`](editions/2027) | Next.js 15, static export | https://cm.pycon.org/2027/en |
+| 2026, Yaoundé | [`editions/2026`](editions/2026) | Vite + React SPA | https://cm.pycon.org/2026/en |
 
-- **Framework**: [React](https://react.dev/) (v18+)
-- **Build Tool**: [Vite](https://vitejs.dev/) - utilizing ES modules for fast HMR and builds
-- **Routing**: [React Router DOM](https://reactrouter.com/) (v6) for client-side navigation
-- **Styling**: Custom CSS with a variable-based design system and extensive keyframe animations
-- **Animations**: Custom `useScrollAnimation` hook leveraging `IntersectionObserver` for performance
+`https://cm.pycon.org/`, `/en` and `/fr` go to the current edition (2027). The 2027 history was brought in with `git subtree` from `pythoncameroon/PyCon_Cameroon_2027`.
 
-## 📂 Project Structure
+## Build and run
 
-The project follows a modular component-based architecture:
+Node.js 22.
 
-```
-PyCon_Cameroon_2026/
-├── public/
-│   └── Images/          # Optimized webp assets
-├── src/
-│   ├── components/      # Reusable UI blocks (Navbar, Footer, etc.)
-│   ├── layouts/         # Page wrappers (Layout.jsx)
-│   ├── pages/           # Individual route components (Home, About, etc.)
-│   ├── hooks/           # Custom logic (useScrollAnimation.js)
-│   ├── index.css        # Global styles and design tokens
-│   ├── App.jsx          # Route definitions
-│   └── main.jsx         # Application entry point
-├── index.html           # HTML entry template
-└── vite.config.js       # Vite configuration
+```sh
+npm run setup    # install both editions
+npm run build    # build both and assemble dist/
+npm run serve    # Firebase Hosting emulator on dist/, with the real redirects
+npm run check    # typecheck 2027
 ```
 
-## 🛠️ Installation & Setup
+Each edition also runs on its own with `npm run dev` in its folder.
 
-To run this project locally:
+## How `dist/` is put together
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/azilmuluh/PyCon_Cameroon_2026.git
-    cd PyCon_Cameroon_2026
-    ```
+[`scripts/assemble.mjs`](scripts/assemble.mjs):
 
-2.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
+- 2026 keeps its files at the root (`/assets`, `/images`, `/reports`, …) so old links and the report PDFs still work; its `index.html` moves to `/2026/index.html`.
+- 2027 goes to `/2027` (`basePath: '/2027'`). `/2027/index.html` sends visitors to `/2027/en` or `/2027/fr` from their saved choice or browser language.
+- The 2027 404 page becomes the site-wide `404.html`, and `robots.txt` points to the current edition's sitemap.
 
-3.  **Start the development server:**
-    ```bash
-    npm run dev
-    ```
-    Open your browser to `http://localhost:5173`.
+[`firebase.json`](firebase.json) holds the redirects: `/`, `/en`, `/fr` → current edition (302, so the default can move next year); old `/en/...`, `/fr/...` and un-prefixed 2026 page URLs → `/2026/...` (301). `/2026/**` falls back to the 2026 SPA. [`wsgi.py`](wsgi.py) applies the same rules on the PythonAnywhere mirror.
 
-## 📦 Deployment
+## Deploy
 
-To build the project for production:
+- Push to `main`: GitHub Actions builds and deploys to Firebase project `pyconcameroon26` and to PythonAnywhere.
+- Pull request: a Firebase preview channel (`pr-<number>`), after the typecheck.
 
-```bash
-npm run build
-```
+## Adding the next edition
 
-This will generate a `dist` folder containing the optimized static assets ready for deployment to platforms like Vercel, Netlify, or GitHub Pages.
-
-## ✨ Key Features
-
-- **Responsive Design**: Fully responsive layout adapting to mobile, tablet, and desktop.
-- **Tribal Aesthetics**: Custom design integrating Toghu patterns and vibrant African colors.
-- **Scroll Animations**: Smooth, performant entry animations for content sections.
-- **SPA Navigation**: Seamless transitions between pages without full reloads.
-
-## 🤝 Contributing
-
-(Add contribution guidelines here if applicable)
-
----
-*Built with ❤️ for the Python Community in Cameroon by Muluh Azinwi Success.*
+1. Add `editions/<year>` with `basePath: '/<year>'`.
+2. Add its build to `package.json` and copy it to `dist/<year>` in `scripts/assemble.mjs`; set `CURRENT_EDITION`.
+3. Point the `/`, `/en` and `/fr` redirects in `firebase.json` and `CURRENT_EDITION` in `wsgi.py` to the new year.

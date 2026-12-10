@@ -1,0 +1,810 @@
+/* Scoped to its page: every rule starts with :where([data-page~='venue']) (PageScope in components/ui.tsx).
+ * Next keeps a page's CSS in the document after client-side navigation, so an unscoped rule here would
+ * restyle other pages. :where() adds no specificity. Start new rules with the same prefix. */
+
+/* The 2027 Douala venue guide, styled with the homepage's Woven in Douala system. */
+
+:where([data-page~='venue']) .venue-page {
+  overflow: clip;
+}
+
+:where([data-page~='venue']) .venue-page .f-river,
+:where([data-page~='venue']) .venue-page .f-night,
+:where([data-page~='venue']) .venue-page .v-location__note {
+  --field-highlight: var(--brand-sun);
+  --field-paper: var(--brand-paper);
+}
+
+:where([data-page~='venue']) .v-hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--field-rule-strong);
+}
+
+:where([data-page~='venue']) .v-hero::before,
+:where([data-page~='venue']) .v-hero::after {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgb(244 237 218 / 0.15);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+:where([data-page~='venue']) .v-hero::before {
+  top: -40vw;
+  right: -11vw;
+  width: min(88vw, 1120px);
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 34px rgb(244 237 218 / 0.025), 0 0 0 86px rgb(244 237 218 / 0.025);
+}
+
+:where([data-page~='venue']) .v-hero::after {
+  right: 22%;
+  bottom: -33%;
+  width: min(48vw, 620px);
+  aspect-ratio: 1;
+  border-color: rgb(243 200 87 / 0.25);
+}
+
+:where([data-page~='venue']) .v-hero__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+  align-items: center;
+  gap: clamp(40px, 8vw, 120px);
+  min-height: clamp(580px, 66vw, 760px);
+  padding-block: clamp(80px, 10vw, 132px);
+}
+
+:where([data-page~='venue']) .v-hero__copy {
+  position: relative;
+  z-index: 1;
+}
+
+:where([data-page~='venue']) .v-hero__stamp {
+  margin-bottom: clamp(30px, 4vw, 48px);
+  transform: rotate(-2deg);
+}
+
+:where([data-page~='venue']) .v-hero__title {
+  max-width: 9ch;
+  font-size: clamp(68px, 9.8vw, 136px);
+}
+
+:where([data-page~='venue']) .v-hero__lede {
+  max-width: 42ch;
+  margin-top: 24px;
+  color: var(--field-copy);
+  font-size: clamp(17px, 1.55vw, 20px);
+  line-height: 1.55;
+}
+
+:where([data-page~='venue']) .v-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 28px;
+  color: var(--brand-cream);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.035em;
+}
+
+:where([data-page~='venue']) .v-hero__facts li + li::before {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 11px 2px 0;
+  border-radius: 50%;
+  background: var(--brand-sun);
+  content: '';
+}
+
+:where([data-page~='venue']) .v-hero__map {
+  margin-top: 34px;
+}
+
+:where([data-page~='venue']) .v-hero__city-art {
+  position: relative;
+  display: flex;
+  width: min(100%, 470px);
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  /* a wreath of two threads, cream and sun, woven around the statue */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 470 470' fill='none' stroke-linecap='round'%3E%3Ccircle cx='235' cy='235' r='154' stroke='rgb(244 237 218 / 0.12)' stroke-width='1'/%3E%3Cpath d='M438 242.1L438.7 243.9L439.4 245.7L440 247.5L440.6 249.4L441.2 251.2L441.7 253.1L442.1 254.9L442.6 256.8L442.9 258.7L443.2 260.6L443.5 262.5L443.7 264.3L443.9 266.2L444 268.1L444 270L444 271.9L443.9 273.7L443.8 275.6L443.5 277.4L443.3 279.3L442.9 281.1L442.5 282.9L442.1 284.7L441.6 286.5L441 288.3L440.3 290L439.6 291.7L438.8 293.4L438 295.1L437.1 296.8L436.2 298.4L435.2 300.1L434.2 301.6L433.1 303.2L432 304.7L430.8 306.3L429.6 307.7L428.3 309.2L427 310.6L425.7 312.1L424.4 313.4L423 314.8L421.6 316.1L420.2 317.4L418.7 318.7L417.3 320L415.8 321.2L414.4 322.5L412.9 323.7L411.4 324.9L409.9 326.1L408.4 327.2L406.9 328.4L405.5 329.5L404 330.6L402.6 331.8L401.1 332.9L399.7 334L398.3 335.1L397 336.2L395.6 337.3L394.3 338.4L393 339.5L391.7 340.7L390.4 341.8L389.2 343L388 344.1L386.8 345.3L385.7 346.5L384.5 347.7L383.4 348.9L382.4 350.1L381.3 351.4L380.3 352.7L379.4 354L378.4 355.3L377.5 356.7L376.6 358.1L375.7 359.5L374.8 360.9L374 362.3L373.1 363.8L372.3 365.3L371.5 366.8L370.7 368.4L369.9 369.9L369.1 371.5L368.4 373.1L367.6 374.7L366.8 376.4L366.1 378L365.3 379.7L364.5 381.4L363.7 383.1L362.9 384.8M355.9 398.4L354.9 400.1L353.9 401.7L352.9 403.3L351.8 404.9L350.7 406.5L349.6 408.1L348.4 409.6L347.2 411.1L345.9 412.5L344.7 414L343.4 415.3L342 416.7L340.6 418L339.2 419.2L337.8 420.4L336.3 421.5L334.8 422.6L333.2 423.7L331.6 424.6L330 425.6L328.4 426.4L326.7 427.2L325 428L323.3 428.7L321.5 429.3L319.7 429.9L317.9 430.4L316.1 430.9L314.3 431.3L312.4 431.6L310.6 431.9L308.7 432.1L306.8 432.3L304.9 432.4L303 432.5L301.1 432.5L299.2 432.5L297.2 432.4L295.3 432.3L293.4 432.1L291.5 431.9L289.6 431.7L287.6 431.4L285.7 431.1L283.8 430.8L281.9 430.5L280 430.1L278.2 429.7L276.3 429.3L274.4 428.9L272.6 428.5L270.8 428L269 427.6L267.2 427.1L265.4 426.7L263.6 426.3L261.8 425.9L260.1 425.4L258.3 425L256.6 424.7L254.9 424.3L253.2 424L251.5 423.6L249.8 423.3L248.2 423.1L246.5 422.8L244.8 422.6L243.2 422.4L241.5 422.3L239.9 422.2L238.3 422.1L236.6 422L235 422L233.4 422L231.7 422.1L230.1 422.2L228.5 422.3L226.8 422.4L225.2 422.6L223.5 422.8L221.8 423.1L220.2 423.3L218.5 423.6L216.8 424L215.1 424.3L213.4 424.7L211.7 425L209.9 425.4L208.2 425.9L206.4 426.3L204.6 426.7L202.8 427.1L201 427.6L199.2 428L197.4 428.5M182.4 431.4L180.4 431.7L178.5 431.9L176.6 432.1L174.7 432.3L172.8 432.4L170.8 432.5L168.9 432.5L167 432.5L165.1 432.4L163.2 432.3L161.3 432.1L159.4 431.9L157.6 431.6L155.7 431.3L153.9 430.9L152.1 430.4L150.3 429.9L148.5 429.3L146.7 428.7L145 428L143.3 427.2L141.6 426.4L140 425.6L138.4 424.6L136.8 423.7L135.2 422.6L133.7 421.5L132.2 420.4L130.8 419.2L129.4 418L128 416.7L126.6 415.3L125.3 414L124.1 412.5L122.8 411.1L121.6 409.6L120.4 408.1L119.3 406.5L118.2 404.9L117.1 403.3L116.1 401.7L115.1 400.1L114.1 398.4L113.1 396.7L112.2 395L111.3 393.3L110.4 391.6L109.6 389.9L108.7 388.2L107.9 386.5L107.1 384.8L106.3 383.1L105.5 381.4L104.7 379.7L103.9 378L103.2 376.4L102.4 374.7L101.6 373.1L100.9 371.5L100.1 369.9L99.3 368.4L98.5 366.8L97.7 365.3L96.9 363.8L96 362.3L95.2 360.9L94.3 359.5L93.4 358.1L92.5 356.7L91.6 355.3L90.6 354L89.7 352.7L88.7 351.4L87.6 350.1L86.6 348.9L85.5 347.7L84.3 346.5L83.2 345.3L82 344.1L80.8 343L79.6 341.8L78.3 340.7L77 339.5L75.7 338.4L74.4 337.3L73 336.2L71.7 335.1L70.3 334L68.9 332.9L67.4 331.8L66 330.6L64.5 329.5L63.1 328.4L61.6 327.2M48.4 316.1L47 314.8L45.6 313.4L44.3 312.1L43 310.6L41.7 309.2L40.4 307.7L39.2 306.3L38 304.7L36.9 303.2L35.8 301.6L34.8 300.1L33.8 298.4L32.9 296.8L32 295.1L31.2 293.4L30.4 291.7L29.7 290L29 288.3L28.4 286.5L27.9 284.7L27.5 282.9L27.1 281.1L26.7 279.3L26.5 277.4L26.2 275.6L26.1 273.7L26 271.9L26 270L26 268.1L26.1 266.2L26.3 264.3L26.5 262.5L26.8 260.6L27.1 258.7L27.4 256.8L27.9 254.9L28.3 253.1L28.8 251.2L29.4 249.4L30 247.5L30.6 245.7L31.3 243.9L32 242.1L32.7 240.3L33.4 238.5L34.2 236.8L35 235L35.8 233.3L36.6 231.5L37.4 229.8L38.3 228.1L39.1 226.4L39.9 224.8L40.8 223.1L41.6 221.5L42.4 219.8L43.2 218.2L44 216.6L44.7 215L45.5 213.4L46.2 211.8L46.9 210.2L47.6 208.7L48.3 207.1L48.9 205.5L49.5 204L50.1 202.4L50.6 200.8L51.1 199.3L51.6 197.7L52 196.1L52.4 194.5L52.8 192.9L53.1 191.3L53.4 189.7L53.7 188.1L53.9 186.5L54.2 184.8L54.3 183.2L54.5 181.5L54.6 179.8L54.7 178.2L54.8 176.4L54.8 174.7L54.9 173L54.9 171.2L54.9 169.5L54.9 167.7L54.9 165.9L54.9 164L54.8 162.2L54.8 160.4L54.8 158.5L54.8 156.6M55.2 139.4L55.4 137.5L55.6 135.6L55.9 133.7L56.2 131.7L56.5 129.9L56.9 128L57.3 126.1L57.7 124.2L58.2 122.4L58.8 120.6L59.4 118.8L60.1 117L60.8 115.2L61.5 113.5L62.3 111.8L63.2 110.2L64.1 108.5L65.1 107L66.1 105.4L67.2 103.9L68.3 102.4L69.5 101L70.7 99.6L72 98.2L73.3 96.9L74.7 95.6L76.1 94.4L77.5 93.2L79 92.1L80.6 91L82.2 90L83.8 89L85.4 88L87.1 87.1L88.8 86.2L90.5 85.4L92.3 84.6L94 83.8L95.8 83.1L97.6 82.4L99.5 81.8L101.3 81.2L103.1 80.6L105 80.1L106.8 79.5L108.7 79L110.6 78.6L112.4 78.1L114.3 77.7L116.1 77.3L118 76.8L119.8 76.4L121.6 76.1L123.4 75.7L125.2 75.3L127 74.9L128.8 74.5L130.5 74.1L132.3 73.7L134 73.3L135.7 72.9L137.3 72.5L139 72L140.6 71.5L142.2 71.1L143.8 70.5L145.4 70L147 69.4L148.5 68.9L150 68.2L151.5 67.6L153 66.9L154.5 66.2L155.9 65.5L157.4 64.7L158.8 63.9L160.2 63.1L161.7 62.2L163.1 61.3L164.5 60.4L165.8 59.4L167.2 58.5L168.6 57.5L170 56.4L171.4 55.4L172.8 54.3L174.2 53.2L175.6 52.1L177 50.9L178.4 49.8L179.8 48.6L181.2 47.4L182.7 46.2L184.1 45.1M196.3 35.8L197.9 34.7L199.5 33.7L201.1 32.6L202.8 31.6L204.5 30.7L206.2 29.7L207.9 28.9L209.6 28L211.3 27.2L213.1 26.5L214.9 25.8L216.6 25.2L218.4 24.6L220.2 24L222.1 23.6L223.9 23.2L225.7 22.8L227.6 22.5L229.4 22.3L231.3 22.1L233.1 22L235 22L236.9 22L238.7 22.1L240.6 22.3L242.4 22.5L244.3 22.8L246.1 23.2L247.9 23.6L249.8 24L251.6 24.6L253.4 25.2L255.1 25.8L256.9 26.5L258.7 27.2L260.4 28L262.1 28.9L263.8 29.7L265.5 30.7L267.2 31.6L268.9 32.6L270.5 33.7L272.1 34.7L273.7 35.8L275.3 36.9L276.9 38L278.4 39.2L279.9 40.3L281.5 41.5L282.9 42.7L284.4 43.9L285.9 45.1L287.3 46.2L288.8 47.4L290.2 48.6L291.6 49.8L293 50.9L294.4 52.1L295.8 53.2L297.2 54.3L298.6 55.4L300 56.4L301.4 57.5L302.8 58.5L304.2 59.4L305.5 60.4L306.9 61.3L308.3 62.2L309.8 63.1L311.2 63.9L312.6 64.7L314.1 65.5L315.5 66.2L317 66.9L318.5 67.6L320 68.2L321.5 68.9L323 69.4L324.6 70L326.2 70.5L327.8 71.1L329.4 71.5L331 72L332.7 72.5L334.3 72.9L336 73.3L337.7 73.7L339.5 74.1L341.2 74.5L343 74.9L344.8 75.3L346.6 75.7L348.4 76.1L350.2 76.4L352 76.8M366.9 80.6L368.7 81.2L370.5 81.8L372.4 82.4L374.2 83.1L376 83.8L377.7 84.6L379.5 85.4L381.2 86.2L382.9 87.1L384.6 88L386.2 89L387.8 90L389.4 91L391 92.1L392.5 93.2L393.9 94.4L395.3 95.6L396.7 96.9L398 98.2L399.3 99.6L400.5 101L401.7 102.4L402.8 103.9L403.9 105.4L404.9 107L405.9 108.5L406.8 110.2L407.7 111.8L408.5 113.5L409.2 115.2L409.9 117L410.6 118.8L411.2 120.6L411.8 122.4L412.3 124.2L412.7 126.1L413.1 128L413.5 129.9L413.8 131.7L414.1 133.7L414.4 135.6L414.6 137.5L414.8 139.4L414.9 141.4L415 143.3L415.1 145.2L415.2 147.1L415.2 149L415.2 151L415.2 152.9L415.2 154.8L415.2 156.6L415.2 158.5L415.2 160.4L415.2 162.2L415.1 164L415.1 165.9L415.1 167.7L415.1 169.5L415.1 171.2L415.1 173L415.2 174.7L415.2 176.4L415.3 178.2L415.4 179.8L415.5 181.5L415.7 183.2L415.8 184.8L416.1 186.5L416.3 188.1L416.6 189.7L416.9 191.3L417.2 192.9L417.6 194.5L418 196.1L418.4 197.7L418.9 199.3L419.4 200.8L419.9 202.4L420.5 204L421.1 205.5L421.7 207.1L422.4 208.7L423.1 210.2L423.8 211.8L424.5 213.4L425.3 215L426 216.6L426.8 218.2L427.6 219.8L428.4 221.5L429.2 223.1L430.1 224.8L430.9 226.4L431.7 228.1' stroke='rgb(244 237 218 / 0.38)' stroke-width='1.6'/%3E%3Cpath d='M435 235L434.2 236.7L433.4 238.5L432.6 240.2L431.7 241.9L430.9 243.6L430.1 245.2L429.2 246.9L428.4 248.5L427.6 250.2L426.8 251.8L426 253.4L425.3 255L424.5 256.6L423.8 258.2L423.1 259.8L422.4 261.3L421.7 262.9L421.1 264.5L420.5 266L419.9 267.6L419.4 269.2L418.9 270.7L418.4 272.3L418 273.9L417.6 275.5L417.2 277.1L416.9 278.7L416.6 280.3L416.3 281.9L416.1 283.5L415.8 285.2L415.7 286.8L415.5 288.5L415.4 290.2L415.3 291.8L415.2 293.6L415.2 295.3L415.1 297L415.1 298.8L415.1 300.5L415.1 302.3L415.1 304.1L415.1 306L415.2 307.8L415.2 309.6L415.2 311.5L415.2 313.4M414.8 330.6L414.6 332.5L414.4 334.4L414.1 336.3L413.8 338.3L413.5 340.1L413.1 342L412.7 343.9L412.3 345.8L411.8 347.6L411.2 349.4L410.6 351.2L409.9 353L409.2 354.8L408.5 356.5L407.7 358.2L406.8 359.8L405.9 361.5L404.9 363L403.9 364.6L402.8 366.1L401.7 367.6L400.5 369L399.3 370.4L398 371.8L396.7 373.1L395.3 374.4L393.9 375.6L392.5 376.8L391 377.9L389.4 379L387.8 380L386.2 381L384.6 382L382.9 382.9L381.2 383.8L379.5 384.6L377.7 385.4L376 386.2L374.2 386.9L372.4 387.6L370.5 388.2L368.7 388.8L366.9 389.4L365 389.9L363.2 390.5L361.3 391L359.4 391.4L357.6 391.9L355.7 392.3L353.9 392.7L352 393.2L350.2 393.6L348.4 393.9L346.6 394.3L344.8 394.7L343 395.1L341.2 395.5L339.5 395.9L337.7 396.3L336 396.7L334.3 397.1L332.7 397.5L331 398L329.4 398.5L327.8 398.9L326.2 399.5L324.6 400L323 400.6L321.5 401.1L320 401.8L318.5 402.4L317 403.1L315.5 403.8L314.1 404.5L312.6 405.3L311.2 406.1L309.8 406.9L308.3 407.8L306.9 408.7L305.5 409.6L304.2 410.6L302.8 411.5L301.4 412.5L300 413.6L298.6 414.6L297.2 415.7L295.8 416.8L294.4 417.9L293 419.1L291.6 420.2L290.2 421.4L288.8 422.6L287.3 423.8L285.9 424.9M273.7 434.2L272.1 435.3L270.5 436.3L268.9 437.4L267.2 438.4L265.5 439.3L263.8 440.3L262.1 441.1L260.4 442L258.7 442.8L256.9 443.5L255.1 444.2L253.4 444.8L251.6 445.4L249.8 446L247.9 446.4L246.1 446.8L244.3 447.2L242.4 447.5L240.6 447.7L238.7 447.9L236.9 448L235 448L233.1 448L231.3 447.9L229.4 447.7L227.6 447.5L225.7 447.2L223.9 446.8L222.1 446.4L220.2 446L218.4 445.4L216.6 444.8L214.9 444.2L213.1 443.5L211.3 442.8L209.6 442L207.9 441.1L206.2 440.3L204.5 439.3L202.8 438.4L201.1 437.4L199.5 436.3L197.9 435.3L196.3 434.2L194.7 433.1L193.1 432L191.6 430.8L190.1 429.7L188.5 428.5L187.1 427.3L185.6 426.1L184.1 424.9L182.7 423.8L181.2 422.6L179.8 421.4L178.4 420.2L177 419.1L175.6 417.9L174.2 416.8L172.8 415.7L171.4 414.6L170 413.6L168.6 412.5L167.2 411.5L165.8 410.6L164.5 409.6L163.1 408.7L161.7 407.8L160.2 406.9L158.8 406.1L157.4 405.3L155.9 404.5L154.5 403.8L153 403.1L151.5 402.4L150 401.8L148.5 401.1L147 400.6L145.4 400L143.8 399.5L142.2 398.9L140.6 398.5L139 398L137.3 397.5L135.7 397.1L134 396.7L132.3 396.3L130.5 395.9L128.8 395.5L127 395.1L125.2 394.7L123.4 394.3L121.6 393.9L119.8 393.6L118 393.2M103.1 389.4L101.3 388.8L99.5 388.2L97.6 387.6L95.8 386.9L94 386.2L92.3 385.4L90.5 384.6L88.8 383.8L87.1 382.9L85.4 382L83.8 381L82.2 380L80.6 379L79 377.9L77.5 376.8L76.1 375.6L74.7 374.4L73.3 373.1L72 371.8L70.7 370.4L69.5 369L68.3 367.6L67.2 366.1L66.1 364.6L65.1 363L64.1 361.5L63.2 359.8L62.3 358.2L61.5 356.5L60.8 354.8L60.1 353L59.4 351.2L58.8 349.4L58.2 347.6L57.7 345.8L57.3 343.9L56.9 342L56.5 340.1L56.2 338.3L55.9 336.3L55.6 334.4L55.4 332.5L55.2 330.6L55.1 328.6L55 326.7L54.9 324.8L54.8 322.9L54.8 321L54.8 319L54.8 317.1L54.8 315.2L54.8 313.4L54.8 311.5L54.8 309.6L54.8 307.8L54.9 306L54.9 304.1L54.9 302.3L54.9 300.5L54.9 298.8L54.9 297L54.8 295.3L54.8 293.6L54.7 291.8L54.6 290.2L54.5 288.5L54.3 286.8L54.2 285.2L53.9 283.5L53.7 281.9L53.4 280.3L53.1 278.7L52.8 277.1L52.4 275.5L52 273.9L51.6 272.3L51.1 270.7L50.6 269.2L50.1 267.6L49.5 266L48.9 264.5L48.3 262.9L47.6 261.3L46.9 259.8L46.2 258.2L45.5 256.6L44.7 255L44 253.4L43.2 251.8L42.4 250.2L41.6 248.5L40.8 246.9L39.9 245.2L39.1 243.6L38.3 241.9M32 227.9L31.3 226.1L30.6 224.3L30 222.5L29.4 220.6L28.8 218.8L28.3 216.9L27.9 215.1L27.4 213.2L27.1 211.3L26.8 209.4L26.5 207.5L26.3 205.7L26.1 203.8L26 201.9L26 200L26 198.1L26.1 196.3L26.2 194.4L26.5 192.6L26.7 190.7L27.1 188.9L27.5 187.1L27.9 185.3L28.4 183.5L29 181.7L29.7 180L30.4 178.3L31.2 176.6L32 174.9L32.9 173.2L33.8 171.6L34.8 169.9L35.8 168.4L36.9 166.8L38 165.3L39.2 163.7L40.4 162.3L41.7 160.8L43 159.4L44.3 157.9L45.6 156.6L47 155.2L48.4 153.9L49.8 152.6L51.3 151.3L52.7 150L54.2 148.8L55.6 147.5L57.1 146.3L58.6 145.1L60.1 143.9L61.6 142.8L63.1 141.6L64.5 140.5L66 139.4L67.4 138.3L68.9 137.1L70.3 136L71.7 134.9L73 133.8L74.4 132.7L75.7 131.6L77 130.5L78.3 129.3L79.6 128.2L80.8 127L82 125.9L83.2 124.7L84.3 123.5L85.5 122.3L86.6 121.1L87.6 119.9L88.7 118.6L89.7 117.3L90.6 116L91.6 114.7L92.5 113.3L93.4 111.9L94.3 110.5L95.2 109.1L96 107.7L96.9 106.2L97.7 104.7L98.5 103.2L99.3 101.6L100.1 100.1L100.9 98.5L101.6 96.9L102.4 95.3L103.2 93.6L103.9 92L104.7 90.3L105.5 88.6L106.3 86.9L107.1 85.2M114.1 71.6L115.1 69.9L116.1 68.3L117.1 66.7L118.2 65.1L119.3 63.5L120.4 61.9L121.6 60.4L122.8 58.9L124.1 57.5L125.3 56L126.6 54.7L128 53.3L129.4 52L130.8 50.8L132.2 49.6L133.7 48.5L135.2 47.4L136.8 46.3L138.4 45.4L140 44.4L141.6 43.6L143.3 42.8L145 42L146.7 41.3L148.5 40.7L150.3 40.1L152.1 39.6L153.9 39.1L155.7 38.7L157.6 38.4L159.4 38.1L161.3 37.9L163.2 37.7L165.1 37.6L167 37.5L168.9 37.5L170.8 37.5L172.8 37.6L174.7 37.7L176.6 37.9L178.5 38.1L180.4 38.3L182.4 38.6L184.3 38.9L186.2 39.2L188.1 39.5L190 39.9L191.8 40.3L193.7 40.7L195.6 41.1L197.4 41.5L199.2 42L201 42.4L202.8 42.9L204.6 43.3L206.4 43.7L208.2 44.1L209.9 44.6L211.7 45L213.4 45.3L215.1 45.7L216.8 46L218.5 46.4L220.2 46.7L221.8 46.9L223.5 47.2L225.2 47.4L226.8 47.6L228.5 47.7L230.1 47.8L231.7 47.9L233.4 48L235 48L236.6 48L238.3 47.9L239.9 47.8L241.5 47.7L243.2 47.6L244.8 47.4L246.5 47.2L248.2 46.9L249.8 46.7L251.5 46.4L253.2 46L254.9 45.7L256.6 45.3L258.3 45L260.1 44.6L261.8 44.1L263.6 43.7L265.4 43.3L267.2 42.9L269 42.4L270.8 42L272.6 41.5M287.6 38.6L289.6 38.3L291.5 38.1L293.4 37.9L295.3 37.7L297.2 37.6L299.2 37.5L301.1 37.5L303 37.5L304.9 37.6L306.8 37.7L308.7 37.9L310.6 38.1L312.4 38.4L314.3 38.7L316.1 39.1L317.9 39.6L319.7 40.1L321.5 40.7L323.3 41.3L325 42L326.7 42.8L328.4 43.6L330 44.4L331.6 45.4L333.2 46.3L334.8 47.4L336.3 48.5L337.8 49.6L339.2 50.8L340.6 52L342 53.3L343.4 54.7L344.7 56L345.9 57.5L347.2 58.9L348.4 60.4L349.6 61.9L350.7 63.5L351.8 65.1L352.9 66.7L353.9 68.3L354.9 69.9L355.9 71.6L356.9 73.3L357.8 75L358.7 76.7L359.6 78.4L360.4 80.1L361.3 81.8L362.1 83.5L362.9 85.2L363.7 86.9L364.5 88.6L365.3 90.3L366.1 92L366.8 93.6L367.6 95.3L368.4 96.9L369.1 98.5L369.9 100.1L370.7 101.6L371.5 103.2L372.3 104.7L373.1 106.2L374 107.7L374.8 109.1L375.7 110.5L376.6 111.9L377.5 113.3L378.4 114.7L379.4 116L380.3 117.3L381.3 118.6L382.4 119.9L383.4 121.1L384.5 122.3L385.7 123.5L386.8 124.7L388 125.9L389.2 127L390.4 128.2L391.7 129.3L393 130.5L394.3 131.6L395.6 132.7L397 133.8L398.3 134.9L399.7 136L401.1 137.1L402.6 138.2L404 139.4L405.5 140.5L406.9 141.6L408.4 142.8M421.6 153.9L423 155.2L424.4 156.6L425.7 157.9L427 159.4L428.3 160.8L429.6 162.3L430.8 163.7L432 165.3L433.1 166.8L434.2 168.4L435.2 169.9L436.2 171.6L437.1 173.2L438 174.9L438.8 176.6L439.6 178.3L440.3 180L441 181.7L441.6 183.5L442.1 185.3L442.5 187.1L442.9 188.9L443.3 190.7L443.5 192.6L443.8 194.4L443.9 196.3L444 198.1L444 200L444 201.9L443.9 203.8L443.7 205.7L443.5 207.5L443.2 209.4L442.9 211.3L442.6 213.2L442.1 215.1L441.7 216.9L441.2 218.8L440.6 220.6L440 222.5L439.4 224.3L438.7 226.1L438 227.9L437.3 229.7L436.6 231.5L435.8 233.2L435 235' stroke='rgb(243 200 87 / 0.6)' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  color: var(--brand-cream);
+  --mark-globe: var(--brand-sun);
+  transform: rotate(3deg);
+}
+
+
+
+:where([data-page~='venue']) .v-hero__statue,
+:where([data-page~='venue']) .v-hero__city-art figcaption {
+  position: relative;
+  z-index: 1;
+}
+
+:where([data-page~='venue']) .v-hero__statue {
+  width: auto;
+  max-width: 55%;
+  height: 72%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 16px rgb(0 0 0 / 0.18));
+}
+
+:where([data-page~='venue']) .v-hero__city-art figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  font-family: var(--font-inter);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+:where([data-page~='venue']) .v-hero__city-art figcaption .mono {
+  color: var(--field-copy);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.11em;
+}
+
+:where([data-page~='venue']) .v-hero__city-tag {
+  position: absolute;
+  right: 0;
+  bottom: 16%;
+  z-index: 2;
+  transform: rotate(-5deg);
+}
+
+:where([data-page~='venue']) .v-location {
+  --field-ink: var(--brand-night);
+  --field-accent: var(--brand-river);
+  --field-copy: #405b6b;
+  --field-rule: rgb(25 38 76 / 0.2);
+  --field-rule-strong: rgb(25 38 76 / 0.42);
+}
+
+:where([data-page~='venue']) .v-section-head {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(44px, 6vw, 76px);
+}
+
+:where([data-page~='venue']) .v-section-head .eyebrow {
+  color: var(--field-accent);
+}
+
+:where([data-page~='venue']) .v-section-head .wv-title {
+  max-width: none;
+  font-size: clamp(48px, 6.4vw, 88px);
+}
+
+:where([data-page~='venue']) .v-location__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+  align-items: stretch;
+  gap: clamp(40px, 7vw, 96px);
+}
+
+:where([data-page~='venue']) .v-location__copy {
+  display: grid;
+  align-content: start;
+  gap: 28px;
+}
+
+:where([data-page~='venue']) .v-address {
+  padding: clamp(22px, 3.2vw, 36px);
+  border: 1px solid var(--field-rule);
+  background: rgb(255 249 233 / 0.64);
+  box-shadow: 8px 8px 0 rgb(25 38 76 / 0.08);
+}
+
+:where([data-page~='venue']) .v-address__eyebrow {
+  color: var(--field-accent);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:where([data-page~='venue']) .v-address h3 {
+  margin-top: 12px;
+  color: var(--brand-river);
+  font-family: var(--font-inter);
+  font-size: clamp(28px, 3vw, 38px);
+  font-style: italic;
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+:where([data-page~='venue']) .v-address address,
+:where([data-page~='venue']) .v-address__copy {
+  margin-top: 12px;
+  color: var(--field-copy);
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.65;
+}
+
+:where([data-page~='venue']) .v-address .wv-btn {
+  margin-top: 22px;
+}
+
+:where([data-page~='venue']) .v-location__details {
+  color: var(--field-copy);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+:where([data-page~='venue']) .v-location__details ul {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--field-rule);
+}
+
+:where([data-page~='venue']) .v-location__details li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+:where([data-page~='venue']) .v-location__details li span {
+  color: var(--field-accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+:where([data-page~='venue']) .v-location__note {
+  position: relative;
+  display: flex;
+  min-height: 420px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(30px, 5vw, 58px);
+  background: var(--brand-night);
+  box-shadow: 12px 12px 0 rgb(25 38 76 / 0.12);
+  color: var(--brand-cream);
+  --field-ink: var(--brand-cream);
+  --field-accent: var(--brand-sun);
+}
+
+:where([data-page~='venue']) .v-location__note::after {
+  position: absolute;
+  right: -23%;
+  bottom: -38%;
+  width: 80%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(244 237 218 / 0.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgb(244 237 218 / 0.035), 0 0 0 64px rgb(244 237 218 / 0.035);
+  content: '';
+}
+
+:where([data-page~='venue']) .v-location__note .wv-weave {
+  width: 155px;
+  margin-bottom: 38px;
+}
+
+:where([data-page~='venue']) .v-location__note > .mono {
+  color: var(--brand-sun);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+:where([data-page~='venue']) .v-location__note strong {
+  position: relative;
+  z-index: 1;
+  max-width: 12ch;
+  margin-top: 14px;
+  font-family: var(--font-inter);
+  font-size: clamp(34px, 4vw, 50px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+:where([data-page~='venue']) .v-location__note p {
+  position: relative;
+  z-index: 1;
+  max-width: 34ch;
+  margin-top: 18px;
+  color: #bec7d1;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+:where([data-page~='venue']) .v-trip {
+  overflow: hidden;
+}
+
+:where([data-page~='venue']) .v-section-head--center {
+  justify-items: center;
+  text-align: center;
+}
+
+:where([data-page~='venue']) .v-section-head--center .wv-title {
+  text-align: center;
+}
+
+:where([data-page~='venue']) .v-trip__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3.2vw, 42px);
+}
+
+:where([data-page~='venue']) .v-trip-card {
+  min-width: 0;
+  padding: clamp(26px, 4vw, 48px);
+  border: 1px solid rgb(244 237 218 / 0.2);
+  background: var(--brand-cream);
+  box-shadow: 10px 10px 0 rgb(25 38 76 / 0.14);
+  color: var(--brand-night);
+}
+
+:where([data-page~='venue']) .v-trip-card--arrival {
+  background: var(--brand-paper);
+  transform: translateY(30px);
+}
+
+:where([data-page~='venue']) .v-trip-card__number {
+  color: var(--brand-river);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+:where([data-page~='venue']) .v-trip-card h3 {
+  margin-top: 21px;
+  color: var(--brand-night);
+  font-family: var(--font-inter);
+  font-size: clamp(28px, 3.3vw, 42px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+:where([data-page~='venue']) .v-trip-card > p {
+  max-width: 52ch;
+  margin-top: 18px;
+  color: #526371;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+:where([data-page~='venue']) .v-trip-card__aside {
+  padding-top: 16px;
+  border-top: 1px solid rgb(25 38 76 / 0.16);
+  font-size: 13px !important;
+}
+
+:where([data-page~='venue']) .v-arrivals {
+  margin-top: 19px;
+  border-top: 1px solid rgb(25 38 76 / 0.15);
+}
+
+:where([data-page~='venue']) .v-arrivals li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgb(25 38 76 / 0.15);
+  color: #526371;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+:where([data-page~='venue']) .v-arrivals strong {
+  color: var(--brand-night);
+  font-family: var(--font-inter);
+  font-size: 14px;
+}
+
+:where([data-page~='venue']) .v-explore {
+  overflow: hidden;
+}
+
+:where([data-page~='venue']) .v-explore__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr);
+  align-items: end;
+  gap: clamp(28px, 6vw, 84px);
+}
+
+:where([data-page~='venue']) .v-explore__head .wv-title {
+  max-width: 9ch;
+  font-size: clamp(52px, 7vw, 96px);
+}
+
+:where([data-page~='venue']) .v-explore__intro {
+  max-width: 42ch;
+  padding-bottom: 0.25em;
+  color: var(--field-copy);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+:where([data-page~='venue']) .v-sight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 26px);
+}
+
+:where([data-page~='venue']) .v-sight-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(25 38 76 / 0.16);
+  background: var(--brand-cream);
+  box-shadow: 8px 8px 0 rgb(25 38 76 / 0.1);
+}
+
+:where([data-page~='venue']) .v-sight-card__photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.22 / 1;
+  background: var(--brand-night);
+}
+
+:where([data-page~='venue']) .v-sight-card__photo img {
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+
+:where([data-page~='venue']) .v-sight-card:hover .v-sight-card__photo img {
+  transform: scale(1.04);
+}
+
+:where([data-page~='venue']) .v-sight-card__photo figcaption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  transform: rotate(-2deg);
+}
+
+:where([data-page~='venue']) .v-sight-card__copy {
+  display: flex;
+  min-height: 255px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(16px, 2vw, 24px);
+}
+
+:where([data-page~='venue']) .v-sight-card__number {
+  color: var(--brand-river);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+:where([data-page~='venue']) .v-sight-card h3 {
+  margin-top: 10px;
+  color: var(--brand-night);
+  font-family: var(--font-inter);
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+:where([data-page~='venue']) .v-sight-card__copy > p:not(.v-sight-card__credit) {
+  margin-top: 12px;
+  color: #526371;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+:where([data-page~='venue']) .v-sight-card__map {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--brand-river);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+:where([data-page~='venue']) .v-sight-card__map:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:where([data-page~='venue']) .v-sight-card__credit {
+  margin-top: 13px;
+  color: #65748a;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+:where([data-page~='venue']) .v-sight-card__credit a {
+  color: inherit;
+  text-decoration-color: rgb(25 38 76 / 0.32);
+  text-underline-offset: 2px;
+}
+
+:where([data-page~='venue']) .v-sight-more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(20px, 4vw, 52px);
+  margin-top: clamp(32px, 4vw, 52px);
+  border-top: 1px solid var(--field-rule);
+}
+
+:where([data-page~='venue']) .v-sight-more li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--field-rule);
+  color: var(--field-ink);
+  font-family: var(--font-inter);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+:where([data-page~='venue']) .v-sight-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+:where([data-page~='venue']) .v-sight-more a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:where([data-page~='venue']) .v-explore__cta {
+  margin-top: clamp(30px, 4vw, 48px);
+}
+
+:where([data-page~='venue']) .v-explore__archive {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(54px, 7vw, 90px);
+  padding-top: 22px;
+  border-top: 1px solid var(--field-rule);
+  color: var(--field-copy);
+  font-size: 13px;
+}
+
+:where([data-page~='venue']) .v-explore__archive .link {
+  flex: none;
+  color: var(--field-ink);
+}
+
+/* Phone layout is the starting point; each breakpoint adds room where it helps. */
+:where([data-page~='venue']) .v-hero__in {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
+  min-height: 0;
+  padding-block: 74px 64px;
+}
+
+:where([data-page~='venue']) .v-hero__title {
+  font-size: clamp(66px, 10.5vw, 136px);
+}
+
+:where([data-page~='venue']) .v-hero__city-art {
+  width: min(76vw, 340px);
+  justify-self: end;
+  margin-right: 4vw;
+}
+
+:where([data-page~='venue']) .v-hero__facts {
+  flex-direction: column;
+  gap: 10px;
+}
+
+:where([data-page~='venue']) .v-hero__facts li + li::before {
+  margin-left: 0;
+}
+
+:where([data-page~='venue']) .v-location__grid,
+:where([data-page~='venue']) .v-trip__grid,
+:where([data-page~='venue']) .v-explore__head {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:where([data-page~='venue']) .v-location__note {
+  min-height: 330px;
+}
+
+:where([data-page~='venue']) .v-arrivals li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+:where([data-page~='venue']) .v-section-head--center {
+  justify-items: start;
+  text-align: left;
+}
+
+:where([data-page~='venue']) .v-section-head--center .wv-title {
+  text-align: left;
+}
+
+:where([data-page~='venue']) .v-trip-card--arrival {
+  transform: none;
+}
+
+:where([data-page~='venue']) .v-sight-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:where([data-page~='venue']) .v-sight-card__photo {
+  aspect-ratio: 1.45 / 1;
+}
+
+:where([data-page~='venue']) .v-sight-card__copy {
+  min-height: 0;
+}
+
+:where([data-page~='venue']) .v-sight-more {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:where([data-page~='venue']) .v-explore__archive {
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+@media (min-width: 521px) {
+  :where([data-page~='venue']) .v-sight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where([data-page~='venue']) .v-sight-card__photo {
+    aspect-ratio: 1.22 / 1;
+  }
+
+  :where([data-page~='venue']) .v-sight-card__copy {
+    min-height: 290px;
+  }
+}
+
+@media (min-width: 421px) {
+  :where([data-page~='venue']) .v-hero__facts {
+    flex-direction: row;
+    gap: 10px 24px;
+  }
+
+  :where([data-page~='venue']) .v-hero__facts li + li::before {
+    margin-left: 0;
+  }
+
+  :where([data-page~='venue']) .v-arrivals li {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (min-width: 681px) {
+  :where([data-page~='venue']) .v-hero__in {
+    grid-template-columns: minmax(0, 1.1fr) minmax(220px, 0.8fr);
+    gap: 28px;
+    min-height: 560px;
+    padding-block: clamp(80px, 10vw, 132px);
+  }
+
+  :where([data-page~='venue']) .v-hero__city-art {
+    width: 100%;
+    justify-self: center;
+    margin-right: 0;
+  }
+
+  :where([data-page~='venue']) .v-hero__statue {
+    height: 54%;
+  }
+
+  :where([data-page~='venue']) .v-location__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+    gap: 32px;
+  }
+
+  :where([data-page~='venue']) .v-sight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where([data-page~='venue']) .v-location__note {
+    min-height: 380px;
+  }
+
+  :where([data-page~='venue']) .v-explore__head {
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 0.8fr);
+  }
+
+  :where([data-page~='venue']) .v-trip__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where([data-page~='venue']) .v-trip-card--arrival {
+    transform: translateY(30px);
+  }
+
+  :where([data-page~='venue']) .v-sight-more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :where([data-page~='venue']) .v-section-head--center {
+    justify-items: center;
+    text-align: center;
+  }
+
+  :where([data-page~='venue']) .v-section-head--center .wv-title {
+    text-align: center;
+  }
+
+  :where([data-page~='venue']) .v-explore__archive {
+    align-items: center;
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 901px) {
+  :where([data-page~='venue']) .v-hero__in {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+    gap: clamp(40px, 8vw, 120px);
+    min-height: clamp(580px, 66vw, 760px);
+  }
+
+  :where([data-page~='venue']) .v-hero__city-art {
+    width: min(100%, 470px);
+    justify-self: center;
+    margin-right: 0;
+  }
+
+  :where([data-page~='venue']) .v-hero__statue {
+    height: 72%;
+  }
+
+  :where([data-page~='venue']) .v-location__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+    gap: clamp(40px, 7vw, 96px);
+  }
+
+  :where([data-page~='venue']) .v-location__note {
+    min-height: 420px;
+  }
+
+  :where([data-page~='venue']) .v-trip__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(18px, 3.2vw, 42px);
+  }
+
+  :where([data-page~='venue']) .v-trip-card--arrival {
+    transform: translateY(30px);
+  }
+
+  :where([data-page~='venue']) .v-explore__head {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr);
+    gap: clamp(28px, 6vw, 84px);
+  }
+
+  :where([data-page~='venue']) .v-sight-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  :where([data-page~='venue']) .v-sight-card__copy {
+    min-height: 255px;
+  }
+
+  :where([data-page~='venue']) .v-sight-more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

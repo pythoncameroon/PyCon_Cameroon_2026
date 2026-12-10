@@ -1,0 +1,301 @@
+import type { CSSProperties } from 'react';
+import Image from 'next/image';
+import Link from './LangLink';
+import { UbuntuMark } from './UbuntuMark';
+import { FORMATS_2026, PARTNERS_2026, TEAM } from '../content/edition2026';
+import { LINKS, SITE } from '../lib/site';
+import { Out } from './Weave';
+import styles from './AboutSections.module.css';
+import { T, type L } from './T';
+
+
+const VALUES: { title: L; body: L }[] = [
+  {
+    title: { en: 'A welcoming community', fr: 'Une communauté accueillante' },
+    body: {
+      en: 'Diversity and inclusion make our community stronger. Everyone belongs here, whatever their background, experience or identity.',
+      fr: 'La diversité et l’inclusion rendent notre communauté plus forte. Ici, tout le monde a sa place, quels que soient son parcours, son expérience ou son identité.',
+    },
+  },
+  {
+    title: { en: 'Ideas worth sharing', fr: 'Des idées à partager' },
+    body: {
+      en: 'From a first tutorial to an advanced deep dive, our talks make room for local and international voices at every level.',
+      fr: 'Du premier tutoriel à l’exploration la plus pointue, nos conférences font de la place aux voix locales et internationales, à tous les niveaux.',
+    },
+  },
+  {
+    title: { en: 'Learn by doing', fr: 'Apprendre en faisant' },
+    body: {
+      en: 'Hands-on workshops turn new ideas into practical skills people can use in their projects and careers.',
+      fr: 'Des ateliers pratiques transforment les idées nouvelles en compétences concrètes, que chacun peut utiliser dans ses projets et sa carrière.',
+    },
+  },
+  {
+    title: { en: 'Open to everyone', fr: 'Ouvert à tous' },
+    body: {
+      en: 'We work to make the conference accessible and welcoming. There is no gatekeeping, just room to learn and take part.',
+      fr: 'Nous travaillons à rendre la conférence accessible et accueillante. Pas de barrière à l’entrée, juste de la place pour apprendre et participer.',
+    },
+  },
+  {
+    title: { en: 'Make new things', fr: 'Créer du neuf' },
+    body: {
+      en: 'PyCon is a place to explore creative problem-solving, test ideas and imagine what Python can make possible.',
+      fr: 'PyCon est un lieu pour explorer la résolution créative de problèmes, tester des idées et imaginer ce que Python peut rendre possible.',
+    },
+  },
+  {
+    title: { en: 'Grow together', fr: 'Grandir ensemble' },
+    body: {
+      en: 'Whether you are learning or mentoring, shared knowledge helps build a stronger future for everyone in the room.',
+      fr: 'Que tu apprennes ou que tu mentores, le partage des connaissances aide à bâtir un avenir plus solide pour toutes les personnes présentes.',
+    },
+  },
+];
+
+const TOP_FORMATS = FORMATS_2026.slice(0, 3);
+
+const COMMUNITY_PARTNERS = PARTNERS_2026.map((partner) => ({
+  name: partner.name,
+  href: partner.url,
+  logo: partner.logo,
+  ubuntu: partner.ubuntu ?? false,
+}));
+
+export default function AboutSections() {
+  return (
+    <div className={styles.page}>
+      <section id="mission" className={`${styles.mission} f-night`} aria-labelledby="mission-title">
+        <div className={`wrap ${styles.missionInner}`}>
+          <div className={styles.missionStatement} data-reveal>
+            <h2 id="mission-title" data-l="en" lang="en">
+              A place to <span>learn.</span>
+              <br />
+              A reason to <span>build.</span>
+              <br />
+              A community to <span>grow with.</span>
+            </h2>
+            <h2 data-l="fr" lang="fr">
+              Un lieu pour
+              <br />
+              <span>apprendre.</span>
+              <br />
+              Une raison de
+              <br />
+              <span>construire.</span>
+              <br />
+              Une communauté
+              <br />
+              <span>où grandir.</span>
+            </h2>
+            <svg className={styles.missionThread} viewBox="0 0 600 72" fill="none" aria-hidden="true">
+              <path d="M2 36h111c35 0 35-28 70-28s35 56 70 56 35-56 70-56 35 56 70 56 35-28 70-28h135" />
+              <circle cx="113" cy="36" r="5" />
+              <circle cx="396" cy="64" r="5" />
+              <circle cx="600" cy="36" r="5" />
+            </svg>
+          </div>
+
+          <div className={styles.missionCopy} data-reveal>
+            <p className={styles.missionLead}>
+              <T
+                en="A community-driven conference for the people shaping the future of Python in Cameroon and across Central Africa."
+                fr="Une conférence portée par la communauté, pour celles et ceux qui façonnent l’avenir de Python au Cameroun et dans toute l’Afrique centrale."
+              />
+            </p>
+            <p>
+              <T
+                en="We bring together developers, researchers, students, founders and educators to share what they know, learn from one another and make useful connections. The programme is designed to inspire, teach and welcome people at every stage of their journey."
+                fr="Nous réunissons développeurs, chercheurs, étudiants, fondateurs et enseignants pour partager ce qu’ils savent, apprendre les uns des autres et créer des liens utiles. Le programme est pensé pour inspirer, enseigner et accueillir chacun, à chaque étape de son parcours."
+              />
+            </p>
+            <p>
+              <T
+                en="We believe the Python community grows when more people can take part — that means making room for different backgrounds, languages, experience levels and ideas."
+                fr="Nous croyons que la communauté Python grandit quand davantage de personnes peuvent y prendre part — cela veut dire faire de la place à des parcours, des langues, des niveaux d’expérience et des idées différents."
+              />
+            </p>
+            <ul className={styles.formatList} aria-label="Ways to take part at PyCon Cameroon">
+              {TOP_FORMATS.map((format) => <li key={format.label.en}><T v={format.label} /></li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.values} f-paper`} aria-labelledby="values-title">
+        <div className="wrap">
+          <header className={styles.valuesHeading} data-reveal>
+            <h2 className={styles.sectionTitle} id="values-title">
+              <span data-l="en" lang="en">The choices</span>
+              <span data-l="fr" lang="fr">Les choix</span>
+              <strong data-l="en" lang="en">that make room.</strong>
+              <strong data-l="fr" lang="fr">qui font de la place.</strong>
+            </h2>
+            <p>
+              <T en="The small choices that make a community feel like yours." fr="Les petits choix qui font qu’une communauté devient la tienne." />
+            </p>
+          </header>
+
+          <ol className={styles.valueList} data-stagger>
+            {VALUES.map((value, index) => (
+              <li className={styles.value} key={value.title.en}>
+                <span className={styles.valueNumber} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3><T v={value.title} /></h3>
+                  <p><T v={value.body} /></p>
+                </div>
+                <span className={styles.valueMark} aria-hidden="true">+</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="team" className={`${styles.team} f-river`} aria-labelledby="team-title">
+        <div className="wrap">
+          <header className={styles.teamHeading} data-reveal>
+            <h2 className={styles.sectionTitle} id="team-title">
+              <span data-l="en" lang="en">The hands</span>
+              <span data-l="fr" lang="fr">Les mains</span>
+              <strong data-l="en" lang="en">behind the room.</strong>
+              <strong data-l="fr" lang="fr">qui font l’événement.</strong>
+            </h2>
+            <p>
+              <T
+                en="The volunteers who organise PyCon Cameroon — from the first edition in Yaoundé to the next one in Douala."
+                fr="Les bénévoles qui organisent PyCon Cameroon — de la première édition à Yaoundé à la prochaine, à Douala."
+              />
+            </p>
+          </header>
+
+          <ul className={styles.teamList} data-stagger style={{ '--team-cols': TEAM.length <= 5 ? TEAM.length : 4 } as CSSProperties}>
+            {TEAM.map((person, index) => (
+              <li className={styles.member} key={person.name}>
+                <figure>
+                  <div className={styles.memberPortrait}>
+                    <Image src={person.image} alt={person.name} fill sizes="(min-width: 1100px) 23vw, (min-width: 640px) 44vw, 88vw" />
+                  </div>
+                  <figcaption>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <span data-l="en" lang="en">organiser</span>
+                    <span data-l="fr" lang="fr">organisation</span>
+                  </figcaption>
+                </figure>
+                <h3>{person.name}</h3>
+                <p><T v={person.role} /></p>
+                <a href={person.linkedin} target="_blank" rel="noreferrer">
+                  <span className="sr-only">
+                    <span data-l="en" lang="en">{person.name} on LinkedIn</span>
+                    <span data-l="fr" lang="fr">{person.name} sur LinkedIn</span>
+                  </span>
+                  <span aria-hidden="true">LinkedIn</span> <Out />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className={styles.teamInvite} data-reveal>
+            <p>
+              <T
+                en="Interested in joining the organising team? We are always looking for passionate volunteers."
+                fr="Envie de rejoindre l’équipe d’organisation ? Nous cherchons toujours des bénévoles passionnés."
+              />
+            </p>
+            <a className="wv-btn wv-btn--sun" href={LINKS.mail('Joining the PyCon Cameroon 2027 team')}>
+              <T en="Join our team" fr="Rejoins notre équipe" /> <Out />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="partners" className={`${styles.partners} f-paper`} aria-labelledby="partners-title">
+        <div className="wrap">
+          <header className={styles.partnersHeading} data-reveal>
+            <h2 className={styles.sectionTitle} id="partners-title">
+              <span data-l="en" lang="en">Good work</span>
+              <span data-l="fr" lang="fr">Le beau travail</span>
+              <strong data-l="en" lang="en">travels together.</strong>
+              <strong data-l="fr" lang="fr">se fait ensemble.</strong>
+            </h2>
+            <p>
+              <T
+                en="We are proud to work with these communities across Cameroon, Africa and beyond."
+                fr="Nous sommes fiers de travailler avec ces communautés, au Cameroun, en Afrique et au-delà."
+              />
+            </p>
+          </header>
+
+          <p className={styles.partnerWallLabel}><span><T en="Community partners" fr="Partenaires communautaires" /></span></p>
+
+          <ul className={styles.partnerList} data-stagger>
+            {COMMUNITY_PARTNERS.map((partner, index) => (
+              <li key={partner.name}>
+                <a
+                  href={partner.href}
+                  target={partner.href.startsWith('http') ? '_blank' : undefined}
+                  rel={partner.href.startsWith('http') ? 'noreferrer' : undefined}
+                >
+                  <span className={styles.partnerNumber}>{String(index + 1).padStart(2, '0')}</span>
+                  {partner.ubuntu ? (
+                    <UbuntuMark size={56} className={styles.partnerLogo} />
+                  ) : (
+                    <Image className={styles.partnerLogo} src={partner.logo} alt="" width={56} height={56} />
+                  )}
+                  <span className={styles.partnerName}>{partner.name}</span>
+                  <Out />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="code-of-conduct" className={`${styles.conduct} f-river`} aria-labelledby="coc-title">
+        <div className={`wrap ${styles.conductInner}`}>
+          <header className={styles.conductHeading} data-reveal>
+            <h2 className={styles.sectionTitle} id="coc-title">
+              <span data-l="en" lang="en">Care is part</span>
+              <span data-l="fr" lang="fr">Prendre soin</span>
+              <strong data-l="en" lang="en">of the code.</strong>
+              <strong data-l="fr" lang="fr">fait partie du code.</strong>
+            </h2>
+            <p><T en="How we take care of one another." fr="Comment nous prenons soin les uns des autres." /></p>
+          </header>
+
+          <div className={styles.conductBody} data-reveal>
+            <p>
+              <T
+                en="PyCon Cameroon is a harassment-free event for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, religion or sexual orientation. This applies on site and in all our online channels."
+                fr="PyCon Cameroon est un événement sans harcèlement pour tout le monde, quels que soient l’âge, la corpulence, le handicap, l’origine ethnique, l’identité et l’expression de genre, le niveau d’expérience, la nationalité, la religion ou l’orientation sexuelle. Cela vaut sur place comme sur tous nos canaux en ligne."
+              />
+            </p>
+            <p>
+              <T
+                en={
+                  <>
+                    Harassment is not acceptable in any form. If something happens, tell an organiser or write to{' '}
+                    <a href={LINKS.mail('PyCon Cameroon code of conduct report')}>{SITE.email}</a>. Reports are handled with
+                    care and in confidence. Participants who violate these rules may be sanctioned or removed from the event at
+                    the discretion of the organisers.
+                  </>
+                }
+                fr={
+                  <>
+                    Le harcèlement n’est acceptable sous aucune forme. S’il se passe quelque chose, préviens un membre de
+                    l’organisation ou écris à <a href={LINKS.mail('PyCon Cameroon code of conduct report')}>{SITE.email}</a>.
+                    Les signalements sont traités avec soin et en toute confidentialité. Les participants qui enfreignent ces
+                    règles peuvent être sanctionnés ou exclus de l’événement, à la discrétion des organisateurs.
+                  </>
+                }
+              />
+            </p>
+            <Link className="wv-btn wv-btn--sun" href="/code-of-conduct">
+              <T en="Read the full code of conduct" fr="Lis le code de conduite complet" /> <Out />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

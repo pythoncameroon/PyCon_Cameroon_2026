@@ -1,6 +1,8 @@
 {
   "hosting": {
     "public": "dist",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -8,15 +10,44 @@
     ],
     "redirects": [
       {
-        "regex": "^/(?P<path>(en|fr)(/.*)?)$",
+        "source": "/",
+        "destination": "/2027",
+        "type": 302
+      },
+      {
+        "regex": "^/(?P<lang>en|fr)/?$",
+        "destination": "/2027/:lang",
+        "type": 302
+      },
+      {
+        "regex": "^/(?P<path>(en|fr)/.+)$",
         "destination": "/2026/:path",
+        "type": 301
+      },
+      {
+        "regex": "^/(?P<path>(about|speakers|sponsor|sponsors|grants|attend|venue|privacy|terms|health-safety|code-of-conduct|ubucon|financial-aid|tourist-sites|agenda|report|sessions)(/.*)?)$",
+        "destination": "/2026/en/:path",
         "type": 301
       }
     ],
     "rewrites": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/2026{,/**}",
+        "destination": "/2026/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "/2027/*/opengraph-image",
+        "headers": [{ "key": "Content-Type", "value": "image/png" }]
+      },
+      {
+        "source": "/2027/_next/static/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      },
+      {
+        "source": "/assets/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
       }
     ]
   }

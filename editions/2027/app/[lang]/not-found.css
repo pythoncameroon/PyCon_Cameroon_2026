@@ -1,0 +1,351 @@
+/* Scoped to its page: every rule starts with :where([data-page~='not-found']) (PageScope in components/ui.tsx).
+ * Next keeps a page's CSS in the document after client-side navigation, so an unscoped rule here would
+ * restyle other pages. :where() adds no specificity. Start new rules with the same prefix. */
+
+:where([data-page~='not-found']) .not-found {
+  --not-found-copy: var(--ink-2);
+  min-height: min(780px, 100svh);
+  display: grid;
+  align-items: center;
+  padding-block: clamp(44px, 7vh, 88px);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:where([data-page~='not-found']) .not-found__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 68px);
+}
+
+:where([data-page~='not-found']) .not-found__map {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(370px, 42vw, 540px);
+  isolation: isolate;
+}
+
+:where([data-page~='not-found']) .not-found__diagram {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+:where([data-page~='not-found']) .not-found__streets {
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:where([data-page~='not-found']) .not-found__roundabout {
+  stroke: var(--rule-strong);
+  stroke-width: 2;
+  stroke-dasharray: 4 10;
+}
+
+:where([data-page~='not-found']) .not-found__roundabout-inner {
+  stroke: var(--rule);
+  stroke-width: 1.5;
+}
+
+:where([data-page~='not-found']) .not-found__route-under,
+:where([data-page~='not-found']) .not-found__route,
+:where([data-page~='not-found']) .not-found__route-dashes {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:where([data-page~='not-found']) .not-found__route-under {
+  stroke: var(--bg);
+  stroke-width: 28;
+}
+
+:where([data-page~='not-found']) .not-found__route {
+  stroke: var(--river);
+  stroke-width: 14;
+}
+
+:where([data-page~='not-found']) .not-found__route-dashes {
+  stroke: var(--taxi);
+  stroke-width: 3;
+  stroke-dasharray: 1 17;
+}
+
+:where([data-page~='not-found']) .not-found__number {
+  fill: var(--ink);
+  font-family: var(--font-inter);
+  font-size: 112px;
+  font-weight: 900;
+  letter-spacing: -9px;
+}
+
+:where([data-page~='not-found']) .not-found__destination-halo {
+  fill: var(--taxi);
+  opacity: 0.3;
+}
+
+:where([data-page~='not-found']) .not-found__destination {
+  fill: var(--taxi);
+  stroke: var(--bg);
+  stroke-width: 4;
+}
+
+:where([data-page~='not-found']) .not-found__start {
+  fill: var(--ink);
+  stroke: var(--bg);
+  stroke-width: 4;
+}
+
+:where([data-page~='not-found']) .not-found__weave {
+  position: absolute;
+  z-index: 1;
+  top: 2%;
+  left: 2%;
+  width: clamp(120px, 16vw, 206px);
+  color: var(--ink);
+}
+
+:where([data-page~='not-found']) .not-found__mark {
+  position: absolute;
+  z-index: 1;
+  top: 16%;
+  right: 3%;
+  width: auto;
+  color: var(--ink);
+  --mark-globe: var(--river);
+}
+
+:where([data-page~='not-found']) .not-found__map-label {
+  position: absolute;
+  z-index: 1;
+  color: var(--ink-2);
+  font-family: var(--font-tag);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+:where([data-page~='not-found']) .not-found__map-label--start {
+  left: 2%;
+  bottom: 8%;
+}
+
+:where([data-page~='not-found']) .not-found__map-label--end {
+  right: 0;
+  top: 51%;
+  color: var(--ink);
+}
+
+:where([data-page~='not-found']) .not-found__stamp {
+  position: absolute;
+  right: 7%;
+  bottom: 6%;
+  padding: 8px 11px 7px;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.45;
+  letter-spacing: 0.09em;
+  text-align: center;
+  transform: rotate(5deg);
+}
+
+:where([data-page~='not-found']) .not-found__copy {
+  position: relative;
+  z-index: 2;
+  padding-block: 28px;
+}
+
+:where([data-page~='not-found']) .not-found__title {
+  max-width: 10ch;
+  font-family: var(--font-inter);
+  font-size: clamp(58px, 6.2vw, 88px);
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  line-height: 0.91;
+  text-wrap: balance;
+}
+
+:where([data-page~='not-found']) .not-found__title span {
+  display: block;
+  color: var(--river);
+}
+
+:where([data-page~='not-found']) .not-found__lede {
+  max-width: 34ch;
+  margin-top: 25px;
+  color: var(--not-found-copy);
+  font-size: clamp(19px, 1.8vw, 23px);
+  line-height: 1.48;
+}
+
+:where([data-page~='not-found']) .not-found__home {
+  margin-top: 24px;
+}
+
+:where([data-page~='not-found']) .not-found__aside {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 29px;
+  color: var(--ink-2);
+  font-family: var(--font-hand);
+  font-size: 21px;
+}
+
+:where([data-page~='not-found']) .not-found__aside-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--taxi);
+}
+
+/* Compact, single-column destination card is the default on phones. */
+:where([data-page~='not-found']) .not-found {
+  min-height: 0;
+  padding-block: 50px 44px;
+}
+
+:where([data-page~='not-found']) .not-found__in {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+:where([data-page~='not-found']) .not-found__copy {
+  grid-row: 1;
+  padding-block: 0;
+}
+
+:where([data-page~='not-found']) .not-found__title {
+  max-width: 11ch;
+  font-size: clamp(52px, 13vw, 76px);
+}
+
+:where([data-page~='not-found']) .not-found__lede {
+  max-width: 32ch;
+  margin-top: 18px;
+  font-size: 19px;
+}
+
+:where([data-page~='not-found']) .not-found__home {
+  margin-top: 19px;
+}
+
+:where([data-page~='not-found']) .not-found__aside {
+  margin-top: 18px;
+  font-size: clamp(19px, 5vw, 21px);
+}
+
+:where([data-page~='not-found']) .not-found__map {
+  grid-row: 2;
+  min-height: clamp(238px, 75vw, 360px);
+  margin-inline: -6px;
+}
+
+:where([data-page~='not-found']) .not-found__weave {
+  top: 1%;
+  width: 128px;
+}
+
+:where([data-page~='not-found']) .not-found__mark {
+  top: 14%;
+  right: 3%;
+  height: 86px;
+}
+
+:where([data-page~='not-found']) .not-found__map-label--start {
+  bottom: 4%;
+}
+
+:where([data-page~='not-found']) .not-found__stamp {
+  right: 6%;
+  bottom: 2%;
+}
+
+@media (min-width: 681px) {
+  :where([data-page~='not-found']) .not-found {
+    min-height: min(780px, 100svh);
+    padding-block: clamp(44px, 7vh, 88px);
+  }
+
+  :where([data-page~='not-found']) .not-found__in {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 24px;
+  }
+
+  :where([data-page~='not-found']) .not-found__copy {
+    grid-row: auto;
+    padding-block: 28px;
+  }
+
+  :where([data-page~='not-found']) .not-found__title {
+    max-width: 10ch;
+    font-size: clamp(54px, 7vw, 72px);
+  }
+
+  :where([data-page~='not-found']) .not-found__lede {
+    max-width: 34ch;
+    margin-top: 25px;
+    font-size: clamp(19px, 1.8vw, 23px);
+  }
+
+  :where([data-page~='not-found']) .not-found__home {
+    margin-top: 24px;
+  }
+
+  :where([data-page~='not-found']) .not-found__aside {
+    margin-top: 29px;
+    font-size: 21px;
+  }
+
+  :where([data-page~='not-found']) .not-found__map {
+    grid-row: auto;
+    min-height: 390px;
+    margin-inline: 0;
+  }
+
+  :where([data-page~='not-found']) .not-found__weave {
+    top: 2%;
+    width: clamp(120px, 16vw, 206px);
+  }
+
+  :where([data-page~='not-found']) .not-found__mark {
+    top: 16%;
+    height: auto;
+  }
+
+  :where([data-page~='not-found']) .not-found__map-label--start {
+    bottom: 8%;
+  }
+
+  :where([data-page~='not-found']) .not-found__stamp {
+    right: 7%;
+    bottom: 6%;
+  }
+}
+
+@media (min-width: 901px) {
+  :where([data-page~='not-found']) .not-found {
+    min-height: min(780px, 100svh);
+  }
+
+  :where([data-page~='not-found']) .not-found__in {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(24px, 4.5vw, 68px);
+  }
+
+  :where([data-page~='not-found']) .not-found__map {
+    min-height: clamp(370px, 42vw, 540px);
+  }
+
+  :where([data-page~='not-found']) .not-found__title {
+    font-size: clamp(58px, 6.2vw, 88px);
+  }
+}
