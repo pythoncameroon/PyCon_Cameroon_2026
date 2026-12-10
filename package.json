@@ -1,0 +1,14 @@
+{
+  "name": "pycon-cameroon-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "npm ci --prefix editions/2026 && npm ci --prefix editions/2027",
+    "build:2026": "npm run build --prefix editions/2026",
+    "build:2027": "npm run build --prefix editions/2027",
+    "build": "npm run build:2026 && npm run build:2027 && node scripts/assemble.mjs",
+    "check": "npm run typecheck --prefix editions/2027",
+    "serve": "npx firebase-tools emulators:start --only hosting --project pyconcameroon26",
+    "deploy": "npm run build && npx firebase-tools deploy --only hosting --project pyconcameroon26"
+  }
+}
