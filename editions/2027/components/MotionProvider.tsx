@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { usePathname } from 'next/navigation';
+import { stripLang } from '../lib/locale';
 import { useEffect, useRef } from 'react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -20,7 +21,7 @@ gsap.registerPlugin(ScrollTrigger);
  *   data-parallax                its <img> drifts slightly against the scroll
  */
 export default function MotionProvider() {
-  const pathname = usePathname();
+  const pathname = stripLang(usePathname());
   const lenis = useRef<Lenis | null>(null);
 
   useEffect(() => {

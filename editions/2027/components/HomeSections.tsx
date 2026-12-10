@@ -4,7 +4,7 @@ import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from './LangLink';
 import { useRef } from 'react';
 import { PHOTOS } from '../content/edition2026';
 import SponsorsThanks from './SponsorsThanks';

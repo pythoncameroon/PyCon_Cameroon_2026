@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from './LangLink';
 import { UbuntuMark } from './UbuntuMark';
 import { FORMATS_2026, PARTNERS_2026, TEAM } from '../content/edition2026';
 import { LINKS, SITE } from '../lib/site';

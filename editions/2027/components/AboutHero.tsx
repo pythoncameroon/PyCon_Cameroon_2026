@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from './LangLink';
 import { PHOTOS } from '../content/edition2026';
 import { Out } from './Weave';
 import styles from './AboutHero.module.css';

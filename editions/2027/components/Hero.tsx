@@ -3,7 +3,7 @@
 import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from './LangLink';
 import { useRef } from 'react';
 import { DICT, useLang } from '../lib/i18n';
 import { T, Brief } from './T';

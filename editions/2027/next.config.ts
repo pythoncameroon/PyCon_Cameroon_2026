@@ -1,12 +1,14 @@
 import type { NextConfig } from 'next';
 
+const basePath = '/2027';
+
 const nextConfig: NextConfig = {
-  // a stray lockfile in the home folder would otherwise be taken as the workspace root
   outputFileTracingRoot: __dirname,
-  // The 2026 edition lives on its own site; nothing about it is kept here.
-  async redirects() {
-    return [{ source: '/report/2026', destination: 'https://cm.pycon.org/2026/en/', permanent: false }];
-  },
+  output: 'export',
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  images: { loader: 'custom', loaderFile: './lib/imageLoader.ts' },
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

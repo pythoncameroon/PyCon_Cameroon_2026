@@ -3,12 +3,13 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { localePath, type Lang } from './locale';
 
 /**
  * English / French for the shared chrome (header, menu) and the home hero.
  * The choice is remembered on this device and mirrored on <html lang>.
  */
-export type Lang = 'en' | 'fr';
+export type { Lang } from './locale';
 
 export const DICT = {
   en: {
@@ -55,26 +56,10 @@ type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (typeof DICT)['en'] | (t
 
 const LangContext = createContext<Ctx>({ lang: 'en', setLang: () => {}, t: DICT.en });
 
-export function LangProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('en');
-  const [ready, setReady] = useState(false);
+export function LangProvider({ lang: initial, children }: { lang: Lang; children: React.ReactNode }) {
+  const [lang, setLangState] = useState<Lang>(initial);
 
-  useEffect(() => {
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem('pycon:lang');
-    } catch {
-      // storage blocked: fall back to the browser language
-    }
-    const initial: Lang = saved === 'fr' || saved === 'en' ? saved : navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en';
-    setLangState(initial);
-    setReady(true);
-  }, []);
-
-  // The boot script already set <html lang> before paint; only write it once the saved choice is known.
-  useEffect(() => {
-    if (ready) document.documentElement.lang = lang;
-  }, [lang, ready]);
+  useEffect(() => setLangState(initial), [initial]);
 
   const current = useRef<Lang>(lang);
   current.current = lang;
@@ -92,6 +77,10 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
       const restore = holdPlace();
       flushSync(() => setLangState(l));
       document.documentElement.lang = l;
+      const { pathname, search, hash } = window.location;
+      const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+      const inner = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+      window.history.replaceState(window.history.state, '', `${base}${localePath(l, inner)}${search}${hash}`);
       ScrollTrigger.refresh();
       restore();
       window.dispatchEvent(new Event('pycon:lang'));

@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { SPONSORS_2026 } from '../content/edition2026';
 import { Head } from './ui';
 import { T } from './T';
-import '../app/pages.css';
+import '../app/[lang]/pages.css';
 
 /**
  * "They supported us": the 2026 sponsors by tier. Shown on the Sponsors page and on the home page,

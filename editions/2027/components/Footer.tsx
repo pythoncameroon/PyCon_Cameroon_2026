@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from './LangLink';
 import { LINKS, SITE, SOCIAL } from '../lib/site';
 import Image from 'next/image';
 import { Arrow } from './Mark';

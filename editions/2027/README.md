@@ -2,7 +2,7 @@
 
 The website for **PyCon Cameroon 2027** in Douala, the yearly conference of Cameroon's Python community. It helps people plan their trip: the programme, speakers, sponsors, tickets, visas, the venue and the host city. It is available in English and French.
 
-- **Site URL:** https://cm.pycon.org/2027
+- **Site URL:** https://cm.pycon.org/2027/en (French: https://cm.pycon.org/2027/fr)
 - **Previous edition (2026, Yaoundé):** https://cm.pycon.org/2026/en/
 - **Contact:** organizers@pythoncameroon.org
 
@@ -13,46 +13,50 @@ The website for **PyCon Cameroon 2027** in Douala, the yearly conference of Came
 - [Next.js 15](https://nextjs.org/) (App Router) with React 19 and TypeScript. Every page is pre-rendered as static HTML.
 - Plain CSS: one global stylesheet per page plus a few CSS Modules. No CSS framework.
 - [GSAP](https://gsap.com/) for animation and [Lenis](https://lenis.darkroom.engineering/) for smooth scrolling. Both respect `prefers-reduced-motion`.
-- Deployed on [Vercel](https://vercel.com/).
+- Exported as static files (`output: 'export'`, `basePath: '/2027'`) and served by Firebase Hosting with the other editions of this repository.
 
 ## Getting started
 
 You need **Node.js 22** (the version CI uses) and npm.
 
 ```sh
-git clone git@github.com:pythoncameroon/PyCon_Cameroon_2027.git
-cd PyCon_Cameroon_2027
+cd editions/2027
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000/2027/en.
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the development server with hot reload |
-| `npm run build` | Build the production site |
-| `npm run start` | Serve the production build (run `build` first) |
+| `npm run build` | Export the static site to `out/` |
 | `npm run typecheck` | Check TypeScript types without building |
 
 ## Project structure
 
 ```
-app/                 One folder per page (App Router)
-  page.tsx           Home
-  about/ agenda/ akana/ attend/ code-of-conduct/
-  financial-aid/ speakers/ sponsors/ tickets/ ubucon/ venue/
-  not-found.tsx      The 404 page
-  layout.tsx         Root layout: header, footer, fonts, theme, metadata
-  globals.css        Design tokens and base styles shared by every page
-  dark-theme.css     Dark theme overrides
-  pages.css          Shared styles for the inner pages
-  sitemap.ts robots.ts opengraph-image.tsx
+app/
+  [lang]/            Every page, built once per language (/en and /fr)
+    page.tsx         Home
+    about/ agenda/ akana/ attend/ code-of-conduct/
+    financial-aid/ speakers/ sponsors/ tickets/ ubucon/ venue/
+    not-found.tsx    The 404 page
+    layout.tsx       Root layout: <html lang>, header, footer, theme, metadata
+    globals.css      Design tokens and base styles shared by every page
+    dark-theme.css   Dark theme overrides
+    pages.css        Shared styles for the inner pages
+    opengraph-image.tsx
+  global-not-found.tsx  The 404 page for any unknown URL
+  shell.ts           Fonts and the theme boot script shared by both root layouts
+  sitemap.ts
 components/          Header, footer, hero, programme schedule, speaker wall, shared UI
 content/             Conference data: 2026 schedule, speakers, recap, Douala guide
 lib/
   site.ts            Dates, venue, ticket status, links, navigation (edit this first)
   i18n.tsx           English and French text for the header, menu and home hero
+  locale.ts          Language list and the helpers that put /en or /fr in a path
+  imageLoader.ts     Prefixes image paths with /2027
   seo.ts             Page metadata helpers
 public/              Images: speakers, sponsors, partners, venue and 2026 photos
 ```
@@ -110,8 +114,7 @@ CSS Modules (`*.module.css`) are already scoped, so they don't need the prefix.
 
 ## Deployment and CI
 
-- **CI:** every pull request and every push to `main` runs `npm ci`, `npm run typecheck` and `npm run build` ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). Make sure both pass locally before you open a pull request.
-- **Hosting:** the site is deployed on Vercel ([`vercel.json`](vercel.json)).
+See the [repository README](../../README.md). Internal links use `components/LangLink.tsx`, which adds the visitor's language; images must go through `next/image` so `lib/imageLoader.ts` can add `/2027`.
 
 ## Contributing
 

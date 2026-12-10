@@ -5,9 +5,9 @@ import { Icon, type IconName } from './GuideIcons';
 import { Arrow } from './Mark';
 import { PageScope } from './ui';
 import { T, type L } from './T';
-import '../app/pages.css';
-import '../app/attend/attend.css';
-import '../app/guide.css';
+import '../app/[lang]/pages.css';
+import '../app/[lang]/attend/attend.css';
+import '../app/[lang]/guide.css';
 
 /*
  * The layout shared by the Tickets, Financial aid and Code of conduct pages. It reuses the Attend

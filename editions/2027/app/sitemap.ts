@@ -1,8 +1,10 @@
 import type { MetadataRoute } from 'next';
+import { SITE } from '../lib/site';
+import { LANGS, localePath } from '../lib/locale';
 import { KEYNOTES_2026, PARTNERS_2026, PHOTOS, SPONSORS_2026, TEAM } from '../content/edition2026';
 import { SPEAKER_PHOTOS_2026 } from '../content/speakers2026';
 
-const BASE = 'https://cm.pycon.org';
+const BASE = SITE.url;
 const ROUTES = ['', '/about', '/ubucon', '/speakers', '/sponsors', '/attend', '/tickets', '/financial-aid', '/code-of-conduct', '/venue', '/akana'];
 
 const keynotePhotos = KEYNOTES_2026.map((keynote) => keynote.photo.src);
@@ -54,15 +56,19 @@ const IMAGES_BY_ROUTE: Record<string, string[]> = {
   ],
 };
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map((route) => {
-    const imagePaths = [...new Set(IMAGES_BY_ROUTE[route] ?? [])];
+export const dynamic = 'force-static';
 
-    return {
-      url: route ? `${BASE}${route}` : `${BASE}/`,
-      changeFrequency: 'weekly',
+export default function sitemap(): MetadataRoute.Sitemap {
+  return ROUTES.flatMap((route) => {
+    const imagePaths = [...new Set(IMAGES_BY_ROUTE[route] ?? [])];
+    const urlFor = (lang: (typeof LANGS)[number]) => `${BASE}${localePath(lang, route || '/')}`;
+
+    return LANGS.map((lang) => ({
+      url: urlFor(lang),
+      changeFrequency: 'weekly' as const,
       priority: route === '' ? 1 : 0.7,
-      ...(imagePaths.length > 0 && { images: imagePaths.map((path) => new URL(path, `${BASE}/`).toString()) }),
-    };
+      alternates: { languages: Object.fromEntries(LANGS.map((l) => [l, urlFor(l)])) },
+      ...(imagePaths.length > 0 && { images: imagePaths.map((path) => `${BASE}${path}`) }),
+    }));
   });
 }

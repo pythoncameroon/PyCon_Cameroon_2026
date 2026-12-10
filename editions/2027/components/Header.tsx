@@ -1,10 +1,11 @@
 'use client';
 
-import Link from 'next/link';
+import Link from './LangLink';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 import { DICT, LangSwitch, useLang, useTr } from '../lib/i18n';
 import { LINKS, NAV, SITE, SOCIAL, UPDATES_SUBJECT } from '../lib/site';
+import { stripLang } from '../lib/locale';
 import Image from 'next/image';
 import { UbuntuMark } from './UbuntuMark';
 import { Arrow } from './Mark';
@@ -22,7 +23,7 @@ const NAV_KEY = {
 } as const;
 
 export default function Header() {
-  const pathname = usePathname();
+  const pathname = stripLang(usePathname());
   const { t } = useLang();
   const tr = useTr();
   // Visible labels render both languages (components/T.tsx) so French shows from the first paint.
