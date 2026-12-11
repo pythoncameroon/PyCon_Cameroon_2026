@@ -26,11 +26,11 @@ Each edition also runs on its own with `npm run dev` in its folder.
 
 [`scripts/assemble.mjs`](scripts/assemble.mjs):
 
-- 2026 keeps its files at the root (`/assets`, `/images`, `/reports`, …) so old links and the report PDFs still work; its `index.html` moves to `/2026/index.html`.
-- 2027 goes to `/2027` (`basePath: '/2027'`). `/2027/index.html` sends visitors to `/2027/en` or `/2027/fr` from their saved choice or browser language.
+- Each edition owns its folder: 2026 is built with Vite `base: '/2026/'`, 2027 with `basePath: '/2027'`. The build fails if any page, stylesheet or script of an edition points to a file outside its year.
+- `/2027/index.html` sends visitors to `/2027/en` or `/2027/fr` from their saved choice or browser language.
 - The 2027 404 page becomes the site-wide `404.html`, and `robots.txt` points to the current edition's sitemap.
 
-[`firebase.json`](firebase.json) holds the redirects: `/`, `/en`, `/fr` → current edition (302, so the default can move next year); old `/en/...`, `/fr/...` and un-prefixed 2026 page URLs → `/2026/...` (301). `/2026/**` falls back to the 2026 SPA. [`wsgi.py`](wsgi.py) applies the same rules on the PythonAnywhere mirror.
+[`firebase.json`](firebase.json) holds the redirects: `/`, `/en`, `/fr` → current edition (302, so the default can move next year); old `/en/...`, `/fr/...`, `/reports/...` and un-prefixed 2026 page URLs → `/2026/...` (301). `/2026/**` falls back to the 2026 SPA. [`wsgi.py`](wsgi.py) applies the same rules on the PythonAnywhere mirror.
 
 ## Deploy
 

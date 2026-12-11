@@ -31,8 +31,8 @@ export const LINKS = {
   /** UbuCon Cameroon's own site for the 2026 edition (temporary Vercel host until ubuntu-cm.org DNS is live). */
   ubucon2026: 'https://ubucon-cameroon-2026.vercel.app/en/',
   report2026: 'https://cm.pycon.org/2026/en/report',
-  reportPdfEn: 'https://cm.pycon.org/reports/pycon-cameroon-2026-report-en.pdf',
-  reportPdfFr: 'https://cm.pycon.org/reports/pycon-cameroon-2026-report-fr.pdf',
+  reportPdfEn: 'https://cm.pycon.org/2026/reports/pycon-cameroon-2026-report-en.pdf',
+  reportPdfFr: 'https://cm.pycon.org/2026/reports/pycon-cameroon-2026-report-fr.pdf',
   agenda2026: 'https://cm.pycon.org/2026/en/agenda',
   codeOfConduct: '/code-of-conduct',
   evisa: 'https://www.evisacam.cm',

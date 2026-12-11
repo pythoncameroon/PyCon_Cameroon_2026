@@ -27,7 +27,7 @@ const UbuCon = () => {
             }}>
                 <div className="container text-center">
                     <img
-                        src="/images/partners/canonical-cm.webp"
+                        src="/2026/images/partners/canonical-cm.webp"
                         alt="UbuCon Cameroon"
                         style={{
                             width: '100px',

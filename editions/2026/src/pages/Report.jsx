@@ -49,7 +49,7 @@ const Report = () => {
                         {t('report.meta')}
                     </p>
                     <a
-                        href={`/reports/pycon-cameroon-2026-report-${i18n.language === 'fr' ? 'fr' : 'en'}.pdf`}
+                        href={`/2026/reports/pycon-cameroon-2026-report-${i18n.language === 'fr' ? 'fr' : 'en'}.pdf`}
                         download
                         className="btn btn-secondary"
                         style={{ marginTop: 'var(--spacing-md)', gap: '0.5em', background: 'var(--color-black)' }}
@@ -61,7 +61,7 @@ const Report = () => {
 
             <section className="section bg-dark" id="summary">
                 <div className="container">
-                    <img src="/images/report/cover.webp" alt={t('report.heroAlt')} className="report-hero" />
+                    <img src="/2026/images/report/cover.webp" alt={t('report.heroAlt')} className="report-hero" />
                     <div className="grid grid-2" style={{ alignItems: 'center', gap: 'var(--spacing-xl)', marginTop: 'var(--spacing-xl)' }}>
                         <div>
                             <h2 style={{ marginBottom: 'var(--spacing-md)' }}>

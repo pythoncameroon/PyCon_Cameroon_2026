@@ -2,7 +2,7 @@ export const speakers = [
     {
         id: 'adonis-simo',
         name: 'Adonis Simo',
-        photo: '/speakers/Adonis_Simo.webp',
+        photo: '/2026/speakers/Adonis_Simo.webp',
         country: 'Cameroon',
         title: 'Product Builder, Martha IA , 3X AWS Certified',
         bio: 'I\'m a cloud and software engineer with 9+ years of experience. I build products at Martha AI as a Product Builder while working as a Senior Full Stack Web Developer (Node.js & Python). Technically proficient in Python, JavaScript, AWS, and modern web frameworks. I\'m passionate about writing, mentoring, and sharing knowledge with tech communities.',
@@ -14,7 +14,7 @@ export const speakers = [
     {
         id: 'adrien-sani',
         name: 'Adrien Sani',
-        photo: '/speakers/Adrien_Sani.webp',
+        photo: '/2026/speakers/Adrien_Sani.webp',
         country: 'Cameroon',
         title: 'Développeur Fullstack spécialisé en architectures backend modernes, APIs REST et microservices avec Django, FastAPI et React.',
         bio: 'Développeur fullstack passionné par les architectures backend performantes et évolutives. Il conçoit des APIs REST avec Django et FastAPI, des systèmes de simulation métier et des plateformes web avec React et TailwindCSS. Il s\'intéresse aux microservices, à RabbitMQ, à la scalabilité et aux bonnes pratiques de code.',
@@ -25,7 +25,7 @@ export const speakers = [
     {
         id: 'ariane-djeupang-j',
         name: 'Ariane Djeupang J',
-        photo: '/speakers/Ariane_Djeupang_J.webp',
+        photo: '/2026/speakers/Ariane_Djeupang_J.webp',
         country: 'Cameroon',
         title: 'ML Engineer',
         bio: 'ML Engineer, Project/Program Manager, and Microsoft MVP awardee passionate about community growth and innovation. She champions diversity and inclusion, actively empowering underrepresented groups in tech through mentorship and community-driven change, building supportive environments where everyone can thrive and feel a genuine sense of belonging.',
@@ -34,7 +34,7 @@ export const speakers = [
     {
         id: 'ayuk-princelen-tanyi',
         name: 'Ayuk Princelen Tanyi',
-        photo: '/speakers/Ayuk_Princelen_Tanyi.webp',
+        photo: '/2026/speakers/Ayuk_Princelen_Tanyi.webp',
         country: 'Cameroon',
         title: 'Group leader and ml developer',
         bio: 'Young tech enthusiast and ML developer based in Douala with interests in software development, emerging technologies, medicine, and intelligent systems. He builds practical solutions in smart agriculture and automation, aiming to contribute to African technological innovation through creativity, research, and problem-solving.',
@@ -45,7 +45,7 @@ export const speakers = [
     {
         id: 'chifen-sama',
         name: 'Chifen Sama',
-        photo: '/speakers/Chifen_Sama.webp',
+        photo: '/2026/speakers/Chifen_Sama.webp',
         country: 'Cameroon',
         title: 'Nurse & developer — I build boringly simple tech that has the bigger market',
         bio: 'Sama Chifen is a registered nurse, self-taught developer, and founder of Inkwave and LifeDrop in Cameroon. He builds health tech for African communities and has learned the hard way that the simplest solution usually wins — most of his deployed tools run on WhatsApp, not on apps. He volunteers as a Health Tech Volunteer with Vision in Action Cameroon, where "does it actually get used?" beats "is it impressive?" every time.',
@@ -56,7 +56,7 @@ export const speakers = [
     {
         id: 'claude-ndanda',
         name: 'Claude Ndanda',
-        photo: '/speakers/Claude_Ndanda.webp',
+        photo: '/2026/speakers/Claude_Ndanda.webp',
         country: 'Cameroon',
         title: 'Software Engineer',
         bio: 'Software engineer et contributeur open source basé à Douala, alias TrixX. Il combine développement web et mobile (Angular, React, Flask) et sécurité informatique pour bâtir des solutions adaptées au contexte africain. Bug Hunter actif sur HackerOne et développeur chez Zen Africa, il défend un numérique "Made in Africa, Built to Last".',
@@ -67,7 +67,7 @@ export const speakers = [
     {
         id: 'daniele-procida',
         name: 'Daniele Procida',
-        photo: '/speakers/Daniele_Procida.webp',
+        photo: '/2026/speakers/Daniele_Procida.webp',
         country: 'United Kingdom',
         title: 'Director of Engineering @ Canonical',
         talkIds: ['career-success-the-next-10-years', 'jobs-and-early-career-success', 'panel-emploi-tech-et-ia'],
@@ -75,7 +75,7 @@ export const speakers = [
     {
         id: 'emambou-ulrich',
         name: 'Emambou Ulrich',
-        photo: '/speakers/Emambou_Ulrich.webp',
+        photo: '/2026/speakers/Emambou_Ulrich.webp',
         country: 'Cameroon',
         title: 'Chief Product Officer NOVA HEALTHTECH',
         bio: 'Cameroonian product strategist, UX/UI designer, and UX Educator at Friends of Figma Yaoundé. As Chief Product Officer at NOVA-HEALTHTECH, he drives health-tech innovation through product strategy, user research, and experience design, and actively supports Cameroon\'s tech ecosystem through workshops, mentorship, and hackathons.',
@@ -85,7 +85,7 @@ export const speakers = [
     {
         id: 'edmond-makolle',
         name: 'Edmond Makolle',
-        photo: '/speakers/Edmond_Makole.webp',
+        photo: '/2026/speakers/Edmond_Makole.webp',
         country: 'Cameroon',
         title: 'Backend Engineer, Freelancer & Python Programming Mentor',
         bio: 'Edmond Ghislain Makolle Ebongue Ndjoh is a Software Engineer and Python Programming Instructor originally from the Littoral region of Cameroon. He works most often in Python with technologies such as Django and FastAPI to build backend applications and REST or GraphQL APIs. He is involved in several communities in his city and country, regularly organizing and participating in community-led events as Co-Lead and Mentorship / Learning Coordinator at Python Cameroon.',
@@ -96,7 +96,7 @@ export const speakers = [
     {
         id: 'hypolit-zeuchieu',
         name: 'Hypolit Zeuchieu',
-        photo: '/speakers/Hypolit_Zeuchieu.webp',
+        photo: '/2026/speakers/Hypolit_Zeuchieu.webp',
         country: 'Cameroon',
         title: 'Trust Consulting, Backend Developer',
         bio: 'Self-taught Python developer based in Yaoundé with a background in mathematics. He came to programming through curiosity about simulation tools during his studies at the University of Dschang. Over two years he has built web projects, automation scripts, and tools, and is passionate about making Python more accessible.',
@@ -106,7 +106,7 @@ export const speakers = [
     {
         id: 'jean-marc-wogue',
         name: 'Jean Marc Wogue',
-        photo: '/speakers/Jean_Marc_Wogue.webp',
+        photo: '/2026/speakers/Jean_Marc_Wogue.webp',
         country: 'Cameroon',
         title: 'web devellopper',
         bio: 'developpeur web avec 1 ans d\'experience, tech adventurer, tech researcher, software engineer student',
@@ -116,7 +116,7 @@ export const speakers = [
     {
         id: 'jerry-davis-ndjana-mengue',
         name: 'Jerry Davis Ndjana Mengue',
-        photo: '/speakers/Jerry_Davis_Ndjana_Mengue.webp',
+        photo: '/2026/speakers/Jerry_Davis_Ndjana_Mengue.webp',
         country: 'Cameroon',
         title: 'IT MANAGER',
         bio: 'just a tech guy',
@@ -126,7 +126,7 @@ export const speakers = [
     {
         id: 'johnpaul-hampo',
         name: 'Johnpaul Hampo',
-        photo: '/speakers/Johnpaul_Hampo.webp',
+        photo: '/2026/speakers/Johnpaul_Hampo.webp',
         country: 'Cameroon',
         title: 'Founder, Hamplus Technologies International [Hamplus Hub]',
         bio: 'I am a data scientist and a researcher. I program with Python and PHP. For more visit my links [https://GitHub.com/hamplustech | https://LinkedIn.com/in/hamplustech | https://x.com/hamplustech]',
@@ -137,7 +137,7 @@ export const speakers = [
     {
         id: 'leslye-nkwa',
         name: 'Leslye Nkwa',
-        photo: '/speakers/Leslye_Nkwa.webp',
+        photo: '/2026/speakers/Leslye_Nkwa.webp',
         country: 'Senegal',
         title: 'Alea jacta est.',
         bio: 'Étudiante en statistiques et économie, elle applique la data science aux enjeux de développement : jeunesse, emploi décent et innovation en Afrique. Volontaire chez WiMLDS Yaoundé, elle rend la data science accessible aux jeunes femmes africaines et travaille sur l\'analyse de données d\'enquêtes ménages africaines.',
@@ -147,7 +147,7 @@ export const speakers = [
     {
         id: 'linuce-demanou',
         name: 'Linuce Demanou',
-        photo: '/speakers/Linuce_Demanou.webp',
+        photo: '/2026/speakers/Linuce_Demanou.webp',
         country: 'Rwanda',
         title: 'Camertronix, ML Engineer',
         bio: 'With a background in Mathematics, Linuce Demanou is a 23-year-old making her way in Data Science and AI. Passionate about mentorship, she is writing a book, "Where Hope Meets Dreams," to inspire young women to believe in their potential and pursue impactful paths in technology.',
@@ -157,7 +157,7 @@ export const speakers = [
     {
         id: 'lobga-julius',
         name: 'Lobga Julius',
-        photo: '/speakers/Lobga_Julius.webp',
+        photo: '/2026/speakers/Lobga_Julius.webp',
         country: 'Cameroon',
         title: 'AI and Software Engineer at InchTechs',
         bio: 'AI and Software Engineer with 4+ years bridging software development and machine learning research. He works at InchTechs, holds an M.Sc. in Data Science, and was part of the winning team at the AIMS Sustainable Development Hackathon.',
@@ -168,7 +168,7 @@ export const speakers = [
     {
         id: 'marcela-djoukouo-talotsing',
         name: 'Marcela Djoukouo Talotsing',
-        photo: '/speakers/Marcela_Djoukouo_Talotsing.webp',
+        photo: '/2026/speakers/Marcela_Djoukouo_Talotsing.webp',
         country: 'Cameroon',
         title: 'Prévoir la panne aujourd’hui, sauver une vie demain.',
         bio: 'Doctorante en Mécanique Énergétique à l\'Université de Dschang, ses recherches portent sur l\'intégration de l\'IA explicable dans le diagnostic et le pronostic des véhicules. Passionnée par la maintenance prédictive et l\'enseignement, elle œuvre à rendre les outils d\'IA plus compréhensibles et accessibles aux techniciens et ingénieurs.',
@@ -178,7 +178,7 @@ export const speakers = [
     {
         id: 'marc-daha',
         name: 'Marc Daha',
-        photo: '/speakers/Marc_Daha.webp',
+        photo: '/2026/speakers/Marc_Daha.webp',
         country: 'Cameroon',
         title: 'Digital Project Manager & CEO | Hinkaku Ltd',
         bio: 'Digital Project Manager et CEO de Hinkaku Ltd, il accompagne la conception et le développement de produits numériques, de la définition du besoin aux choix techniques, en passant par la sécurité, l\'infrastructure et la coordination des équipes. Sa mission : créer des solutions digitales fiables, capables de rivaliser avec les standards internationaux.',
@@ -187,7 +187,7 @@ export const speakers = [
     {
         id: 'marielle-daha',
         name: 'Marielle Daha',
-        photo: '/speakers/Marielle_Daha.webp',
+        photo: '/2026/speakers/Marielle_Daha.webp',
         country: 'Cameroon',
         title: 'CS student & Aspiring ML engineer | University of Yaoundé 1',
         bio: 'Computer Science sophomore at the University of Yaoundé 1, specializing in data science, and a self-taught UI designer. She builds with Python across data visualization and AI tools, including KALARA, an offline-first AAC platform for non-verbal autistic students, and believes beautiful output is an underrated Python skill.',
@@ -197,7 +197,7 @@ export const speakers = [
     {
         id: 'muluh-azinwi-success-ndahi-li',
         name: 'Muluh Azinwi Success Ndahi\'li',
-        photo: '/speakers/Muluh_Azinwi_Success_Ndahili.webp',
+        photo: '/2026/speakers/Muluh_Azinwi_Success_Ndahili.webp',
         country: 'Cameroon',
         title: 'ABOVE & BEYOND',
         bio: 'Cameroonian software developer, community architect, and Google Gemini API Global Winner. He is Technical Lead of AWS Cloud Club UBa, Web Developer Intern at Python Cameroon (where he helped build this conference website), and an Open Dreams Scholar driven by the belief that imagination and technology can reshape Africa\'s future.',
@@ -208,7 +208,7 @@ export const speakers = [
     {
         id: 'mvenyi-donald',
         name: 'Mvenyi Donald',
-        photo: '/speakers/Mvenyi_Donald.webp',
+        photo: '/2026/speakers/Mvenyi_Donald.webp',
         country: 'Cameroon',
         title: 'Corynth Tech',
         bio: 'I am a software computer engineer and a Cybersecurity professional. I am equally a co-founder of Corynth-Tech, a Cameroon-based tech institution that provide IT services and academic and professional training. I attended PYCONZA 2025 in Johannesburg and looking forward to attend other PyCon conferences, national and international.',
@@ -219,7 +219,7 @@ export const speakers = [
     {
         id: 'ndongmo-christian',
         name: 'Ndongmo Christian',
-        photo: '/speakers/Ndongmo_Christian.webp',
+        photo: '/2026/speakers/Ndongmo_Christian.webp',
         country: 'Cameroon',
         title: 'Senior Backend & DevOps Architect @ HooYia | DevOps | Kubernetes | Docker | Youtuber(@GoldenBrainTek)',
         bio: 'Christian is a forward-thinking software developer who constantly stays updated with the latest advancements in technology. His dedication to continuous learning fuels his ability to deliver cutting-edge solutions.',
@@ -229,7 +229,7 @@ export const speakers = [
     {
         id: 'parkson-tano-daniel',
         name: 'Parkson Tano Daniel',
-        photo: '/speakers/Parkson_Tano_Daniel.webp',
+        photo: '/2026/speakers/Parkson_Tano_Daniel.webp',
         country: 'Cameroon',
         title: 'QUICKERPAY, CTO',
         bio: 'Backend-focused full-stack developer with over 7 years of experience specializing in Python and Django. Formerly Senior Developer at Paysika and now CTO at QuickerPay, he builds reliable, secure, high-performance FinTech systems. A former computer science educator, he is passionate about sharing knowledge across the Python ecosystem.',
@@ -240,7 +240,7 @@ export const speakers = [
     {
         id: 'pedro-leao-da-cruz',
         name: 'Pedro Leão da Cruz',
-        photo: '/speakers/Pedro_Leao_da_Cruz.webp',
+        photo: '/2026/speakers/Pedro_Leao_da_Cruz.webp',
         country: 'United Kingdom',
         title: 'Engineering Manager @ Canonical',
         talkIds: ['beyond-the-spreadsheet-google-workspace-ai'],
@@ -248,7 +248,7 @@ export const speakers = [
     {
         id: 'patrick-nounga',
         name: 'Patrick Nounga',
-        photo: '/speakers/Patrick_Nounga.webp',
+        photo: '/2026/speakers/Patrick_Nounga.webp',
         country: 'Cameroon',
         title: 'Law & HR professional, Head of board of Directors, Human Resource Volunteers Association',
         bio: 'Law and HR professional, ENAM valedictorian, and Labor Administrator contributing to strategic national projects in extractive industries governance and local content. As Chairman of the Board of Human Resource Volunteers, he has led national programs supporting hundreds of young Cameroonians toward professional integration and training.',
@@ -258,7 +258,7 @@ export const speakers = [
     {
         id: 'samuel-tiokeng',
         name: 'Samuel Tiokeng',
-        photo: '/speakers/Samuel_Tiokeng.webp',
+        photo: '/2026/speakers/Samuel_Tiokeng.webp',
         country: 'Cameroon',
         title: 'DevOps Engineer @ ProgressSoft Corporation',
         bio: 'A student of complex systems. Fascinated by what keeps complex systems running, how they work, change and fail. His interest mainly revolves around Cloud-Native, DevOps & Infrastructure. Out of computers he enjoys Arts, Humans & Contemporary Literature.',
@@ -269,7 +269,7 @@ export const speakers = [
     {
         id: 'sarah-abderemane',
         name: 'Sarah Abderemane',
-        photo: '/speakers/Sarah_Abderemane.webp',
+        photo: '/2026/speakers/Sarah_Abderemane.webp',
         title: 'Software Engineer, Accessibility Advocate and Microsoft MVP',
         country: 'France',
         keynote: true,
@@ -279,7 +279,7 @@ export const speakers = [
     {
         id: 'sema-kumbela-fombutu',
         name: 'Sema Kumbela Fombutu',
-        photo: '/speakers/Sema_Kumbela_Fombutu.webp',
+        photo: '/2026/speakers/Sema_Kumbela_Fombutu.webp',
         country: 'Cameroon',
         title: 'People-Systems-Legacy : building resilient people and durable systems designed to outlast a single generation',
         bio: 'Works at the intersection of human development, mental health, and institutional systems. Founder and Lead Psychotherapist at Sanity Global Foundation, advancing mental health research and advocacy in the African context. He also leads several enterprises, focused on building resilient people and durable systems designed to outlast a single generation.',
@@ -289,7 +289,7 @@ export const speakers = [
     {
         id: 'steve-yonkeu',
         name: 'Steve Yonkeu',
-        photo: '/speakers/Steve_Yonkeu.webp',
+        photo: '/2026/speakers/Steve_Yonkeu.webp',
         country: 'Cameroon',
         title: 'Chair, PyCon Cameroon | Software Engineer | Microsoft MVP | PSF Fellow',
         bio: 'Steve Yonkeu is a backend software engineer dedicated to delivering excellence in architecture, performance, and modularity. For over 5 years he has been leading teams and projects and open source communities worldwide. Steve is also the founder of Django Cameroon and Python Cameroon communities today. He is also an organizer at PyCon Africa and a speaker at PyCon US.',
@@ -300,7 +300,7 @@ export const speakers = [
     {
         id: 'tayo-tate-desmond-corentin',
         name: 'Tayo Tate Desmond Corentin',
-        photo: '/speakers/Tayo_Tate_Desmond_Corentin.webp',
+        photo: '/2026/speakers/Tayo_Tate_Desmond_Corentin.webp',
         country: 'Cameroon',
         title: 'ISDEV EXPERTS, IA & Data, Data scientist',
         bio: 'Ingénieur en informatique et spécialiste IT passionné par l\'IA, Desmond Tayo développe des solutions full-stack et intègre des modèles de langage (LLM). Engagé dans des projets de recherche en Data Science, il optimise les systèmes RAG et automatise les infrastructures cloud pour une IA plus accessible et performante.',
@@ -311,7 +311,7 @@ export const speakers = [
     {
         id: 'brandon-kamga',
         name: 'Brandon Kamga',
-        photo: '/speakers/Brandon_Kamga.webp',
+        photo: '/2026/speakers/Brandon_Kamga.webp',
         country: 'Cameroon',
         title: 'Cloud Native & AI Engineer',
         bio: 'Cloud Native & AI Engineer, passionné par l’ingénierie logicielle, les architectures cloud-native et l’intelligence artificielle. Il s’intéresse à l’évolution du métier de développeur face à l’IA et aux compétences nécessaires pour rester pertinent dans un environnement technologique en constante évolution. Il est également fondateur de LesCracks, une école en ligne qui accompagne les débutants et les personnes en reconversion dans leur montée en compétences et les aide à développer, le plus tôt possible, les compétences et la posture nécessaires pour s’imposer sur le marché de la tech.',
@@ -322,7 +322,7 @@ export const speakers = [
     {
         id: 'veliswa-boya',
         name: 'Veliswa Boya',
-        photo: '/speakers/Veliswa_Boya.webp',
+        photo: '/2026/speakers/Veliswa_Boya.webp',
         title: 'Developer Advocate at AWS',
         country: 'South Africa',
         keynote: true,
@@ -334,7 +334,7 @@ export const speakers = [
     {
         id: 'yannik-kadjie',
         name: 'Yannik Kadjie',
-        photo: '/speakers/Yannik_Kadjie.webp',
+        photo: '/2026/speakers/Yannik_Kadjie.webp',
         country: 'Cameroon',
         title: 'Software Developer',
         bio: 'je suis Yannik KADJIE, un passionné de l\'implementation de solutions accessibles, avec un intérêt particulier pour les technologies Google, en particulier Google Workspace. Je suis enthousiaste à l\'idée de partager mes connaissances et mon expérience sur ce sujet avec vous lors de Google I/O.',
@@ -344,7 +344,7 @@ export const speakers = [
     {
         id: 'yunwen-eric',
         name: 'Yunwen Eric',
-        photo: '/speakers/Yunwen_Eric.webp',
+        photo: '/2026/speakers/Yunwen_Eric.webp',
         country: 'Cameroon',
         title: 'Building the Future with Flutter | Web Developer | Community Lead | STEM Advocate',
         bio: 'Software developer focused on Flutter and web development, passionate about leveraging technology for Africa\'s growth. Beyond coding, he actively engages in community initiatives and advocates for STEM education, dedicated to making a positive impact through software, community engagement, and education.',

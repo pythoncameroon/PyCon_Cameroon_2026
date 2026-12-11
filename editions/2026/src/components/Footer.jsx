@@ -13,7 +13,7 @@ const Footer = () => {
                 <div className="footer-grid">
                     <div>
                         <div className="footer-brand">
-                            <img src="/images/branding/python-cameroon-logo.webp" alt="PyCon Cameroon Logo" />
+                            <img src="/2026/images/branding/python-cameroon-logo.webp" alt="PyCon Cameroon Logo" />
                         </div>
 
                         <p className="footer-description">

@@ -86,7 +86,7 @@ const Speakers = () => {
                     ) : (
                         <div style={{ textAlign: 'center', padding: 'var(--spacing-xl) 0' }}>
                             <div className="card-icon" style={{ margin: '0 auto var(--spacing-md)' }}>
-                                <img src="/images/general/aa8b76bc47ebdea99b84fa3a26a94ade.webp" alt="Coming Soon" loading="lazy" />
+                                <img src="/2026/images/general/aa8b76bc47ebdea99b84fa3a26a94ade.webp" alt="Coming Soon" loading="lazy" />
                             </div>
                             <h3>{t('speakers.comingSoon')}</h3>
                             <p style={{ maxWidth: '500px', margin: '0 auto' }}>

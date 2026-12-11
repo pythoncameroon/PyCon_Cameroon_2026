@@ -50,7 +50,7 @@ const Agenda = () => {
 
                     {activeDayData?.key === 'day2' && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: 'var(--spacing-md)', justifyContent: 'center' }}>
-                            <img src="/images/partners/canonical-cm.webp" alt="UbuCon" style={{ width: '28px', height: '28px', objectFit: 'contain', borderRadius: '50%' }} />
+                            <img src="/2026/images/partners/canonical-cm.webp" alt="UbuCon" style={{ width: '28px', height: '28px', objectFit: 'contain', borderRadius: '50%' }} />
                             <span style={{ fontWeight: 700, color: '#E95420', fontSize: '1rem', fontFamily: 'var(--font-ui)' }}>UbuCon Cameroon Day</span>
                         </div>
                     )}
