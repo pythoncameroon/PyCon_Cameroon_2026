@@ -52,7 +52,7 @@ export default function SponsorsThanks() {
                           aria-label={sponsor.name}
                         >
                           {sponsor.logo && (
-                            <Image src={sponsor.logo} alt="" aria-hidden="true" width={lockup ? 300 : 88} height={lockup ? 90 : 88} unoptimized />
+                            <Image src={sponsor.logo} alt="" aria-hidden="true" width={lockup ? 300 : 88} height={lockup ? 90 : 88} />
                           )}
                           {!lockup && <span>{sponsor.name}</span>}
                         </a>
