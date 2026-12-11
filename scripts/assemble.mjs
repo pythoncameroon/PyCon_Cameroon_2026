@@ -1,4 +1,5 @@
-import { cpSync, copyFileSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const CURRENT_EDITION = '2027';
 const ORIGIN = 'https://cm.pycon.org';
@@ -31,9 +32,8 @@ const languageChooser = (edition) => `<!doctype html>
 
 rmSync(DIST, { recursive: true, force: true });
 
-cpSync('editions/2026/dist', DIST, { recursive: true });
-mkdirSync(`${DIST}/2026`, { recursive: true });
-renameSync(`${DIST}/index.html`, `${DIST}/2026/index.html`);
+mkdirSync(DIST, { recursive: true });
+cpSync('editions/2026/dist', `${DIST}/2026`, { recursive: true });
 
 cpSync('editions/2027/out', `${DIST}/2027`, { recursive: true });
 writeFileSync(`${DIST}/2027/index.html`, languageChooser('2027'));
@@ -41,4 +41,34 @@ writeFileSync(`${DIST}/2027/index.html`, languageChooser('2027'));
 copyFileSync(`${DIST}/${CURRENT_EDITION}/404.html`, `${DIST}/404.html`);
 writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/${CURRENT_EDITION}/sitemap.xml\n`);
 
-console.log(`Assembled ${DIST}/ with 2026 and 2027; / points to ${CURRENT_EDITION}.`);
+const filesIn = (dir, extensions) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return filesIn(path, extensions);
+    return extensions.some((extension) => entry.name.endsWith(extension)) ? [path] : [];
+  });
+
+const FILE = String.raw`(\/[a-z0-9_-][^"'` + '`' + String.raw`)\s,]*\.(?:webp|png|jpe?g|svg|pdf|gif|ico|avif|css|js))`;
+const ATTRIBUTE = String.raw`\s(?:src|href|srcSet|content)="|url\(["']?`;
+const IN_ATTRIBUTES = new RegExp(`(?:${ATTRIBUTE})${FILE}`, 'gi');
+const IN_ANY_STRING = new RegExp(`(?:${ATTRIBUTE}|["'` + '`' + `])${FILE}`, 'gi');
+
+const CHECKS = {
+  2026: { extensions: ['.html', '.css', '.js'], pattern: IN_ANY_STRING },
+  2027: { extensions: ['.html', '.css'], pattern: IN_ATTRIBUTES },
+};
+
+const outsideEdition = Object.entries(CHECKS).flatMap(([edition, { extensions, pattern }]) =>
+  filesIn(`${DIST}/${edition}`, extensions).flatMap((file) =>
+    [...readFileSync(file, 'utf8').matchAll(pattern)]
+      .map((match) => match[1])
+      .filter((url) => !url.startsWith(`/${edition}/`))
+      .map((url) => `${file}: ${url}`),
+  ),
+);
+if (outsideEdition.length > 0) {
+  console.error(`Edition files point outside their year:\n${[...new Set(outsideEdition)].slice(0, 30).join('\n')}`);
+  process.exit(1);
+}
+
+console.log(`Assembled ${DIST}/ with /2026 and /2027; / points to ${CURRENT_EDITION}.`);

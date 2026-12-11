@@ -63,7 +63,7 @@ const About = () => {
             </div>
             <div>
               <LazyImage
-                src="/images/general/50b4bb72bcda16fbabf50f8ca87ca412.webp"
+                src="/2026/images/general/50b4bb72bcda16fbabf50f8ca87ca412.webp"
                 className="img-limit-height"
                 alt="Community"
               />
@@ -89,7 +89,7 @@ const About = () => {
           >
             <div>
               <LazyImage
-                src="/images/general/5e7ef535d7837d92dc28625166cc2568.webp"
+                src="/2026/images/general/5e7ef535d7837d92dc28625166cc2568.webp"
                 alt="PyCon Mission"
                 className="img-limit-height"
               />

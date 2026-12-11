@@ -47,7 +47,7 @@ const Navbar = () => {
         <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} id="navbar">
             <div className="nav-container">
                 <Link to={l('/')} className="nav-logo">
-                    <img src="/images/branding/python-cameroon-logo.webp" alt="PyCon Cameroon Logo" />
+                    <img src="/2026/images/branding/python-cameroon-logo.webp" alt="PyCon Cameroon Logo" />
                 </Link>
 
                 <div className={`nav-links ${isOpen ? 'active' : ''}`} id="navLinks">
@@ -58,7 +58,7 @@ const Navbar = () => {
                     <NavLink to={l('/attend')} className={({ isActive }) => isActive ? "active" : ""}>{t('nav.attend')}</NavLink>
                     <NavLink to={l('/venue')} className={({ isActive }) => isActive ? "active" : ""}>{t('nav.venue')}</NavLink>
                     <NavLink to={l('/ubucon')} className={({ isActive }) => isActive ? "active" : ""} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <img src="/images/partners/canonical-cm.webp" alt="" style={{ width: '18px', height: '18px', objectFit: 'contain', borderRadius: '50%' }} />
+                        <img src="/2026/images/partners/canonical-cm.webp" alt="" style={{ width: '18px', height: '18px', objectFit: 'contain', borderRadius: '50%' }} />
                         {t('nav.ubucon')}
                     </NavLink>
                     <button onClick={toggleLanguage} className="lang-toggle" aria-label="Toggle language">
@@ -84,7 +84,7 @@ const Navbar = () => {
                     </button>
                     <div className="nav-drawer-header">
                         <Link to={l('/')} className="nav-logo" onClick={() => setIsOpen(false)}>
-                            <img src="/images/branding/python-cameroon-logo.webp" alt="PyCon Cameroon Logo" />
+                            <img src="/2026/images/branding/python-cameroon-logo.webp" alt="PyCon Cameroon Logo" />
                         </Link>
                     </div>
                     <div className="nav-drawer-links">
@@ -95,7 +95,7 @@ const Navbar = () => {
                         <NavLink to={l('/attend')} className={({ isActive }) => isActive ? "active" : ""}>{t('nav.attend')}</NavLink>
                         <NavLink to={l('/venue')} className={({ isActive }) => isActive ? "active" : ""}>{t('nav.venue')}</NavLink>
                         <NavLink to={l('/ubucon')} className={({ isActive }) => isActive ? "active" : ""} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <img src="/images/partners/canonical-cm.webp" alt="" style={{ width: '22px', height: '22px', objectFit: 'contain', borderRadius: '50%' }} />
+                            <img src="/2026/images/partners/canonical-cm.webp" alt="" style={{ width: '22px', height: '22px', objectFit: 'contain', borderRadius: '50%' }} />
                             {t('nav.ubucon')}
                         </NavLink>
                         <div className="nav-drawer-actions">

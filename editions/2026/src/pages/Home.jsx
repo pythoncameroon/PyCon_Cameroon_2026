@@ -69,7 +69,7 @@ const Home = () => {
                     <div className="grid grid-3 mt-lg stagger">
                         <div className="card animate-slide-up">
                             <div className="card-icon">
-                                <LazyImage src="/images/patterns/97568bbec02a103e305ee0d2bbaa6106.webp" alt="African Innovation" />
+                                <LazyImage src="/2026/images/patterns/97568bbec02a103e305ee0d2bbaa6106.webp" alt="African Innovation" />
                             </div>
                             <h3 className="card-title">{t('home.card1Title')}</h3>
                             <p className="card-text">{t('home.card1Text')}</p>
@@ -77,7 +77,7 @@ const Home = () => {
 
                         <div className="card animate-slide-up" style={{ transitionDelay: '100ms' }}>
                             <div className="card-icon">
-                                <LazyImage src="/images/general/50b4bb72bcda16fbabf50f8ca87ca412.webp" alt="Python for Everyone" />
+                                <LazyImage src="/2026/images/general/50b4bb72bcda16fbabf50f8ca87ca412.webp" alt="Python for Everyone" />
                             </div>
                             <h3 className="card-title">{t('home.card2Title')}</h3>
                             <p className="card-text">{t('home.card2Text')}</p>
@@ -85,7 +85,7 @@ const Home = () => {
 
                         <div className="card animate-slide-up" style={{ transitionDelay: '200ms' }}>
                             <div className="card-icon">
-                                <LazyImage src="/images/patterns/African.webp" alt="Community" />
+                                <LazyImage src="/2026/images/patterns/African.webp" alt="Community" />
                             </div>
                             <h3 className="card-title">{t('home.card3Title')}</h3>
                             <p className="card-text">{t('home.card3Text')}</p>
@@ -129,7 +129,7 @@ const Home = () => {
                     <div className="grid grid-4 stagger">
                         <div className="card animate-bounce-in text-center">
                             <div className="feature-icon">
-                                <LazyImage src="/images/general/5a266f7460a16bd5e7b0d2cabf54e874.webp" alt="Talks" />
+                                <LazyImage src="/2026/images/general/5a266f7460a16bd5e7b0d2cabf54e874.webp" alt="Talks" />
                             </div>
                             <h4>{t('home.inspiringTalks')}</h4>
                             <p className="card-text">{t('home.inspiringTalksText')}</p>
@@ -137,7 +137,7 @@ const Home = () => {
 
                         <div className="card animate-bounce-in text-center">
                             <div className="feature-icon">
-                                <LazyImage src="/images/general/5e7ef535d7837d92dc28625166cc2568.webp" alt="Workshops" />
+                                <LazyImage src="/2026/images/general/5e7ef535d7837d92dc28625166cc2568.webp" alt="Workshops" />
                             </div>
                             <h4>{t('home.workshops')}</h4>
                             <p className="card-text">{t('home.workshopsText')}</p>
@@ -145,7 +145,7 @@ const Home = () => {
 
                         <div className="card animate-bounce-in text-center">
                             <div className="feature-icon">
-                                <LazyImage src="/images/general/Unknown.webp" alt="Networking" />
+                                <LazyImage src="/2026/images/general/Unknown.webp" alt="Networking" />
                             </div>
                             <h4>{t('home.networking')}</h4>
                             <p className="card-text">{t('home.networkingText')}</p>
@@ -153,7 +153,7 @@ const Home = () => {
 
                         <div className="card animate-bounce-in text-center">
                             <div className="feature-icon">
-                                <LazyImage src="/images/general/ac5ca270fe9d4f7c17c5b2bf97337208.webp" alt="Fun" />
+                                <LazyImage src="/2026/images/general/ac5ca270fe9d4f7c17c5b2bf97337208.webp" alt="Fun" />
                             </div>
                             <h4>{t('home.funActivities')}</h4>
                             <p className="card-text">{t('home.funActivitiesText')}</p>
@@ -166,7 +166,7 @@ const Home = () => {
             <div className="tribal-border"></div>
             <TrackSection
                 id="ubucon"
-                logo="/images/partners/canonical-cm.webp"
+                logo="/2026/images/partners/canonical-cm.webp"
                 logoAlt="UbuCon Cameroon"
                 title="UbuCon"
                 titleGradient="Cameroon"
@@ -183,7 +183,7 @@ const Home = () => {
             <TrackSection
                 id="django"
                 bgClass="bg-dark"
-                logo="/images/partners/djcmr.webp"
+                logo="/2026/images/partners/djcmr.webp"
                 logoAlt="Django Cameroon"
                 logoBg="white"
                 title="Django"

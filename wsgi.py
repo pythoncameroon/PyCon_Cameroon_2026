@@ -14,6 +14,7 @@ LEGACY_2026_PAGES = (
 REDIRECTS = [
     (re.compile(r'^/$'), lambda m: f'/{CURRENT_EDITION}', '302 Found'),
     (re.compile(r'^/(en|fr)/?$'), lambda m: f'/{CURRENT_EDITION}/{m.group(1)}', '302 Found'),
+    (re.compile(r'^/reports/(.+)$'), lambda m: f'/2026/reports/{m.group(1)}', '301 Moved Permanently'),
     (re.compile(r'^/((en|fr)/.+)$'), lambda m: f'/2026/{m.group(1)}', '301 Moved Permanently'),
     (re.compile(rf'^/(({LEGACY_2026_PAGES})(/.*)?)$'), lambda m: f'/2026/en/{m.group(1)}', '301 Moved Permanently'),
 ]

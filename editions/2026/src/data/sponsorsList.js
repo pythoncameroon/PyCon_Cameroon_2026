@@ -14,7 +14,7 @@ export const TIERS = ['diamond', 'gold', 'silver', 'dinner', 'bronze', 'communit
 //   id: 'acme',                       // unique, slug
 //   name: 'ACME Corp',
 //   tier: 'gold',                     // 'diamond' | 'gold' | 'silver' | 'bronze' | 'community' | 'hosting'
-//   logo: '/sponsors/acme.webp',      // carré, ~400×400, fond transparent ou blanc
+//   logo: '/2026/sponsors/acme.webp',      // carré, ~400×400, fond transparent ou blanc
 //   website: 'https://acme.example',  // optionnel
 //   description: { fr: '…', en: '…' } // 1 à 3 phrases
 // }
@@ -25,7 +25,7 @@ export const sponsorsList = [
     id: 'canonical',
     name: 'Canonical',
     tier: 'diamond',
-    logo: '/sponsors/canonical.webp',
+    logo: '/2026/sponsors/canonical.webp',
     website: 'https://canonical.com',
     description: {
       fr: "Canonical fournit des solutions open source sécurisées de niveau entreprise, utilisées par des millions de développeurs et les plus grandes organisations mondiales. Son produit phare, Ubuntu, est le système d'exploitation open source le plus utilisé au monde, plateforme de référence pour le cloud et le développement Python. Canonical propose aussi des technologies cloud-native comme MicroK8s, LXD et Ubuntu Pro.",
@@ -36,7 +36,7 @@ export const sponsorsList = [
     id: 'aws',
     name: 'AWS',
     tier: 'dinner',
-    logo: '/sponsors/aws.svg',
+    logo: '/2026/sponsors/aws.svg',
     website: 'https://aws.amazon.com',
     description: {
       fr: "Amazon Web Services (AWS) est la plateforme cloud d'Amazon, qui propose plus de 200 services — calcul, stockage, bases de données, IA et machine learning — utilisés par des millions de clients dans le monde. AWS soutient les développeurs Python avec son SDK Boto3 et AWS Lambda. Pour PyCon Cameroon 2026, AWS a offert le dîner des speakers.",
@@ -47,7 +47,7 @@ export const sponsorsList = [
     id: 'apify',
     name: 'Apify',
     tier: 'bronze',
-    logo: '/sponsors/apify.svg',
+    logo: '/2026/sponsors/apify.svg',
     website: 'https://apify.com',
     description: {
       fr: "Apify fournit une plateforme de web scraping et d'automatisation utilisée par des milliers de développeurs et d'organisations orientées données dans le monde. Son écosystème propose plus d'un millier de programmes cloud prêts à l'emploi appelés Actors, pour l'extraction de données à grande échelle et l'automatisation des tâches. Apify offre aussi le framework open source Crawlee et un SDK Python dédié.",
@@ -58,7 +58,7 @@ export const sponsorsList = [
     id: 'valkey',
     name: 'Valkey',
     tier: 'bronze',
-    logo: '/sponsors/valkey.svg',
+    logo: '/2026/sponsors/valkey.svg',
     website: 'https://valkey.io',
     description: {
       fr: "Valkey est une base de données clé-valeur open source haute performance, sous licence BSD et hébergée par la Linux Foundation, née en 2024 d'un fork de Redis. Elle sert de cache en mémoire, de file de messages ou de base principale, avec scripting Lua et mode cluster. Soutenue par AWS, Google Cloud et Oracle, elle propose des clients officiels, dont un pour Python.",
@@ -69,7 +69,7 @@ export const sponsorsList = [
     id: 'suprapay',
     name: 'SupraPay',
     tier: 'bronze',
-    logo: '/sponsors/suprapay.webp',
+    logo: '/2026/sponsors/suprapay.webp',
     website: 'https://www.suprapay.io',
     description: {
       fr: "SupraPay est une fintech qui fournit aux freelances, créateurs et PME d'Afrique des coordonnées bancaires dédiées en dollars et en euros pour encaisser leurs paiements internationaux. Les fonds sont retirables en Mobile Money dans une douzaine de pays, dont le Cameroun, généralement en moins d'une heure. Fondée en 2024, elle propose aussi des liens de paiement et des transferts vers plus de 25 pays.",
@@ -80,7 +80,7 @@ export const sponsorsList = [
     id: 'trust-consulting',
     name: 'Trust Consulting',
     tier: 'bronze',
-    logo: '/sponsors/trust.jpg',
+    logo: '/2026/sponsors/trust.jpg',
     website: 'https://www.linkedin.com/company/trust-consulting-sarl',
     description: {
       fr: "Trust Consulting est un cabinet de conseil et de services numériques basé à Yaoundé, au Cameroun. Il accompagne les entreprises dans la conception et le développement de solutions logicielles adaptées à leurs besoins. Son équipe réunit des développeurs qui contribuent activement à l'écosystème Python camerounais.",
@@ -91,7 +91,7 @@ export const sponsorsList = [
     id: 'black-python-devs',
     name: 'Black Python Devs',
     tier: 'community',
-    logo: '/sponsors/bpd.webp',
+    logo: '/2026/sponsors/bpd.webp',
     website: 'https://blackpythondevs.com',
     description: {
       fr: "Black Python Devs anime une communauté mondiale dédiée au soutien des développeurs noirs et de couleur dans l'industrie technologique. Son réseau offre des ressources essentielles comme le mentorat et des opportunités de développement professionnel pour les voix sous-représentées dans l'écosystème Python. L'organisation milite aussi pour la diversité et l'inclusion, favorisant l'évolution de carrière et l'excellence technique.",
@@ -102,7 +102,7 @@ export const sponsorsList = [
     id: 'chaoss',
     name: 'CHAOSS',
     tier: 'community',
-    logo: '/sponsors/chaoss.webp',
+    logo: '/2026/sponsors/chaoss.webp',
     website: 'https://chaoss.community',
     description: {
       fr: "CHAOSS crée des métriques standardisées et des logiciels d'analyse utilisés par les gestionnaires de communautés et les écosystèmes open source du monde entier pour évaluer la santé des communautés. Ses outils incluent GrimoireLab et Augur, pour collecter et visualiser les données de projets open source. Ce projet de la Linux Foundation propose aussi le tableau de bord 8Knot pour analyser l'engagement des contributeurs.",
@@ -113,7 +113,7 @@ export const sponsorsList = [
     id: 'dsf',
     name: 'Django Software Foundation',
     tier: 'community',
-    logo: '/sponsors/dsf.webp',
+    logo: '/2026/sponsors/dsf.webp',
     website: 'https://www.djangoproject.com/foundation/',
     description: {
       fr: "La Django Software Foundation (DSF) fait progresser l'écosystème open source Django, soutenant des millions de développeurs d'applications web modernes. Elle pilote Django, le framework web Python de référence pour créer des applications sécurisées, évolutives et maintenables. La fondation finance aussi le développement communautaire et anime une communauté mondiale inclusive.",
@@ -124,7 +124,7 @@ export const sponsorsList = [
     id: 'jetbrains',
     name: 'JetBrains',
     tier: 'community',
-    logo: '/sponsors/jetbrains.webp',
+    logo: '/2026/sponsors/jetbrains.webp',
     website: 'https://www.jetbrains.com',
     description: {
       fr: "JetBrains crée des outils de développement logiciel intelligents utilisés par plus de 11,4 millions de professionnels et 88 des 100 plus grandes entreprises du classement Fortune Global. Sa gamme de plus de 30 produits comprend des IDE primés, dont PyCharm — l'IDE de référence pour un développement Python productif et efficace. L'entreprise propose également l'assistant de codage basé sur l'IA de JetBrains, ainsi que l'agent de codage Junie.",
@@ -135,7 +135,7 @@ export const sponsorsList = [
     id: 'defna',
     name: 'DEFNA',
     tier: 'community',
-    logo: '/sponsors/defna.png',
+    logo: '/2026/sponsors/defna.png',
     website: 'https://www.defna.org',
     description: {
       fr: "La Django Events Foundation North America (DEFNA) est une organisation à but non lucratif créée en 2015 à la demande de la Django Software Foundation pour organiser DjangoCon US, la conférence annuelle de la communauté Django nord-américaine. Elle finance aussi des événements Django via son programme de bourses lancé en 2017. DEFNA œuvre à rendre les événements open source accessibles à tous les développeurs.",
@@ -146,7 +146,7 @@ export const sponsorsList = [
     id: 'pythonanywhere',
     name: 'PythonAnywhere',
     tier: 'hosting',
-    logo: '/sponsors/pythonanywhere.svg',
+    logo: '/2026/sponsors/pythonanywhere.svg',
     website: 'https://www.pythonanywhere.com',
     description: {
       fr: "PythonAnywhere est un environnement de développement et d'hébergement Python en ligne, avec consoles, éditeur et tâches planifiées directement dans le navigateur. Il permet de déployer des applications web (Django, Flask, etc.) en quelques clics, sans gérer de serveurs. Son offre gratuite est très appréciée des apprenants et enseignants ; PythonAnywhere fait partie d'Anaconda.",

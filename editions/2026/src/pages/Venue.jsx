@@ -86,7 +86,7 @@ const Venue = () => {
                     <div className="grid grid-2" style={{ gap: 'var(--spacing-lg)' }}>
                         <div className="card bg-dark">
                             <div className="card-icon">
-                                <img src="/images/general/5a266f7460a16bd5e7b0d2cabf54e874.webp" alt="Accommodation" loading="lazy" />
+                                <img src="/2026/images/general/5a266f7460a16bd5e7b0d2cabf54e874.webp" alt="Accommodation" loading="lazy" />
                             </div>
                             <h3>{t('venue.accommodation')}</h3>
                             <p className="mb-md">
@@ -102,7 +102,7 @@ const Venue = () => {
 
                         <div className="card bg-dark">
                             <div className="card-icon">
-                                <img src="/images/general/4f58e509d7713f4e1f5ec84e95175c61.webp" alt="Travel" loading="lazy" />
+                                <img src="/2026/images/general/4f58e509d7713f4e1f5ec84e95175c61.webp" alt="Travel" loading="lazy" />
                             </div>
                             <h3>{t('venue.gettingThere')}</h3>
                             <p className="mb-md">

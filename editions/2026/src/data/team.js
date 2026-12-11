@@ -2,7 +2,7 @@ export const teamData = [
   {
     name: "Steve Yonkeu",
     role: "Lead Python Cameroon",
-    image: "/speakers/Steve_Yonkeu.webp",
+    image: "/2026/speakers/Steve_Yonkeu.webp",
     linkedin: "https://www.linkedin.com/in/yokwejuste",
     website: "https://yokwejuste.me",
     color: "orange",
@@ -11,7 +11,7 @@ export const teamData = [
   {
     name: "Edmond Makolle",
     role: "Co-Lead, Mentorship / Learning Coordinator",
-    image: "/speakers/Edmond_Makole.webp",
+    image: "/2026/speakers/Edmond_Makole.webp",
     linkedin: "https://www.linkedin.com/in/edmondmakolle",
     website: "https://landing.edmondmakolle.com",
     color: "green",
@@ -20,7 +20,7 @@ export const teamData = [
   {
     name: "Ange Demanou",
     role: "Social Media Manager",
-    image: "/images/organizers/ange-demanou.webp",
+    image: "/2026/images/organizers/ange-demanou.webp",
     linkedin: "https://www.linkedin.com/in/ange-demanou-367466340",
     color: "blue",
     gradient: "teal",
@@ -28,7 +28,7 @@ export const teamData = [
   {
     name: "Djoko Christian",
     role: "Open Source Coordinator",
-    image: "/images/organizers/Djoko.webp",
+    image: "/2026/images/organizers/Djoko.webp",
     linkedin: "https://www.linkedin.com/in/djoko-christian",
     color: "red",
     gradient: "orange",
@@ -36,7 +36,7 @@ export const teamData = [
   {
     name: "Abuambou Evodia",
     role: "Project Coordinator",
-    image: "/images/organizers/abuambou-evodia.webp",
+    image: "/2026/images/organizers/abuambou-evodia.webp",
     linkedin: "https://www.linkedin.com/in/abuambou-evodia-ruth-6b1b51270",
     color: "gold",
     gradient: "orange",
@@ -44,7 +44,7 @@ export const teamData = [
   {
     name: "Essi Junior",
     role: "UI/UX and Graphic Designer",
-    image: "/images/organizers/Essi.webp",
+    image: "/2026/images/organizers/Essi.webp",
     linkedin: "https://www.linkedin.com/in/essijunior/",
     color: "teal",
     gradient: "green",
@@ -52,7 +52,7 @@ export const teamData = [
   {
     name: "Patrick Muluh",
     role: "Lead of Canonical User Group Cameroon",
-    image: "/images/organizers/patrick-muluh.webp",
+    image: "/2026/images/organizers/patrick-muluh.webp",
     linkedin: "https://www.linkedin.com/in/imajin14",
     color: "purple",
     gradient: "blue",
@@ -60,7 +60,7 @@ export const teamData = [
   {
     name: "Emy Njong",
     role: "Organizer",
-    image: "/images/organizers/emy.webp",
+    image: "/2026/images/organizers/emy.webp",
     linkedin: "https://www.linkedin.com/in/njong-emy",
     color: "pink",
     gradient: "purple",
