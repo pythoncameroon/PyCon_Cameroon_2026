@@ -110,7 +110,6 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 14px;
   margin-right: auto;
   text-decoration: none;
   border-radius: 10px;
@@ -133,26 +132,6 @@
 
 .brand:hover .brand__mark {
   transform: rotate(-6deg) scale(1.05);
-}
-
-/* the design's lockup: Space Grotesk "PyCon" over a small tracked caps line */
-.brand__name {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 24px;
-  letter-spacing: -0.01em;
-  line-height: 1;
-  color: var(--ink);
-}
-
-.brand__name > span + span {
-  margin-top: 6px;
-  font-weight: 500;
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 /* ——— links ——— */
@@ -469,9 +448,6 @@
   .bar[data-stuck] .bar__in {
     height: 76px;
   }
-  .brand {
-    gap: 10px;
-  }
   .brand__mark {
     width: 46px;
     height: 46px;
@@ -480,13 +456,6 @@
   .bar[data-stuck] .brand__mark {
     width: 40px;
     height: 40px;
-  }
-  .brand__name {
-    font-size: 20px;
-  }
-  .brand__name > span + span {
-    margin-top: 4px;
-    font-size: 9.5px;
   }
   .menu-btn {
     width: 44px;

@@ -1,6 +1,7 @@
 import { Arrow } from '../../../components/Mark';
-import { PageScope } from '../../../components/ui';
-import SponsorsThanks from '../../../components/SponsorsThanks';
+import { Head, PageScope } from '../../../components/ui';
+import SponsorPacks from '../../../components/sponsor-packs/SponsorPacks';
+import PastSponsorsStrip from '../../../components/sponsor-packs/PastSponsorsStrip';
 import { Title as WeaveTitle, Weave } from '../../../components/Weave';
 import { LINKS, SITE } from '../../../lib/site';
 import { pageMetadata } from '../../../lib/seo';
@@ -9,11 +10,9 @@ import { T } from '../../../components/T';
 
 export const generateMetadata = pageMetadata({
   title: 'Sponsorship',
-  description: 'The call for sponsors for PyCon Cameroon 2027 in Douala, 26–28 August 2027, will be launched soon. Write to the organisers to be told first.',
+  description: 'The call for sponsors for PyCon Cameroon 2027 in Douala, 26–28 August 2027, is open. Six sponsorship packs, in USD or FCFA: pick yours and write to the organisers.',
   path: '/sponsors',
 });
-
-const SPONSOR_SUBJECT = `Tell me when the PyCon Cameroon ${SITE.year} call for sponsors opens`;
 
 export default function SponsorsPage() {
   return (
@@ -35,20 +34,38 @@ export default function SponsorsPage() {
           <div className="sponsor-cover__foot" data-hero>
             <p className="lede">
               <T
-                en={`The call for sponsors for PyCon Cameroon ${SITE.year} will be launched soon. The conference takes place in Douala from 26 to 28 August ${SITE.year}.`}
-                fr={`L’appel à sponsors de PyCon Cameroon ${SITE.year} sera lancé bientôt. La conférence a lieu à Douala du 26 au 28 août ${SITE.year}.`}
+                en={`The call for sponsors for PyCon Cameroon ${SITE.year} is open. The conference takes place in Douala from 26 to 28 August ${SITE.year}.`}
+                fr={`L’appel à sponsors de PyCon Cameroon ${SITE.year} est ouvert. La conférence a lieu à Douala du 26 au 28 août ${SITE.year}.`}
               />
             </p>
             <div className="actions">
-              <a className="btn sponsor-cover__btn" href={LINKS.mail(SPONSOR_SUBJECT)}>
-                <T en="Tell me when it opens" fr="Prévenez-moi à l’ouverture" /> <Arrow />
+              <a className="btn sponsor-cover__btn" href="#packs">
+                <T en="See the packs" fr="Voir les packs" /> <Arrow dir="down" />
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <SponsorsThanks />
+      <section className="sp-packs-section section" id="packs" aria-labelledby="sp-packs-title">
+        <div className="wrap">
+          <Head
+            id="sp-packs-title"
+            label={<T en="Packs 2027" fr="Packs 2027" />}
+            title={<T en="Six packs, limited places." fr="Six packs, places limitées." />}
+          />
+          <SponsorPacks />
+          <p className="sp-packs__note">
+            <T
+              en="In-kind support (cloud credits, hardware, venues, travel, printing) is valued at the equivalent pack and carries the same benefits."
+              fr="Un soutien en nature (crédits cloud, matériel, lieux, voyages, impression) est valorisé au pack équivalent et donne droit aux mêmes avantages."
+            />{' '}
+            <a href={LINKS.mail(`Sponsoring PyCon Cameroon ${SITE.year}`)}>{SITE.email}</a>
+          </p>
+        </div>
+      </section>
+
+      <PastSponsorsStrip />
 
       <section className="finale sponsor-final-cta f-river" aria-labelledby="sponsor-final-title">
         <div className="wrap finale__in sponsor-final-cta__in">
@@ -64,8 +81,8 @@ export default function SponsorsPage() {
           <div className="finale__side">
             <p className="finale__text sponsor-final-cta__text" data-reveal>
               <T
-                en="Bring your organisation into the room with the developers, founders and students building with Python. Write to the organisers now and you will be the first to hear when the call opens."
-                fr="Faites entrer votre organisation dans la salle, aux côtés des développeurs, fondateurs et étudiants qui construisent avec Python. Écrivez aux organisateurs dès maintenant : vous serez les premiers informés à l’ouverture de l’appel."
+                en="Bring your organisation into the room with the developers, founders and students building with Python. Pick your pack and write to the organisers."
+                fr="Faites entrer votre organisation dans la salle, aux côtés des développeurs, fondateurs et étudiants qui construisent avec Python. Choisissez votre pack et écrivez aux organisateurs."
               />
             </p>
             <div className="finale__actions" data-reveal>

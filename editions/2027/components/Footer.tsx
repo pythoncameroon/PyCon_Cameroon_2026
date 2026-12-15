@@ -10,6 +10,7 @@ const COLUMNS: { title: L; links: { label: L; href: string }[] }[] = [
     title: { en: 'Conference', fr: 'Conférence' },
     links: [
       { label: { en: 'About PyCon Cameroon', fr: 'À propos de PyCon Cameroon' }, href: '/about' },
+      { label: { en: 'About UbuCon Cameroon', fr: 'À propos d’UbuCon Cameroon' }, href: '/ubucon' },
       { label: { en: 'Speakers', fr: 'Intervenants' }, href: '/speakers' },
       { label: { en: 'Code of conduct', fr: 'Code de conduite' }, href: '/code-of-conduct' },
     ],

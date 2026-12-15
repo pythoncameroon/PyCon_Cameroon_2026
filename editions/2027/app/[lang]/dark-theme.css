@@ -289,19 +289,22 @@
  * are near-black). After dark every mark reads as one cream monochrome logo, the same weight
  * for every sponsor. CHAOSS ships on an opaque white box: inverted and screened, the box drops out. */
 :root[data-theme='dark'] .sponsor-logo__mark,
-:root[data-theme='dark'] .sponsor-directory__logo img {
+:root[data-theme='dark'] .sponsor-directory__logo img,
+:root[data-theme='dark'] .sp-past__logo img {
   filter: brightness(0) invert(0.93) sepia(0.16);
 }
 
 :root[data-theme='dark'] .sponsor-logo--chaoss .sponsor-logo__mark,
-:root[data-theme='dark'] .sponsor-directory__logo img[src*='chaoss'] {
+:root[data-theme='dark'] .sponsor-directory__logo img[src*='chaoss'],
+:root[data-theme='dark'] .sp-past__logo img[src*='chaoss'] {
   filter: grayscale(1) invert(1) sepia(0.16) brightness(0.93);
   mix-blend-mode: screen;
 }
 
 /* SupraPay's mark is shaded greens with black detail: inverted greys keep the symbol readable */
 :root[data-theme='dark'] .sponsor-logo__mark[src*='suprapay'],
-:root[data-theme='dark'] .sponsor-directory__logo img[src*='suprapay'] {
+:root[data-theme='dark'] .sponsor-directory__logo img[src*='suprapay'],
+:root[data-theme='dark'] .sp-past__logo img[src*='suprapay'] {
   filter: grayscale(1) invert(1) sepia(0.16) brightness(0.93);
 }
 
