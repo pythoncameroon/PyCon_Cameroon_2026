@@ -4505,3 +4505,8 @@
 :root:not([data-theme='dark']) .sp-past__logo img[src*='trust-consulting'] {
   mix-blend-mode: multiply;
 }
+
+/* the first paint shows the requested prices with no fade */
+:where([data-page~='inner']) .sp-packs--instant .sp-packs__price {
+  animation: none;
+}
