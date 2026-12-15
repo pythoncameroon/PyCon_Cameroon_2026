@@ -1,7 +1,7 @@
 import { Arrow } from '../../../components/Mark';
 import { Head, PageScope } from '../../../components/ui';
 import SponsorPacks from '../../../components/sponsor-packs/SponsorPacks';
-import SponsorsThanks from '../../../components/SponsorsThanks';
+import PastSponsorsStrip from '../../../components/sponsor-packs/PastSponsorsStrip';
 import { Title as WeaveTitle, Weave } from '../../../components/Weave';
 import { LINKS, SITE } from '../../../lib/site';
 import { pageMetadata } from '../../../lib/seo';
@@ -65,7 +65,7 @@ export default function SponsorsPage() {
         </div>
       </section>
 
-      <SponsorsThanks />
+      <PastSponsorsStrip />
 
       <section className="finale sponsor-final-cta f-river" aria-labelledby="sponsor-final-title">
         <div className="wrap finale__in sponsor-final-cta__in">

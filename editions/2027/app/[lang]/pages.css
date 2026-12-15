@@ -4426,3 +4426,82 @@
     margin-inline: calc(clamp(20px, 3vw, 40px) * -1);
   }
 }
+
+/* ——— sponsors: the 2026 supporters, as one quiet row under the packs ——— */
+
+:where([data-page~='inner']) .sp-past {
+  padding-block: clamp(32px, 4.5vw, 56px);
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+
+:where([data-page~='inner']) .sp-past__title {
+  margin: 0 0 clamp(18px, 2.4vw, 28px);
+  color: var(--ink-3);
+}
+
+:where([data-page~='inner']) .sp-past__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 22px) clamp(24px, 3.6vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where([data-page~='inner']) .sp-past__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* grayscale and a little faded: colour comes back on hover and focus. The fade sits on the image and the
+   name, not the link: a faded link would isolate the blend that removes a logo's white box. */
+:where([data-page~='inner']) .sp-past__logo img,
+:where([data-page~='inner']) .sp-past__logo span {
+  filter: grayscale(1);
+  opacity: 0.8;
+  transition:
+    filter 0.25s var(--ease),
+    opacity 0.25s var(--ease);
+}
+
+:where([data-page~='inner']) .sp-past__logo:hover img,
+:where([data-page~='inner']) .sp-past__logo:hover span,
+:where([data-page~='inner']) .sp-past__logo:focus-visible img,
+:where([data-page~='inner']) .sp-past__logo:focus-visible span {
+  filter: none;
+  opacity: 1;
+}
+
+:where([data-page~='inner']) .sp-past__logo:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* even optical size: symbols and wordmarks share one height */
+:where([data-page~='inner']) .sp-past__logo img {
+  width: auto;
+  height: 28px;
+  flex: none;
+  object-fit: contain;
+}
+
+:where([data-page~='inner']) .sp-past__logo--lockup img {
+  max-width: 132px;
+  height: 30px;
+}
+
+/* a few marks ship on an opaque white box: multiplied, the box drops out on the cream page (light theme only; the dark theme screens CHAOSS and recolours the rest) */
+:root:not([data-theme='dark']) .sp-past__logo img[src*='chaoss'],
+:root:not([data-theme='dark']) .sp-past__logo img[src*='trust-consulting'] {
+  mix-blend-mode: multiply;
+}
