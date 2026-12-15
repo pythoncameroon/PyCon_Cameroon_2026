@@ -49,7 +49,7 @@ export const SPONSOR_PACKS: SponsorPack[] = [
     name: { en: 'Platinum', fr: 'Platine' },
     kicker: { en: 'Two conferences', fr: 'Deux conférences' },
     tagline: { en: 'A strong presence across both conferences.', fr: 'Une présence forte sur les deux conférences.' },
-    usd: 2000,
+    usd: 5000,
     xaf: 1000000,
     benefits: [
       { en: 'Logo on T-shirts, badges and stage', fr: 'Logo sur t-shirts, badges, scène' },
@@ -72,7 +72,7 @@ export const SPONSOR_PACKS: SponsorPack[] = [
     name: { en: 'Gold', fr: 'Or' },
     kicker: { en: 'Visibility and hiring', fr: 'Visibilité et recrutement' },
     tagline: { en: 'Visibility and hiring, without compromise.', fr: 'Visibilité et recrutement, sans compromis.' },
-    usd: 1000,
+    usd: 3500,
     xaf: 500000,
     benefits: [
       { en: 'Logo on T-shirts and badges', fr: 'Logo sur t-shirts et badges' },
@@ -92,7 +92,7 @@ export const SPONSOR_PACKS: SponsorPack[] = [
     name: { en: 'Silver', fr: 'Argent' },
     kicker: { en: 'Community support', fr: 'Soutien à la communauté' },
     tagline: { en: 'Support the community and meet it.', fr: 'Soutenez et rencontrez la communauté.' },
-    usd: 500,
+    usd: 2000,
     xaf: 250000,
     benefits: [
       { en: 'Logo on the website and materials', fr: 'Logo sur le site et les supports' },
@@ -109,7 +109,7 @@ export const SPONSOR_PACKS: SponsorPack[] = [
     name: { en: 'Bronze', fr: 'Bronze' },
     kicker: { en: 'Ideal for startups', fr: 'Idéal pour les startups' },
     tagline: { en: 'The ideal first step for startups.', fr: 'Le premier pas idéal pour les startups.' },
-    usd: 200,
+    usd: 1000,
     xaf: 100000,
     benefits: [
       { en: 'Logo on the website and materials', fr: 'Logo sur le site et les supports' },
@@ -124,7 +124,7 @@ export const SPONSOR_PACKS: SponsorPack[] = [
     name: { en: 'Community', fr: 'Community' },
     kicker: { en: 'Associations and small structures', fr: 'Associations et petites structures' },
     tagline: { en: 'A first show of support, within everyone’s reach.', fr: 'Un premier soutien, à la portée de tous.' },
-    usd: 100,
+    usd: 500,
     xaf: 50000,
     benefits: [
       { en: 'Logo on the website', fr: 'Logo sur le site web' },
