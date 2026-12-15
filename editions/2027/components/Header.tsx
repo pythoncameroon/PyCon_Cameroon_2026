@@ -87,10 +87,6 @@ export default function Header() {
         <div className="wrap bar__in">
           <Link href="/" className="brand" aria-label={tr(`${SITE.name} ${SITE.year}, home`, `${SITE.name} ${SITE.year}, accueil`)}>
             <Image src="/hero/badge.webp" alt="" width={60} height={60} className="brand__mark" priority />
-            <span className="brand__name" aria-hidden="true">
-              <span>PyCon</span>
-              <span>Cameroon</span>
-            </span>
           </Link>
 
           <nav className="nav" aria-label={tr('Main', 'Principale')}>
