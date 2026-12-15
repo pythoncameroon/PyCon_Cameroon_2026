@@ -2,20 +2,51 @@
 
 /* The 2027 sponsorship packs: one editorial row per pack, the benefits folding away on phones. */
 
-import { useState } from 'react';
+import { useCallback, useLayoutEffect, useState } from 'react';
 import { SPONSOR_PACKS } from '../../content/sponsorship';
 import { T } from '../T';
 import CurrencyTabs, { panelId, tabId } from './CurrencyTabs';
 import { Check, PackCta, PackPrice, type Currency } from './shared';
 
+/* ?deck=international|local, like the 2026 edition; case-insensitive, anything else means international. */
+const PARAM = 'deck';
+const DECK: Record<Currency, string> = { usd: 'international', xaf: 'local' };
+
 export default function SponsorPacks() {
   const base = 'sp-packs';
   // International first: it is the default tab.
-  const [currency, onCurrency] = useState<Currency>('usd');
+  const [currency, setCurrency] = useState<Currency>('usd');
+  // No price fade on the first paint: a link that asks for the local prices should not show USD fading to FCFA.
+  const [instant, setInstant] = useState(true);
+
+  // The static page ships the USD prices; before the first paint the address picks the tab.
+  useLayoutEffect(() => {
+    let scroll: ReturnType<typeof setTimeout> | undefined;
+    const deck = new URLSearchParams(window.location.search).get(PARAM);
+    if (deck !== null) {
+      setCurrency(deck.toLowerCase() === 'local' ? 'xaf' : 'usd');
+      // bring the packs into view without touching the address (a beat after hydration, once the page's scroll setup has run)
+      scroll = setTimeout(() => document.getElementById('packs')?.scrollIntoView(), 300);
+    }
+    const raf = requestAnimationFrame(() => setInstant(false));
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(scroll);
+    };
+  }, []);
+
+  const onCurrency = useCallback((c: Currency) => {
+    setCurrency(c);
+    // replaceState, not push: Back is not filled with tab switches, and Next does not navigate.
+    const url = new URL(window.location.href);
+    url.searchParams.set(PARAM, DECK[c]);
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+  }, []);
+
   // Diamond starts open; on wide screens every row is open whatever this says.
   const [open, setOpen] = useState<Record<string, boolean>>({ diamond: true });
   return (
-    <div className="sp-packs">
+    <div className={`sp-packs${instant ? ' sp-packs--instant' : ''}`}>
       <CurrencyTabs base={base} value={currency} onChange={onCurrency} className="sp-packs__tabs--sticky" />
       <div role="tabpanel" id={panelId(base)} aria-labelledby={tabId(base, currency)}>
         <ol className="sp-packs__rows">
