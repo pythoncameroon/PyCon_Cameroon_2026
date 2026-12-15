@@ -37,6 +37,8 @@ export const LINKS = {
   codeOfConduct: '/code-of-conduct',
   evisa: 'https://www.evisacam.cm',
   psf: 'https://www.python.org/psf-landing/',
+  /** The sponsorship form the "Choose this pack" buttons open. */
+  sponsorForm: 'https://ly.reckot.com/sponsorus-pycm',
   mail: (subject: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`,
 };
 

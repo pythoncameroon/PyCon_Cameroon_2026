@@ -4,7 +4,7 @@
 
 import { Arrow } from '../Mark';
 import { T } from '../T';
-import { LINKS, SITE } from '../../lib/site';
+import { LINKS } from '../../lib/site';
 import type { SponsorPack } from '../../content/sponsorship';
 
 export type Currency = 'usd' | 'xaf';
@@ -73,16 +73,15 @@ export function Check() {
   );
 }
 
-/** The "Choose this pack" button: opens the organisers' mail with the pack in the subject. */
+/** The "Choose this pack" button: opens the sponsorship form in a new tab. */
 export function PackCta({ pack, className = 'btn btn--line' }: { pack: SponsorPack; className?: string }) {
-  // One fixed language, so the server HTML and the client agree.
-  const subject = `Pack ${pack.name.en} – PyCon Cameroon ${SITE.year}`;
   return (
-    <a className={`${className} sp-packs__cta`} href={LINKS.mail(subject)}>
+    <a className={`${className} sp-packs__cta`} href={LINKS.sponsorForm} target="_blank" rel="noreferrer">
       <T en="Choose this pack" fr="Choisir ce pack" />
       <span className="sr-only">
         {' '}
-        <T v={pack.name} />
+        <T v={pack.name} />{' '}
+        <T en="(opens in a new tab)" fr="(s’ouvre dans un nouvel onglet)" />
       </span>{' '}
       <Arrow />
     </a>
