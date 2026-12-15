@@ -4092,3 +4092,337 @@
 :where([data-page~='inner']) .soon-lede {
   max-width: 56ch;
 }
+
+/* ================= SPONSORS — 2027 PACKS (components/sponsor-packs) ================= */
+
+:where([data-page~='inner']) .sp-packs-section {
+  background: var(--bg);
+  scroll-margin-top: 80px;
+  /* the generic section padding is too tall for a section that sits right under the cover */
+  padding-block: clamp(64px, 8vw, 120px);
+}
+
+:where([data-page~='inner']) .sp-packs-section .head {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+/* tabs, prices, benefits, call to action */
+:where([data-page~='inner']) .sp-packs ol,
+:where([data-page~='inner']) .sp-packs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* the currency switch: a segmented control. Filled with the ink so it reads in both themes. */
+:where([data-page~='inner']) .sp-packs__tabs {
+  display: flex;
+  margin-bottom: clamp(24px, 3.5vw, 40px);
+}
+
+:where([data-page~='inner']) .sp-packs__tablist {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+:where([data-page~='inner']) .sp-packs__tab {
+  min-height: 44px;
+  padding: 0 clamp(14px, 3vw, 26px);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+
+:where([data-page~='inner']) .sp-packs__tab:hover {
+  background: var(--rule);
+}
+
+:where([data-page~='inner']) .sp-packs__tab[aria-selected='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:where([data-page~='inner']) .sp-packs__tab:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* the price: the currency mark small, the amount large. Tabular figures and a fixed line box, so switching
+   currency moves nothing around it. */
+:where([data-page~='inner']) .sp-packs__price-row {
+  margin: 0;
+  min-height: 1.15em;
+  font-size: clamp(30px, 3.2vw, 42px);
+  line-height: 1.15;
+}
+
+:where([data-page~='inner']) .sp-packs__price {
+  display: inline-block;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  letter-spacing: -0.02em;
+}
+
+:where([data-page~='inner']) .sp-packs__amount {
+  font-weight: 700;
+}
+
+:where([data-page~='inner']) .sp-packs__amount + .sp-packs__unit,
+:where([data-page~='inner']) .sp-packs__unit + .sp-packs__amount {
+  /* the language wrapper sits between .sp-packs__price and these two, so a flex gap cannot space them */
+  margin-left: 0.28em;
+}
+
+:where([data-page~='inner']) .sp-packs__unit {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.78;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-page~='inner']) .sp-packs__price {
+    animation: sp-packs-swap 0.32s var(--ease) both;
+  }
+}
+
+@keyframes sp-packs-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:where([data-page~='inner']) .sp-packs__kicker {
+  margin: 0;
+  color: var(--ink-3);
+}
+
+:where([data-page~='inner']) .sp-packs__name {
+  margin: 0;
+}
+
+:where([data-page~='inner']) .sp-packs__tagline {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+:where([data-page~='inner']) .sp-packs__benefits {
+  display: grid;
+  gap: 10px;
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+
+:where([data-page~='inner']) .sp-packs__benefits li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+:where([data-page~='inner']) .sp-packs__check {
+  margin-top: 0.18em;
+  color: var(--forest);
+  flex: none;
+}
+
+:where([data-page~='inner']) .sp-packs__cta {
+  justify-content: center;
+}
+
+:where([data-page~='inner']) .sp-packs__cta:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* the note under the packs */
+:where([data-page~='inner']) .sp-packs__note {
+  max-width: 72ch;
+  margin: clamp(28px, 4vw, 48px) 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+:where([data-page~='inner']) .sp-packs__note a {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* ——— the editorial list ——— */
+
+:where([data-page~='inner']) .sp-packs__tabs--sticky {
+  position: sticky;
+  top: 84px;
+  z-index: 5;
+  justify-content: center;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 10px var(--gutter);
+  background: var(--bg);
+  /* the shadow covers the gap between the site header and the bar, so nothing scrolls through it */
+  box-shadow: 0 -24px 0 var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+:where([data-page~='inner']) .sp-packs__rows {
+  border-top: 1px solid var(--ink);
+}
+
+:where([data-page~='inner']) .sp-packs__row {
+  display: grid;
+  gap: 14px;
+  padding-block: clamp(22px, 3vw, 36px);
+  border-bottom: 1px solid var(--rule);
+}
+
+:where([data-page~='inner']) .sp-packs__row-head {
+  display: grid;
+  gap: 18px;
+}
+
+:where([data-page~='inner']) .sp-packs__row-title {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+:where([data-page~='inner']) .sp-packs__row .sp-packs__name {
+  font-size: clamp(28px, 4.2vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+:where([data-page~='inner']) .sp-packs__row-side {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  justify-items: start;
+}
+
+:where([data-page~='inner']) .sp-packs__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:where([data-page~='inner']) .sp-packs__toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+:where([data-page~='inner']) .sp-packs__chev {
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s var(--ease);
+}
+
+:where([data-page~='inner']) .sp-packs__toggle[aria-expanded='true'] .sp-packs__chev {
+  transform: translateY(2px) rotate(225deg);
+}
+
+/* on a phone the benefits fold away; wide screens always show them */
+:where([data-page~='inner']) .sp-packs__row .sp-packs__benefits {
+  display: none;
+  padding-top: 6px;
+}
+
+:where([data-page~='inner']) .sp-packs__row .sp-packs__benefits[data-open='true'] {
+  display: grid;
+}
+
+:where([data-page~='inner']) .sp-packs__row--featured {
+  margin-inline: calc(var(--gutter) * -0.5);
+  padding-inline: calc(var(--gutter) * 0.5);
+  background: var(--brand-night);
+  color: var(--brand-cream);
+  border-bottom-color: var(--brand-night);
+}
+
+:where([data-page~='inner']) .sp-packs__row--featured .sp-packs__kicker,
+:where([data-page~='inner']) .sp-packs__row--featured .sp-packs__price-row,
+:where([data-page~='inner']) .sp-packs__row--featured .sp-packs__check {
+  color: var(--brand-sun);
+}
+
+:where([data-page~='inner']) .sp-packs__row--featured .sp-packs__tagline {
+  color: #d6dbe6;
+}
+
+:where([data-page~='inner']) .sp-packs__row--featured .sp-packs__toggle {
+  color: var(--brand-cream);
+}
+
+:where([data-page~='inner']) .sp-packs__row--featured :focus-visible {
+  outline-color: var(--brand-sun);
+}
+
+@media (min-width: 720px) {
+  :where([data-page~='inner']) .sp-packs__row-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: clamp(24px, 5vw, 72px);
+  }
+
+  :where([data-page~='inner']) .sp-packs__row-side {
+    justify-items: end;
+    text-align: right;
+  }
+
+  :where([data-page~='inner']) .sp-packs__toggle {
+    display: none;
+  }
+
+  :where([data-page~='inner']) .sp-packs__row .sp-packs__benefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px clamp(24px, 4vw, 56px);
+    padding-top: 10px;
+  }
+
+  :where([data-page~='inner']) .sp-packs__row--featured {
+    padding-inline: clamp(20px, 3vw, 40px);
+    margin-inline: calc(clamp(20px, 3vw, 40px) * -1);
+  }
+}
